@@ -6,10 +6,7 @@ import { PlaceholderNotice } from "@/components/ui/PlaceholderNotice";
 describe("Button", () => {
   it("renders a link button", () => {
     render(<Button href="/contact">Talk to us</Button>);
-    expect(screen.getByRole("link", { name: "Talk to us" })).toHaveAttribute(
-      "href",
-      "/contact",
-    );
+    expect(screen.getByRole("link", { name: "Talk to us" })).toHaveAttribute("href", "/contact");
   });
 });
 

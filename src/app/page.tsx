@@ -1,11 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Section";
+import { Container, SectionIntro } from "@/components/ui/Section";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
+import { CountUp } from "@/components/motion/CountUp";
+import { HeroGlassCards } from "@/components/visual/HeroGlassCards";
+import { LineIcon, type LineIconName } from "@/components/visual/LineIcon";
 import { Reveal } from "@/components/visual/Reveal";
 import { content } from "@/lib/content";
-import { media } from "@/lib/media";
 import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
@@ -15,25 +16,34 @@ export const metadata = buildMetadata({
   path: "/",
 });
 
-const pillars = [
+const pillars: { title: string; body: string; href: string; icon: LineIconName }[] = [
   {
     title: "Build",
     body: "Software, SaaS, and AI systems designed for production traffic.",
     href: "/services",
-    image: media.engineering,
+    icon: "build",
   },
   {
     title: "Secure",
     body: "Identity, cloud posture, and delivery controls baked into the path.",
     href: "/security",
-    image: media.security,
+    icon: "shield",
   },
   {
     title: "Operate",
     body: "Platforms, observability, and reliability that survive day two.",
     href: "/services/platform-engineering",
-    image: media.cloud,
+    icon: "pulse",
   },
+];
+
+const domains: { label: string; icon: LineIconName; href: string }[] = [
+  { label: "Software", icon: "code", href: "/services/software-engineering" },
+  { label: "AI Systems", icon: "ai", href: "/services/generative-ai-systems" },
+  { label: "Cloud", icon: "cloud", href: "/services/cloud-architecture" },
+  { label: "Platform", icon: "platform", href: "/services/platform-engineering" },
+  { label: "Security", icon: "shield", href: "/security" },
+  { label: "Data", icon: "data", href: "/services/data-engineering" },
 ];
 
 const capabilities = [
@@ -67,134 +77,141 @@ export default async function HomePage() {
     .map((slug) => services.find((s) => s.slug === slug))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
-  const publishedStudies = studies.filter((s) => !s.placeholder).slice(0, 4);
+  const allPublished = studies.filter((s) => !s.placeholder);
+  const publishedStudies = allPublished.slice(0, 4);
   const latestArticles = articles.slice(0, 4);
   const marqueeItems = [...capabilities, ...capabilities];
 
   return (
     <>
-      <section id="hero" className="hero-plane border-b border-chalk-200">
-        <div className="hero-plane__media">
-          <Image
-            src={media.hero.src}
-            alt={media.hero.alt}
-            fill
-            priority
-            quality={70}
-            className="hero-ken object-cover"
-            sizes="100vw"
-          />
-        </div>
-        <div className="hero-plane__veil" />
-        <div className="hero-plane__grid" aria-hidden="true" />
-        <div className="hero-plane__glow" aria-hidden="true" />
-        <Container className="hero-plane__content flex min-h-[inherit] flex-col justify-end pb-16 pt-28 md:pb-24 md:pt-36">
-          <div className="stagger-in hero-copy">
-            <p className="hero-copy__brand font-display text-[clamp(3.6rem,12vw,7.8rem)] font-bold leading-[0.86] tracking-[-0.04em] text-white">
+      <section id="hero" className="spotlight">
+        <Container className="pb-20 pt-16 text-center md:pb-28 md:pt-24">
+          <div className="stagger-in">
+            <p className="eyebrow">Technologies · Production systems</p>
+            <p className="font-display text-skywash mt-6 text-[clamp(4.5rem,17vw,11rem)] font-medium leading-[0.95] tracking-[-0.02em] [text-shadow:0_0_40px_rgba(186,207,247,0.15)]">
               Avero
             </p>
-            <p className="mt-3 font-mono text-[11px] font-medium tracking-[0.28em] text-signal uppercase md:text-xs">
-              Technologies · Production systems
-            </p>
-            <h1 className="hero-copy__title mt-8 max-w-xl font-display text-2xl font-semibold leading-tight tracking-tight text-white md:text-[2.35rem]">
+            <h1 className="font-display mx-auto mt-6 max-w-2xl text-balance text-2xl text-ink-950 md:text-[28px] md:leading-[1.2]">
               Systems built for production.
             </h1>
-            <p className="hero-copy__body mt-4 text-base leading-relaxed md:text-lg">
-              Software, cloud, AI, platforms, security, and data engineered for real production load.
+            <p className="mx-auto mt-4 max-w-xl text-base text-ink-700 md:text-lg">
+              Software, cloud, AI, platforms, security, and data engineered for real production
+              load.
             </p>
-            <div className="hero-copy__actions mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button href="/contact" size="lg">
                 Talk to us
               </Button>
-              <Button href="/work" variant="ghost" size="lg">
+              <Button href="/work" variant="secondary" size="lg">
                 See case studies
               </Button>
             </div>
           </div>
+          <HeroGlassCards />
         </Container>
       </section>
 
-      <section className="signal-marquee py-4">
-        <div className="marquee">
+      <section aria-label="Capabilities" className="py-6">
+        <div className="hairline-x" aria-hidden />
+        <div className="marquee py-5">
           <div className="marquee__track px-5">
             {marqueeItems.map((item, i) => (
               <span
                 key={`${item}-${i}`}
-                className="whitespace-nowrap font-display text-sm font-semibold tracking-[0.08em] text-white/75"
+                aria-hidden={i >= capabilities.length || undefined}
+                className="whitespace-nowrap font-mono text-[13px] uppercase tracking-[0.1em] text-ink-600"
               >
                 {item}
-                <span className="ml-10 text-signal" aria-hidden="true">
-                  ◆
+                <span className="ml-12 text-ink-400" aria-hidden="true">
+                  ·
                 </span>
               </span>
             ))}
           </div>
         </div>
+        <div className="hairline-x" aria-hidden />
       </section>
 
-      <section className="border-b border-chalk-200 py-10 md:py-12">
+      <section className="py-14 md:py-16">
         <Container>
           <Reveal>
-            <div className="metric-rail">
+            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-chalk-200 shadow-glass lg:grid-cols-4">
               {[
                 ["20+", "Service offerings across engineering domains"],
                 [`${industries.length}`, "Industries we support"],
-                [`${publishedStudies.length}+`, "Published architecture case studies"],
+                [`${allPublished.length}+`, "Published architecture case studies"],
                 [jobs.length > 0 ? String(jobs.length) : "Open", "Roles when we are hiring"],
               ].map(([k, v]) => (
-                <div key={k} className="metric-rail__item">
-                  <p className="font-display text-3xl font-bold tracking-tight text-ink-950 md:text-4xl">
-                    {k}
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-600">{v}</p>
+                <div key={v} className="flex flex-col bg-chalk-50/95 p-5 md:p-6">
+                  <dt className="order-2 mt-3 text-sm text-ink-600">{v}</dt>
+                  <dd className="font-display text-skywash order-1 text-3xl md:text-[44px] md:leading-none">
+                    <CountUp value={k} />
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </Reveal>
         </Container>
       </section>
 
-      <section id="method" className="section-y border-b border-chalk-200">
+      <section id="method" className="section-y">
         <Container>
           <Reveal>
-            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div>
-                <p className="tech-label text-signal">How we work</p>
-                <h2 className="font-display mt-3 max-w-2xl text-3xl font-bold tracking-tight md:text-5xl">
-                  One engineering rhythm. Three outcomes.
-                </h2>
-              </div>
-              <p className="max-w-sm text-sm leading-relaxed text-ink-600 md:text-base">
-                Immersive delivery across build, secure, and operate — not bolted-on afterthoughts.
-              </p>
-            </div>
+            <SectionIntro
+              eyebrow="How we work"
+              title="One engineering rhythm. Three outcomes."
+              lead="Immersive delivery across build, secure, and operate — not bolted-on afterthoughts."
+            />
           </Reveal>
-          <div className="mt-12 grid gap-5 lg:grid-cols-3">
+
+          <Reveal className="relative mx-auto mt-14 max-w-4xl">
+            <span
+              aria-hidden
+              className="hairline-x absolute left-[8%] right-[8%] top-7 hidden md:block"
+            />
+            <ol className="grid grid-cols-3 gap-y-8 md:grid-cols-6">
+              {domains.map((d) => (
+                <li key={d.label} className="relative flex flex-col items-center gap-3">
+                  <Link
+                    href={d.href}
+                    className="group flex flex-col items-center gap-3 no-underline"
+                  >
+                    <span className="icon-tile bg-chalk-50 transition-colors group-hover:text-white">
+                      <LineIcon name={d.icon} />
+                    </span>
+                    <span className="text-sm text-ink-700 transition-colors group-hover:text-white">
+                      {d.label}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+
+          <div className="mt-16 grid gap-5 lg:grid-cols-3">
             {pillars.map((pillar, i) => (
-              <Reveal key={pillar.title} variant={i === 1 ? "scale" : "up"} delay={i * 70}>
-                <Link href={pillar.href} className="group block no-underline">
-                  <div className="panel-image aspect-[4/5] shadow-lift md:aspect-[4/3]">
-                    <Image
-                      src={pillar.image.src}
-                      alt={pillar.image.alt}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      sizes="(max-width:1024px) 100vw, 33vw"
-                    />
-                    <div className="panel-image__veil" aria-hidden />
-                    <div className="panel-image__body">
-                      <p className="font-mono text-[10px] tracking-[0.18em] text-signal uppercase">
-                        0{i + 1}
-                      </p>
-                      <h3 className="font-display mt-2 text-2xl font-semibold text-white">
-                        {pillar.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-white/75">{pillar.body}</p>
-                      <p className="mt-4 text-sm font-semibold text-white transition-transform group-hover:translate-x-1">
-                        Explore →
-                      </p>
-                    </div>
+              <Reveal key={pillar.title} delay={i * 70}>
+                <Link
+                  href={pillar.href}
+                  className="surface-card group block h-full p-6 no-underline md:p-8"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="icon-tile h-12 w-12">
+                      <LineIcon name={pillar.icon} className="h-5 w-5" />
+                    </span>
+                    <span className="tech-label text-ink-400">0{i + 1}</span>
                   </div>
+                  <h3 className="font-display mt-8 text-[28px] leading-tight text-ink-950">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 text-ink-600">{pillar.body}</p>
+                  <p className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink-800 transition-colors group-hover:text-white">
+                    Explore
+                    <LineIcon
+                      name="arrow"
+                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                    />
+                  </p>
                 </Link>
               </Reveal>
             ))}
@@ -202,65 +219,59 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <section id="services" className="section-y border-b border-chalk-200 bg-chalk-100/50">
+      <section id="services" className="section-y">
         <Container>
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <Reveal>
-              <p className="tech-label text-signal">Services</p>
-              <h2 className="font-display mt-3 text-3xl font-bold tracking-tight md:text-4xl">
-                What clients engage us for
-              </h2>
-              <p className="mt-3 max-w-xl text-ink-600">
-                Clear commercial offerings mapped to real engineering domains.
-              </p>
-            </Reveal>
+          <Reveal>
+            <SectionIntro
+              eyebrow="Services"
+              title="What clients engage us for"
+              lead="Clear commercial offerings mapped to real engineering domains."
+            />
+          </Reveal>
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredServices.map((service, i) => (
+              <Reveal key={service.slug} delay={(i % 3) * 60}>
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="surface-card group flex h-full flex-col p-6 no-underline"
+                >
+                  <span className="badge self-start">{service.capability}</span>
+                  <h3 className="font-display mt-5 text-xl text-ink-950 md:text-2xl">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-600">
+                    {service.summary}
+                  </p>
+                  <p className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink-700 transition-colors group-hover:text-white">
+                    Open service
+                    <LineIcon name="arrow" className="h-4 w-4" />
+                  </p>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+          <div className="mt-10 flex justify-center">
             <Button href="/services" variant="secondary">
               All services
             </Button>
           </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredServices.map((service, i) => (
-              <Reveal key={service.slug} delay={i * 50}>
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="surface-card group block h-full p-6 no-underline"
-                >
-                  <div className="relative z-[1]">
-                    <p className="tech-label text-signal">{service.capability}</p>
-                    <h3 className="font-display mt-3 text-xl font-semibold text-ink-950 transition-colors group-hover:text-signal">
-                      {service.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-600">{service.summary}</p>
-                    <p className="mt-5 text-sm font-semibold text-signal opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100">
-                      Open service →
-                    </p>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
         </Container>
       </section>
 
-      <section id="industries" className="section-y border-b border-chalk-200">
+      <section id="industries" className="section-y">
         <Container>
           <Reveal>
-            <p className="tech-label text-signal">Industries</p>
-            <h2 className="font-display mt-3 max-w-2xl text-3xl font-bold tracking-tight md:text-4xl">
-              Where our systems land
-            </h2>
+            <SectionIntro eyebrow="Industries" title="Where our systems land" />
           </Reveal>
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {industries.slice(0, 8).map((industry, i) => (
               <Reveal key={industry.slug} delay={(i % 4) * 55}>
                 <Link
                   href={`/industries/${industry.slug}`}
-                  className="surface-card block px-5 py-5 no-underline"
+                  className="surface-card block h-full px-5 py-5 no-underline"
                 >
-                  <div className="relative z-[1]">
-                    <p className="font-semibold text-ink-950">{industry.title}</p>
-                    <p className="mt-1 line-clamp-2 text-sm text-ink-600">{industry.summary}</p>
-                  </div>
+                  <h3 className="font-display text-lg text-ink-950">{industry.title}</h3>
+                  <p className="mt-1.5 line-clamp-2 text-sm text-ink-600">{industry.summary}</p>
                 </Link>
               </Reveal>
             ))}
@@ -268,177 +279,170 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <section id="work" className="section-y border-b border-chalk-200">
-        <Container>
-          <div className="grid items-end gap-10 lg:grid-cols-12">
-            <Reveal className="lg:col-span-5" variant="left">
-              <p className="tech-label text-signal">Case studies</p>
-              <h2 className="font-display mt-3 text-3xl font-bold tracking-tight md:text-4xl">
-                Architecture that shipped
-              </h2>
-              <p className="mt-4 text-ink-600">
-                Anonymized engagements with clear problem, architecture, and outcomes.
-              </p>
-              <div className="mt-6">
-                <Button href="/work" variant="secondary">
-                  View all
-                </Button>
-              </div>
-            </Reveal>
-            <Reveal className="lg:col-span-7" variant="right">
-              <div className="media-frame aspect-[16/10] shadow-lift">
-                <Image
-                  src={media.delivery.src}
-                  alt={media.delivery.alt}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width:1024px) 100vw, 58vw"
-                />
-              </div>
-            </Reveal>
-          </div>
-          <ul className="mt-10 overflow-hidden rounded-3xl border border-chalk-200 bg-paper shadow-soft">
-            {publishedStudies.map((study, i) => (
-              <li key={study.slug} className="border-b border-chalk-200 last:border-b-0">
-                <Reveal delay={i * 50}>
-                  <Link
-                    href={`/work/${study.slug}`}
-                    className="link-row grid gap-3 px-5 py-6 transition-colors hover:bg-signal-subtle/40 md:grid-cols-[4.5rem_1fr_auto] md:items-center md:px-7"
-                  >
-                    <span className="tech-label text-signal">{String(i + 1).padStart(2, "0")}</span>
-                    <span>
-                      <span className="font-display block text-xl font-semibold text-ink-950">
-                        {study.title}
-                      </span>
-                      <span className="mt-1 block text-sm text-ink-600">{study.summary}</span>
-                    </span>
-                    <span className="font-semibold text-signal" aria-hidden="true">
-                      →
-                    </span>
-                  </Link>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      <section id="company" className="band-dark section-y border-b border-white/5">
-        <Container className="relative z-[1]">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-            <Reveal className="lg:col-span-6" variant="left">
-              <p className="tech-label text-signal">Company</p>
-              <h2 className="font-display mt-3 text-3xl font-bold tracking-tight md:text-5xl">
-                Avero Technologies
-              </h2>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/75">
-                We build systems across AI, software, cloud, platform, security, and data with secure
-                defaults and operational ownership.
-              </p>
-              <ul className="mt-7 space-y-2 font-mono text-sm text-white/70">
-                <li>{siteConfig.email}</li>
-                <li>{siteConfig.phoneDisplay}</li>
-                <li>{siteConfig.phoneSecondaryDisplay}</li>
-              </ul>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button href="/about">About us</Button>
-                <Button href="/careers" variant="ghost">
-                  Careers
-                </Button>
-              </div>
-            </Reveal>
-            <Reveal className="lg:col-span-6" variant="right">
-              <div className="media-frame aspect-[5/4] border-white/10 shadow-lift">
-                <Image
-                  src={media.team.src}
-                  alt={media.team.alt}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width:1024px) 100vw, 50vw"
-                />
-              </div>
-            </Reveal>
-          </div>
-        </Container>
-      </section>
-
-      <section id="insights" className="section-y border-b border-chalk-200">
+      <section id="work" className="section-y">
         <Container>
           <Reveal>
-            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-              <div>
-                <p className="tech-label text-signal">Insights</p>
-                <h2 className="font-display mt-3 text-3xl font-bold tracking-tight md:text-4xl">
-                  Notes from the field
+            <SectionIntro
+              eyebrow="Case studies"
+              title="Architecture that shipped"
+              lead="Anonymized engagements with clear problem, architecture, and outcomes."
+            />
+          </Reveal>
+          <Reveal className="mt-14">
+            <ul className="glass-card glass-list mx-auto max-w-4xl overflow-hidden">
+              {publishedStudies.map((study, i) => (
+                <li key={study.slug}>
+                  <Link
+                    href={`/work/${study.slug}`}
+                    className="link-row group grid gap-3 px-5 py-6 md:grid-cols-[4rem_1fr_auto] md:items-center md:px-8"
+                  >
+                    <span className="tech-label text-ink-400">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span>
+                      <span className="font-display block text-xl text-ink-950">{study.title}</span>
+                      <span className="mt-1 block text-sm text-ink-600">{study.summary}</span>
+                    </span>
+                    <LineIcon
+                      name="arrow"
+                      className="hidden h-5 w-5 text-ink-600 transition-all group-hover:translate-x-1 group-hover:text-white md:block"
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <div className="mt-10 flex justify-center">
+            <Button href="/work" variant="secondary">
+              View all case studies
+            </Button>
+          </div>
+        </Container>
+      </section>
+
+      <section id="company" className="section-y">
+        <Container>
+          <Reveal>
+            <div className="glass-modal spotlight grid gap-10 p-6 md:p-12 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <p className="eyebrow eyebrow--start">Company</p>
+                <h2 className="font-display text-skywash mt-5 text-3xl md:text-[44px] md:leading-[1.16]">
+                  Avero Technologies
                 </h2>
+                <p className="mt-5 max-w-xl text-lg text-ink-700">
+                  We build systems across AI, software, cloud, platform, security, and data with
+                  secure defaults and operational ownership.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Button href="/about" variant="secondary">
+                    About us
+                  </Button>
+                  <Button href="/careers" variant="ghost">
+                    Careers
+                  </Button>
+                </div>
               </div>
-              <Button href="/insights" variant="secondary">
-                All insights
-              </Button>
+              <div className="lg:col-span-5">
+                <div className="glass-card p-6">
+                  <p className="tech-label">Reach us</p>
+                  <ul className="mt-5 space-y-3 text-sm">
+                    <li>
+                      <a
+                        href={`mailto:${siteConfig.email}`}
+                        className="text-ink-800 no-underline hover:text-white"
+                      >
+                        {siteConfig.email}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href={`tel:${siteConfig.phoneTel}`}
+                        className="font-mono text-ink-800 no-underline hover:text-white"
+                      >
+                        {siteConfig.phoneDisplay}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href={`tel:${siteConfig.phoneSecondaryTel}`}
+                        className="font-mono text-ink-800 no-underline hover:text-white"
+                      >
+                        {siteConfig.phoneSecondaryDisplay}
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </Reveal>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        </Container>
+      </section>
+
+      <section id="insights" className="section-y">
+        <Container>
+          <Reveal>
+            <SectionIntro eyebrow="Insights" title="Notes from the field" />
+          </Reveal>
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {latestArticles.map((article, i) => (
               <Reveal key={article.slug} delay={(i % 4) * 55}>
                 <Link
                   href={`/insights/${article.slug}`}
-                  className="surface-card block h-full p-5 no-underline"
+                  className="surface-card flex h-full flex-col p-5 no-underline"
                 >
-                  <div className="relative z-[1]">
-                    <p className="tech-label text-signal">{article.category}</p>
-                    <h3 className="font-display mt-3 text-lg font-semibold text-ink-950">
-                      {article.title}
-                    </h3>
-                    <p className="mt-2 line-clamp-3 text-sm text-ink-600">{article.summary}</p>
-                    <p className="mt-4 text-xs font-medium text-ink-400">
-                      {article.readingTimeMinutes} min read
-                    </p>
-                  </div>
+                  <span className="badge self-start">{article.category}</span>
+                  <h3 className="font-display mt-4 text-lg leading-snug text-ink-950">
+                    {article.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-3 flex-1 text-sm text-ink-600">{article.summary}</p>
+                  <p className="tech-label mt-5 text-ink-400">
+                    {article.readingTimeMinutes} min read
+                  </p>
                 </Link>
               </Reveal>
             ))}
+          </div>
+          <div className="mt-10 flex justify-center">
+            <Button href="/insights" variant="secondary">
+              All insights
+            </Button>
           </div>
         </Container>
       </section>
 
       {jobs.length > 0 ? (
-        <section className="section-y border-b border-chalk-200 bg-chalk-100/60">
+        <section className="section-y">
           <Container>
             <Reveal>
-              <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-                <div>
-                  <p className="tech-label text-signal">Careers</p>
-                  <h2 className="font-display mt-3 text-3xl font-bold tracking-tight md:text-4xl">
-                    Open roles
-                  </h2>
-                </div>
-                <Button href="/careers" variant="secondary">
-                  View careers
-                </Button>
-              </div>
+              <SectionIntro eyebrow="Careers" title="Open roles" />
             </Reveal>
-            <ul className="mt-8 divide-y divide-chalk-200 overflow-hidden rounded-3xl border border-chalk-200 bg-paper shadow-soft">
-              {jobs.slice(0, 3).map((job, i) => (
-                <li key={job.slug}>
-                  <Reveal delay={i * 50}>
+            <Reveal className="mt-12">
+              <ul className="glass-card glass-list mx-auto max-w-4xl overflow-hidden">
+                {jobs.slice(0, 3).map((job) => (
+                  <li key={job.slug}>
                     <Link
                       href={`/careers/${job.slug}`}
-                      className="flex flex-col gap-1 px-5 py-5 no-underline transition-colors hover:bg-signal-subtle/50 sm:flex-row sm:items-center sm:justify-between"
+                      className="link-row flex flex-col gap-1 px-5 py-5 sm:flex-row sm:items-center sm:justify-between md:px-8"
                     >
                       <span>
-                        <span className="block font-display text-lg font-semibold text-ink-950">
-                          {job.title}
-                        </span>
+                        <span className="font-display block text-lg text-ink-950">{job.title}</span>
                         <span className="text-sm text-ink-600">
                           {job.department} · {job.locationType} · {job.employmentType}
                         </span>
                       </span>
-                      <span className="text-sm font-semibold text-signal">Apply →</span>
+                      <span className="text-sm font-medium text-accent">
+                        Apply <span aria-hidden="true">→</span>
+                      </span>
                     </Link>
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+            <div className="mt-10 flex justify-center">
+              <Button href="/careers" variant="secondary">
+                View careers
+              </Button>
+            </div>
           </Container>
         </section>
       ) : null}
@@ -446,32 +450,26 @@ export default async function HomePage() {
       <section className="section-y">
         <Container>
           <Reveal variant="fade">
-            <div className="relative overflow-hidden rounded-[2rem] border border-chalk-200 shadow-lift">
-              <div className="absolute inset-0">
-                <Image src={media.contact.src} alt="" fill className="object-cover" sizes="100vw" />
-                <div className="absolute inset-0 bg-[linear-gradient(105deg,rgb(5_11_20/0.94),rgb(5_11_20/0.7)_55%,rgb(13_158_171/0.35))]" />
-              </div>
-              <div className="relative grid gap-8 p-8 md:grid-cols-2 md:p-12 lg:p-16">
-                <div>
-                  <p className="tech-label text-signal">Next step</p>
-                  <h2 className="font-display mt-3 text-3xl font-bold tracking-tight text-white md:text-5xl">
-                    Ready to build something that lasts?
-                  </h2>
-                  <p className="mt-4 max-w-md text-white/75">
-                    Send a message and we will reply with a clear next step.
-                  </p>
-                  <div className="mt-8 flex flex-wrap gap-3">
-                    <Button href="/contact">Talk to us</Button>
-                  </div>
+            <div className="glass-modal spotlight grid gap-10 p-6 md:grid-cols-2 md:p-12 lg:p-16">
+              <div>
+                <p className="eyebrow eyebrow--start">Next step</p>
+                <h2 className="font-display text-skywash mt-5 text-3xl md:text-[44px] md:leading-[1.16]">
+                  Ready to build something that lasts?
+                </h2>
+                <p className="mt-4 max-w-md text-ink-700">
+                  Send a message and we will reply with a clear next step.
+                </p>
+                <div className="mt-8">
+                  <Button href="/contact" size="lg">
+                    Talk to us
+                  </Button>
                 </div>
-                <div className="rounded-3xl border border-white/15 bg-white/10 p-6 shadow-soft backdrop-blur-[2px]">
-                  <p className="text-xs font-semibold tracking-[0.14em] text-white/60 uppercase">
-                    Newsletter
-                  </p>
-                  <p className="mt-2 text-sm text-white/75">Engineering notes. No spam.</p>
-                  <div className="mt-4">
-                    <NewsletterForm variant="footer" />
-                  </div>
+              </div>
+              <div className="glass-card self-start p-6">
+                <p className="tech-label">Newsletter</p>
+                <p className="mt-3 text-sm text-ink-600">Engineering notes. No spam.</p>
+                <div className="mt-5">
+                  <NewsletterForm variant="inline" />
                 </div>
               </div>
             </div>

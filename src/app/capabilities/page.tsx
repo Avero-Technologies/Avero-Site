@@ -19,7 +19,6 @@ export default async function CapabilitiesPage() {
   return (
     <>
       <PageHero
-        mediaKey="data"
         label="Capabilities"
         title="Capabilities"
         description="What we build across AI, software, cloud, platform, security, and data. Pick a domain to see focus areas and related services."

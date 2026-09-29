@@ -19,9 +19,7 @@ export async function GET(request: Request) {
 
   const jobs = await content.getJobs();
   const filtered =
-    status === "all"
-      ? jobs
-      : jobs.filter((j) => j.status === status && j.visibility === "public");
+    status === "all" ? jobs : jobs.filter((j) => j.status === status && j.visibility === "public");
 
   return NextResponse.json({
     count: filtered.length,

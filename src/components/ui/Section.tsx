@@ -14,63 +14,66 @@ export function Container({ children, className = "", prose = false }: Container
   );
 }
 
-type SectionProps = {
-  children: ReactNode;
-  className?: string;
-  id?: string;
-  tone?: "default" | "muted" | "ink";
-};
-
 export function Section({
   children,
   className = "",
   id,
-  tone = "default",
-}: SectionProps) {
-  const toneClass =
-    tone === "muted" ? "bg-chalk-100" : tone === "ink" ? "bg-ink-950 text-chalk-50" : "";
-
+}: {
+  children: ReactNode;
+  className?: string;
+  id?: string;
+}) {
   return (
-    <section id={id} className={`section-y ${toneClass} ${className}`.trim()}>
+    <section id={id} className={`section-y ${className}`.trim()}>
       {children}
     </section>
   );
 }
 
-type HeadingProps = {
-  as?: "h1" | "h2" | "h3";
-  children: ReactNode;
-  className?: string;
+const titleSize = {
+  lg: "text-3xl leading-[1.16] md:text-[44px]",
+  md: "text-2xl leading-[1.14] md:text-[28px]",
+} as const;
+
+/**
+ * Section opener: eyebrow flanked by hairlines, display heading, one muted line.
+ * `lg` opens a page section; `md` opens a sub-section inside one.
+ */
+export function SectionIntro({
+  eyebrow,
+  title,
+  lead,
+  align = "center",
+  size = "lg",
+  className = "",
+}: {
   eyebrow?: string;
-};
-
-export function Heading({ as = "h2", children, className = "", eyebrow }: HeadingProps) {
-  const Tag = as;
-  const size =
-    as === "h1"
-      ? "text-4xl md:text-5xl lg:text-6xl"
-      : as === "h2"
-        ? "text-3xl md:text-4xl"
-        : "text-xl md:text-2xl";
-
+  title: ReactNode;
+  lead?: ReactNode;
+  align?: "center" | "start";
+  size?: keyof typeof titleSize;
+  className?: string;
+}) {
+  const centered = align === "center";
   return (
-    <div className={className}>
+    <div
+      className={`${centered ? "mx-auto max-w-2xl text-center" : "max-w-2xl"} ${className}`.trim()}
+    >
       {eyebrow ? (
-        <p className="font-mono text-xs tracking-[0.08em] text-ink-400 uppercase mb-3">
-          {eyebrow}
+        <p className={`eyebrow ${centered ? "" : "eyebrow--start"}`.trim()}>{eyebrow}</p>
+      ) : null}
+      <h2
+        className={`font-display text-balance text-ink-950 ${eyebrow ? (size === "lg" ? "mt-5" : "mt-3") : ""} ${titleSize[size]}`}
+      >
+        {title}
+      </h2>
+      {lead ? (
+        <p
+          className={`mt-4 text-base text-ink-700 ${size === "lg" ? "md:text-lg" : ""} ${centered ? "mx-auto max-w-xl" : ""}`}
+        >
+          {lead}
         </p>
       ) : null}
-      <Tag className={`font-display text-balance text-ink-950 ${size}`}>{children}</Tag>
     </div>
   );
-}
-
-export function Lead({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return (
-    <p className={`mt-4 max-w-2xl text-lg text-ink-600 ${className}`.trim()}>{children}</p>
-  );
-}
-
-export function Rule({ className = "" }: { className?: string }) {
-  return <hr className={`border-0 border-t border-chalk-200 ${className}`.trim()} />;
 }

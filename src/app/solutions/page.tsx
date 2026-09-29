@@ -9,7 +9,8 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Solutions",
-  description: "Outcome-shaped solutions from Avero: cloud platforms, AI data foundations, delivery systems, and more.",
+  description:
+    "Outcome-shaped solutions from Avero: cloud platforms, AI data foundations, delivery systems, and more.",
   path: "/solutions",
 });
 
@@ -19,7 +20,6 @@ export default async function SolutionsPage() {
   return (
     <>
       <PageHero
-        mediaKey="delivery"
         label="Solutions"
         title="Solutions we deliver"
         description="Packaged outcomes that combine our services, described by problem and result."
@@ -34,15 +34,17 @@ export default async function SolutionsPage() {
                   href={`/solutions/${solution.slug}`}
                   className="surface-card group flex h-full flex-col p-6 no-underline"
                 >
-                  <p className="tech-label text-signal">{String(i + 1).padStart(2, "0")}</p>
-                  <h2 className="font-display mt-3 text-2xl font-semibold text-ink-950 group-hover:text-signal">
+                  <p className="tech-label">{String(i + 1).padStart(2, "0")}</p>
+                  <h2 className="font-display mt-3 text-2xl font-medium text-ink-950 group-hover:text-accent">
                     {solution.title}
                   </h2>
                   <p className="mt-3 text-sm font-medium text-ink-800">Problem</p>
                   <p className="mt-1 text-sm text-ink-600">{solution.problem}</p>
                   <p className="mt-4 text-sm font-medium text-ink-800">Outcome</p>
                   <p className="mt-1 flex-1 text-sm text-ink-600">{solution.outcome}</p>
-                  <p className="mt-5 text-sm font-semibold text-signal">Explore solution →</p>
+                  <p className="mt-5 text-sm font-medium text-accent">
+                    Explore solution <span aria-hidden="true">→</span>
+                  </p>
                 </Link>
               </Reveal>
             ))}

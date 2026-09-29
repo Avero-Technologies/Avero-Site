@@ -1,6 +1,8 @@
 "use client";
 
+import { AnimatePresence, m } from "motion/react";
 import { useState } from "react";
+import { fadeSwap, uiSpring } from "@/components/motion/transitions";
 
 const phases = [
   {
@@ -46,26 +48,39 @@ export function EngineeringLifecycle() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
-      <ol className="diagram-frame overflow-hidden">
+      <ol className="diagram-frame glass-list overflow-hidden">
         {phases.map((phase, index) => {
           const selected = phase.id === active;
           return (
-            <li key={phase.id} className="border-b border-chalk-200 last:border-b-0">
+            <li key={phase.id}>
               <button
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setActive(phase.id)}
                 className={[
-                  "flex w-full items-center gap-4 px-4 py-4 text-left transition-colors",
-                  selected ? "bg-signal-subtle" : "bg-paper hover:bg-chalk-50",
+                  "relative isolate flex w-full items-center gap-4 px-4 py-4 text-left transition-colors",
+                  selected ? "" : "hover:bg-frost",
                 ].join(" ")}
               >
+                {selected ? (
+                  <m.span
+                    layoutId="lifecycle-highlight"
+                    className="absolute inset-0 -z-10 bg-frost-hover"
+                    transition={uiSpring}
+                    aria-hidden
+                  />
+                ) : null}
                 <span className="font-mono text-xs text-ink-400">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="font-display text-lg text-ink-950">{phase.title}</span>
                 {selected ? (
-                  <span className="ml-auto h-2 w-2 rounded-full bg-signal" aria-hidden />
+                  <m.span
+                    layoutId="lifecycle-dot"
+                    className="ml-auto h-2 w-2 rounded-full bg-accent"
+                    transition={uiSpring}
+                    aria-hidden
+                  />
                 ) : null}
               </button>
             </li>
@@ -73,9 +88,13 @@ export function EngineeringLifecycle() {
         })}
       </ol>
       <aside className="diagram-frame diagram-substrate p-6 md:p-8" aria-live="polite">
-        <p className="tech-label">{current.title} phase</p>
-        <h3 className="font-display mt-3 text-3xl">{current.title}</h3>
-        <p className="mt-4 text-ink-600">{current.body}</p>
+        <AnimatePresence mode="wait" initial={false}>
+          <m.div key={current.id} {...fadeSwap}>
+            <p className="tech-label">{current.title} phase</p>
+            <h2 className="font-display mt-3 text-3xl">{current.title}</h2>
+            <p className="mt-4 text-ink-700">{current.body}</p>
+          </m.div>
+        </AnimatePresence>
       </aside>
     </div>
   );

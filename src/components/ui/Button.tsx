@@ -1,22 +1,20 @@
 import Link from "next/link";
 import { type ComponentProps } from "react";
 
+const frost = "shadow-hairline hover:shadow-hairline-strong";
+
 const variants = {
   primary:
-    "btn-shine bg-signal text-signal-fg hover:bg-signal-hover border border-transparent shadow-glow",
-  secondary:
-    "bg-paper text-ink-950 border border-chalk-200 hover:border-signal/50 hover:bg-signal-subtle/60 shadow-soft",
-  tertiary:
-    "bg-transparent text-arc hover:text-signal border border-transparent underline-offset-4 hover:underline px-0",
-  ink: "btn-shine bg-ink-950 text-chalk-50 hover:opacity-95 border border-transparent shadow-soft",
-  ghost:
-    "bg-white/5 text-chalk-50 border border-white/25 hover:bg-white/12 hover:border-white/45 backdrop-blur-[2px]",
+    "bg-signal text-white hover:bg-signal-hover shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),0_0_0_1px_rgba(102,58,243,0.6),0_8px_24px_rgba(102,58,243,0.35)]",
+  secondary: `bg-frost text-white hover:bg-frost-hover ${frost}`,
+  ghost: `bg-transparent text-ink-800 hover:bg-frost hover:text-white ${frost}`,
+  tertiary: "bg-transparent text-accent hover:text-white underline-offset-4 hover:underline px-0",
 } as const;
 
 const sizes = {
-  sm: "min-h-10 px-4 text-sm",
-  md: "min-h-12 px-5 text-[15px]",
-  lg: "min-h-[3.35rem] px-7 text-base",
+  sm: "min-h-9 px-4 text-sm",
+  md: "min-h-11 px-5 text-sm",
+  lg: "min-h-12 px-6 text-[15px]",
 } as const;
 
 type ButtonVariant = keyof typeof variants;
@@ -48,8 +46,8 @@ export function Button({
   ...props
 }: ButtonAsButton | ButtonAsLink) {
   const classes = [
-    "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-2xl font-semibold tracking-tight transition-all duration-300 ease-out",
-    "hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 no-underline",
+    "group relative inline-flex items-center justify-center gap-2 rounded-full font-medium transition-[background-color,box-shadow,color,transform] duration-200 ease-out active:scale-[0.97]",
+    "disabled:cursor-not-allowed disabled:opacity-50 no-underline",
     variants[variant],
     sizes[size],
     className,
@@ -59,10 +57,10 @@ export function Button({
 
   const content = (
     <>
-      <span className="relative z-[1]">{children}</span>
+      <span>{children}</span>
       {showArrow && variant !== "tertiary" ? (
         <span
-          className="relative z-[1] translate-x-0 transition-transform duration-300 group-hover:translate-x-1"
+          className="translate-x-0 opacity-70 transition-transform duration-300 group-hover:translate-x-0.5"
           aria-hidden="true"
         >
           →

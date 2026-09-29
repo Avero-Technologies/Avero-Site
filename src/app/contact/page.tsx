@@ -1,13 +1,14 @@
 import { PageHero } from "@/components/layout/PageHero";
 import { ContactForm } from "@/components/forms/ContactForm";
-import { Container, Section } from "@/components/ui/Section";
+import { Container, Section, SectionIntro } from "@/components/ui/Section";
 import { Reveal } from "@/components/visual/Reveal";
 import { siteConfig } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Talk to us",
-  description: "Reach Avero Technologies with a question or project discussion. We reply with a clear next step.",
+  description:
+    "Reach Avero Technologies with a question or project discussion. We reply with a clear next step.",
   path: "/contact",
 });
 
@@ -15,7 +16,6 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        mediaKey="contact"
         label="Talk to us"
         title="Get in touch"
         description="Questions, ideas, and project context are all welcome. We reply with a clear next step."
@@ -25,32 +25,32 @@ export default function ContactPage() {
         <Container>
           <div className="grid gap-8 lg:grid-cols-12">
             <Reveal className="space-y-4 lg:col-span-4" variant="left">
-              <div className="rounded-3xl border border-chalk-200 bg-paper p-6 shadow-soft">
-                <p className="tech-label text-signal">Other ways to reach us</p>
+              <div className="glass-card p-6">
+                <p className="tech-label">Other ways to reach us</p>
                 <dl className="mt-5 space-y-5">
                   <div>
-                    <dt className="text-xs font-semibold tracking-wide text-ink-400 uppercase">Email</dt>
+                    <dt className="tech-label text-ink-400">Email</dt>
                     <dd className="mt-1">
                       <a
                         href={`mailto:${siteConfig.email}`}
-                        className="break-all text-base font-semibold text-ink-950 no-underline hover:text-signal"
+                        className="break-all text-base font-medium text-ink-950 no-underline hover:text-accent"
                       >
                         {siteConfig.email}
                       </a>
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs font-semibold tracking-wide text-ink-400 uppercase">Phone</dt>
+                    <dt className="tech-label text-ink-400">Phone</dt>
                     <dd className="mt-1 space-y-1">
                       <a
                         href={`tel:${siteConfig.phoneTel}`}
-                        className="block font-mono text-base font-semibold text-ink-950 no-underline hover:text-signal"
+                        className="block font-mono text-base font-medium text-ink-950 no-underline hover:text-accent"
                       >
                         {siteConfig.phoneDisplay}
                       </a>
                       <a
                         href={`tel:${siteConfig.phoneSecondaryTel}`}
-                        className="block font-mono text-base font-semibold text-ink-950 no-underline hover:text-signal"
+                        className="block font-mono text-base font-medium text-ink-950 no-underline hover:text-accent"
                       >
                         {siteConfig.phoneSecondaryDisplay}
                       </a>
@@ -58,7 +58,7 @@ export default function ContactPage() {
                   </div>
                 </dl>
               </div>
-              <div className="rounded-3xl border border-chalk-200 bg-chalk-50 p-6">
+              <div className="glass-card p-6">
                 <p className="tech-label">Good to know</p>
                 <ul className="mt-4 space-y-3 text-sm text-ink-600">
                   <li>General questions are welcome, not only project briefs.</li>
@@ -68,11 +68,14 @@ export default function ContactPage() {
               </div>
             </Reveal>
             <Reveal className="lg:col-span-8" variant="right">
-              <div className="rounded-3xl border border-chalk-200 bg-paper p-5 shadow-soft md:p-8">
-                <h2 className="font-display text-2xl font-bold text-ink-950">Send us a message</h2>
-                <p className="mt-2 mb-6 text-sm text-ink-600">
-                  Choose general inquiry or project discussion, whichever fits.
-                </p>
+              <div className="glass-card p-5 md:p-8">
+                <SectionIntro
+                  align="start"
+                  size="md"
+                  title="Send us a message"
+                  lead="Choose general inquiry or project discussion, whichever fits."
+                  className="mb-8"
+                />
                 <ContactForm />
               </div>
             </Reveal>

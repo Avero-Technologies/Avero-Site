@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/PageHero";
-import { Container, Heading, Section } from "@/components/ui/Section";
+import { Container, Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { content } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
@@ -18,7 +18,10 @@ export async function generateMetadata({ params }: Props) {
   if (!job) return {};
   return buildMetadata({
     title: job.title,
-    description: job.description.slice(0, 160),
+    description:
+      job.description.length > 160
+        ? `${job.description.slice(0, 157).replace(/\s+\S*$/, "")}…`
+        : job.description,
     path: `/careers/${job.slug}`,
   });
 }
@@ -31,6 +34,7 @@ export default async function JobPage({ params }: Props) {
   return (
     <>
       <PageHero
+        label="Careers"
         title={job.title}
         description={`${job.department} · ${job.seniority} · ${job.locationType}`}
         crumbs={[
@@ -40,41 +44,39 @@ export default async function JobPage({ params }: Props) {
         ]}
       />
       <Section>
-        <Container className="max-w-3xl">
-          <p className="text-ink-600">{job.description}</p>
-          <Heading as="h2" className="mt-10">
+        <Container prose>
+          <p className="text-lg leading-relaxed text-ink-700">{job.description}</p>
+          <h2 className="font-display mt-12 text-2xl text-ink-950 md:text-[28px]">
             Responsibilities
-          </Heading>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-ink-600">
+          </h2>
+          <ul className="mt-5 list-disc space-y-2 pl-5 text-ink-700 marker:text-accent">
             {job.responsibilities.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <Heading as="h2" className="mt-10">
-            Requirements
-          </Heading>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-ink-600">
+          <h2 className="font-display mt-12 text-2xl text-ink-950 md:text-[28px]">Requirements</h2>
+          <ul className="mt-5 list-disc space-y-2 pl-5 text-ink-700 marker:text-accent">
             {job.requirements.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
           {job.niceToHave.length > 0 ? (
             <>
-              <Heading as="h2" className="mt-10">
+              <h2 className="font-display mt-12 text-2xl text-ink-950 md:text-[28px]">
                 Nice to have
-              </Heading>
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-ink-600">
+              </h2>
+              <ul className="mt-5 list-disc space-y-2 pl-5 text-ink-700 marker:text-accent">
                 {job.niceToHave.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
             </>
           ) : null}
-          <Heading as="h2" className="mt-10">
+          <h2 className="font-display mt-12 text-2xl text-ink-950 md:text-[28px]">
             Application process
-          </Heading>
-          <p className="mt-4 text-ink-600">{job.applicationProcess}</p>
-          <div className="mt-8">
+          </h2>
+          <p className="mt-5 text-ink-700">{job.applicationProcess}</p>
+          <div className="mt-10">
             {job.applyUrl ? (
               <Button href={job.applyUrl}>Apply</Button>
             ) : (

@@ -26,12 +26,14 @@ export function buildMetadata({
   const fullTitle =
     title === siteConfig.name
       ? `${siteConfig.name} | ${siteConfig.tagline}`
-      : `${title} | ${siteConfig.name}`;
+      : title.startsWith(siteConfig.name)
+        ? title
+        : `${title} | ${siteConfig.name}`;
 
   return {
     title: fullTitle,
     description,
-    metadataBase: new URL(siteConfig.url || "http://localhost:3000"),
+    metadataBase: new URL(siteConfig.url),
     alternates: { canonical: url },
     robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },
     openGraph: {

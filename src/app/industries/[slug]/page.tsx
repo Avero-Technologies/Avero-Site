@@ -2,10 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/PageHero";
 import { Button } from "@/components/ui/Button";
-import { Container, Section } from "@/components/ui/Section";
+import { Container, Section, SectionIntro } from "@/components/ui/Section";
 import { Reveal } from "@/components/visual/Reveal";
 import { content } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
+import { CtaBand } from "@/components/sections/CtaBand";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -38,7 +39,6 @@ export default async function IndustryDetailPage({ params }: Props) {
   return (
     <>
       <PageHero
-        mediaKey="office"
         label="Industry"
         title={industry.title}
         description={industry.summary}
@@ -52,30 +52,29 @@ export default async function IndustryDetailPage({ params }: Props) {
         <Container>
           <div className="grid gap-10 lg:grid-cols-12">
             <Reveal className="lg:col-span-7">
-              <p className="tech-label text-signal">Use cases</p>
-              <h2 className="font-display mt-3 text-3xl font-bold tracking-tight">
-                Where Avero typically helps
-              </h2>
+              <SectionIntro
+                align="start"
+                size="md"
+                eyebrow="Use cases"
+                title="Where Avero typically helps"
+              />
               <ul className="mt-6 space-y-3">
                 {industry.useCases.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-2xl border border-chalk-200 bg-paper px-5 py-4 text-ink-700"
-                  >
+                  <li key={item} className="glass-card px-5 py-4 text-ink-700">
                     {item}
                   </li>
                 ))}
               </ul>
             </Reveal>
             <Reveal className="lg:col-span-5" variant="right">
-              <div className="rounded-3xl border border-chalk-200 bg-chalk-50 p-6">
+              <div className="glass-card p-6">
                 <p className="tech-label">Capability domains</p>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {industry.relatedCapabilities.map((cap) => (
                     <li key={cap}>
                       <Link
                         href={`/capabilities/${cap}`}
-                        className="rounded-full border border-chalk-200 bg-paper px-3 py-1 text-xs font-semibold uppercase tracking-wide text-ink-600 no-underline hover:border-signal hover:text-signal"
+                        className="badge px-3 py-1 no-underline hover:text-white"
                       >
                         {cap}
                       </Link>
@@ -97,8 +96,7 @@ export default async function IndustryDetailPage({ params }: Props) {
 
           {related.length > 0 ? (
             <Reveal className="mt-14">
-              <p className="tech-label text-signal">Related services</p>
-              <h2 className="font-display mt-3 text-2xl font-bold">Related services</h2>
+              <SectionIntro align="start" size="md" title="Related services" />
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 {related.map((service) => (
                   <Link
@@ -106,7 +104,9 @@ export default async function IndustryDetailPage({ params }: Props) {
                     href={`/services/${service.slug}`}
                     className="surface-card block p-5 no-underline"
                   >
-                    <h3 className="font-display text-lg font-semibold text-ink-950">{service.title}</h3>
+                    <h3 className="font-display text-lg font-medium text-ink-950">
+                      {service.title}
+                    </h3>
                     <p className="mt-2 text-sm text-ink-600">{service.summary}</p>
                   </Link>
                 ))}
@@ -115,6 +115,7 @@ export default async function IndustryDetailPage({ params }: Props) {
           ) : null}
         </Container>
       </Section>
+      <CtaBand />
     </>
   );
 }

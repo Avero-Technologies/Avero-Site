@@ -1,10 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/layout/PageHero";
-import { Button } from "@/components/ui/Button";
+import { CtaBand } from "@/components/sections/CtaBand";
 import { Container, Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/visual/Reveal";
-import { media } from "@/lib/media";
 import { siteConfig } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo";
 
@@ -38,14 +36,13 @@ const facts = [
   { label: "Focus", value: "Production systems engineering" },
   { label: "Domains", value: "AI, software, cloud, platform, security, data" },
   { label: "Support", value: siteConfig.email },
-  { label: "Phone", value: `${siteConfig.phoneDisplay} · ${siteConfig.phoneSecondaryDisplay}` },
+  { label: "Phone", value: `${siteConfig.phoneDisplay}\n${siteConfig.phoneSecondaryDisplay}` },
 ];
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
-        mediaKey="team"
         label="Company"
         title="Avero Technologies"
         description="We help organizations design, secure, and operate the systems their products depend on."
@@ -55,34 +52,28 @@ export default function AboutPage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <Reveal className="lg:col-span-6" variant="left">
-              <p className="tech-label text-signal">Who we are</p>
-              <h2 className="font-display mt-3 text-3xl font-bold tracking-tight md:text-4xl">
+              <p className="eyebrow eyebrow--start">Who we are</p>
+              <h2 className="font-display mt-5 text-3xl md:text-[44px] md:leading-[1.16]">
                 {siteConfig.tagline}
               </h2>
-              <p className="mt-4 text-lg leading-relaxed text-ink-600">
+              <p className="mt-4 text-lg leading-relaxed text-ink-700">
                 Avero is a technology engineering company. We build software platforms, cloud
                 foundations, AI delivery systems, and security controls that stay operable after
                 launch.
               </p>
-              <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                {facts.map((fact) => (
-                  <div key={fact.label} className="rounded-2xl border border-chalk-200 bg-paper p-4">
-                    <p className="tech-label">{fact.label}</p>
-                    <p className="mt-2 text-sm font-medium text-ink-950">{fact.value}</p>
-                  </div>
-                ))}
-              </div>
             </Reveal>
             <Reveal className="lg:col-span-6" variant="right">
-              <div className="media-frame aspect-[5/4] shadow-lift">
-                <Image
-                  src={media.office.src}
-                  alt={media.office.alt}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width:1024px) 100vw, 50vw"
-                />
-              </div>
+              <dl className="glass-modal glass-list px-6 md:px-8">
+                {facts.map((fact) => (
+                  <div
+                    key={fact.label}
+                    className="grid gap-1 py-5 sm:grid-cols-[7rem_1fr] sm:gap-6"
+                  >
+                    <dt className="tech-label pt-0.5">{fact.label}</dt>
+                    <dd className="whitespace-pre-line text-ink-950">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </Reveal>
           </div>
 
@@ -90,8 +81,8 @@ export default function AboutPage() {
             {principles.map((p, i) => (
               <Reveal key={p.t} delay={i * 60}>
                 <article className="surface-card h-full p-6">
-                  <p className="tech-label text-signal">{String(i + 1).padStart(2, "0")}</p>
-                  <h3 className="font-display mt-3 text-xl font-semibold text-ink-950">{p.t}</h3>
+                  <p className="tech-label">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="font-display mt-3 text-xl font-medium text-ink-950">{p.t}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-600">{p.d}</p>
                 </article>
               </Reveal>
@@ -111,15 +102,15 @@ export default function AboutPage() {
                 <li key={href}>
                   <Link
                     href={href}
-                    className="flex items-center justify-between rounded-2xl border border-chalk-200 bg-paper px-5 py-4 no-underline transition-all hover:-translate-y-0.5 hover:border-signal/40 hover:shadow-soft"
+                    className="surface-card flex items-center justify-between px-5 py-4 no-underline"
                   >
                     <span>
-                      <span className="block font-display text-lg font-semibold text-ink-950">
+                      <span className="block font-display text-lg font-medium text-ink-950">
                         {label}
                       </span>
                       <span className="text-sm text-ink-600">{hint}</span>
                     </span>
-                    <span className="text-signal" aria-hidden>
+                    <span className="text-accent" aria-hidden>
                       →
                     </span>
                   </Link>
@@ -127,12 +118,9 @@ export default function AboutPage() {
               ))}
             </ul>
           </Reveal>
-
-          <div className="mt-10">
-            <Button href="/contact">Talk to us</Button>
-          </div>
         </Container>
       </Section>
+      <CtaBand />
     </>
   );
 }

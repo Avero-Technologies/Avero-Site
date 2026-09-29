@@ -3,13 +3,14 @@ function siteUrl(): string {
   if (raw) return raw.replace(/\/$/, "");
   // Vercel sets these automatically when the project is linked.
   const vercel =
-    process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() ||
-    process.env.VERCEL_URL?.trim();
+    process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() || process.env.VERCEL_URL?.trim();
   if (vercel) {
     const host = vercel.replace(/^https?:\/\//, "");
     return `https://${host}`;
   }
-  return "http://localhost:3000";
+  return process.env.NODE_ENV === "production"
+    ? "https://averotechnologies.com"
+    : "http://localhost:3000";
 }
 
 export const siteConfig = {
@@ -25,6 +26,8 @@ export const siteConfig = {
   phoneSecondaryDisplay: "+92 313 8554552",
   phoneSecondaryTel: "+923138554552",
   email: "contact@averotechnologies.com",
+  /** Default sender when CONTACT_FROM_EMAIL is not set. */
+  noreplyEmail: "noreply@averotechnologies.com",
 } as const;
 
 export type NavChild = {
@@ -118,8 +121,18 @@ export const navPrimary: readonly NavItem[] = [
         description: "Multi-tenant product systems",
         meta: "ENG",
       },
-      { label: "All services", href: "/services", description: "Full catalog by capability", meta: "ALL" },
-      { label: "Solutions overview", href: "/solutions", description: "Outcome-shaped packages", meta: "SOL" },
+      {
+        label: "All services",
+        href: "/services",
+        description: "Full catalog by capability",
+        meta: "ALL",
+      },
+      {
+        label: "Solutions overview",
+        href: "/solutions",
+        description: "Outcome-shaped packages",
+        meta: "SOL",
+      },
     ],
   },
   {
@@ -184,6 +197,7 @@ export const navSecondary = [
   { label: "Security", href: "/security" },
   { label: "Privacy", href: "/privacy" },
   { label: "Terms", href: "/terms" },
+  { label: "Cookies", href: "/cookies" },
 ] as const;
 
 export const footerNav = [
@@ -198,7 +212,14 @@ export const footerNav = [
 ] as const;
 
 export const capabilityNodes = [
-  { id: "ai", label: "AI", tabLabel: "Intelligence", href: "/capabilities/ai", code: "AI", research: false },
+  {
+    id: "ai",
+    label: "AI",
+    tabLabel: "Intelligence",
+    href: "/capabilities/ai",
+    code: "AI",
+    research: false,
+  },
   {
     id: "engineering",
     label: "Engineering",
@@ -207,7 +228,14 @@ export const capabilityNodes = [
     code: "ENG",
     research: false,
   },
-  { id: "cloud", label: "Cloud", tabLabel: "Cloud", href: "/capabilities/cloud", code: "CLD", research: false },
+  {
+    id: "cloud",
+    label: "Cloud",
+    tabLabel: "Cloud",
+    href: "/capabilities/cloud",
+    code: "CLD",
+    research: false,
+  },
   {
     id: "platform",
     label: "Platform",
@@ -224,6 +252,20 @@ export const capabilityNodes = [
     code: "SEC",
     research: false,
   },
-  { id: "data", label: "Data", tabLabel: "Data", href: "/capabilities/data", code: "DAT", research: false },
-  { id: "labs", label: "Labs", tabLabel: "Labs", href: "/capabilities/labs", code: "LAB", research: true },
+  {
+    id: "data",
+    label: "Data",
+    tabLabel: "Data",
+    href: "/capabilities/data",
+    code: "DAT",
+    research: false,
+  },
+  {
+    id: "labs",
+    label: "Labs",
+    tabLabel: "Labs",
+    href: "/capabilities/labs",
+    code: "LAB",
+    research: true,
+  },
 ] as const;

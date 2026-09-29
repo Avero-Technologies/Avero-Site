@@ -21,9 +21,7 @@ export async function POST(request: Request) {
       { ok: false, error: "Too many requests. Please wait a moment and try again." },
       {
         status: 429,
-        headers: limit.retryAfterSec
-          ? { "Retry-After": String(limit.retryAfterSec) }
-          : undefined,
+        headers: limit.retryAfterSec ? { "Retry-After": String(limit.retryAfterSec) } : undefined,
       },
     );
   }
@@ -63,7 +61,7 @@ export async function POST(request: Request) {
   }
 
   const to = process.env.CONTACT_TO_EMAIL;
-  const from = process.env.CONTACT_FROM_EMAIL ?? "noreply@avero.com";
+  const from = process.env.CONTACT_FROM_EMAIL ?? siteConfig.noreplyEmail;
 
   if (!to) {
     console.warn("[contact] CONTACT_TO_EMAIL is not configured; using console provider only.");

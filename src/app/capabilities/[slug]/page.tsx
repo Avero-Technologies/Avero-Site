@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/Button";
 import { Container, Section } from "@/components/ui/Section";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { DetailTabs } from "@/components/ui/DetailTabs";
-import { mediaForCapability } from "@/lib/capability-media";
 import { content } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 
@@ -35,36 +34,29 @@ export default async function CapabilityDetailPage({ params }: Props) {
   const services = await content.getServices();
   const solutions = await content.getSolutions();
   const related = services.filter((s) => s.capability === capability.id);
-  const relatedSolutions = solutions.filter((s) =>
-    s.relatedCapabilities.includes(capability.id),
-  );
-  const heroMedia = mediaForCapability(capability.id);
+  const relatedSolutions = solutions.filter((s) => s.relatedCapabilities.includes(capability.id));
 
   const tabs = [
     {
       id: "mandate",
       label: "Mandate",
       body: capability.mandate,
-      mediaKey: heroMedia,
     },
     {
       id: "areas",
       label: "Areas",
       body: capability.capabilities.join(" · "),
-      mediaKey: "engineering" as const,
     },
     {
       id: "engagement",
       label: "Engagement",
       body: "Commercial work in this domain is engaged through Services. Capabilities describe what Avero can engineer; services describe how customers buy that work.",
-      mediaKey: "delivery" as const,
     },
   ];
 
   return (
     <>
       <PageHero
-        mediaKey={heroMedia}
         label={capability.status === "research" ? "Research" : "Capability"}
         title={capability.name}
         description={capability.summary}
@@ -78,7 +70,7 @@ export default async function CapabilityDetailPage({ params }: Props) {
         <Container>
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <p className="tech-label text-signal">Capability area</p>
+              <p className="tech-label">Capability area</p>
               <p className="mt-3 text-sm text-ink-600">
                 What Avero can engineer in this domain. Commercial offerings are listed under
                 Services.
@@ -91,20 +83,17 @@ export default async function CapabilityDetailPage({ params }: Props) {
               <DetailTabs tabs={tabs} eyebrow="Capability tabs" />
 
               {capability.status === "research" ? (
-                <p className="rounded-2xl border border-chalk-200 bg-chalk-50 p-4 text-sm text-ink-600">
+                <p className="glass-card p-4 text-sm text-ink-600">
                   Labs work is exploratory. Presence here is not a claim that every listed emerging
                   technology is commercially delivered today.
                 </p>
               ) : null}
 
               <div>
-                <p className="tech-label mb-4 text-signal">Capability areas</p>
+                <p className="tech-label mb-4">Capability areas</p>
                 <ul className="grid gap-2 sm:grid-cols-2">
                   {capability.capabilities.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-2xl border border-chalk-200 bg-paper px-4 py-3 text-sm text-ink-800"
-                    >
+                    <li key={item} className="glass-card px-4 py-3 text-sm text-ink-800">
                       {item}
                     </li>
                   ))}
@@ -113,7 +102,7 @@ export default async function CapabilityDetailPage({ params }: Props) {
 
               {related.length > 0 ? (
                 <div>
-                  <p className="tech-label mb-4 text-signal">Related services</p>
+                  <p className="tech-label mb-4">Related services</p>
                   <ul className="grid gap-3 sm:grid-cols-2">
                     {related.map((service) => (
                       <li key={service.slug}>
@@ -121,7 +110,7 @@ export default async function CapabilityDetailPage({ params }: Props) {
                           href={`/services/${service.slug}`}
                           className="surface-card block p-4 no-underline"
                         >
-                          <span className="font-display text-base font-semibold text-ink-950">
+                          <span className="font-display text-base font-medium text-ink-950">
                             {service.title}
                           </span>
                           <span className="mt-1 block text-sm text-ink-600">{service.summary}</span>
@@ -134,15 +123,15 @@ export default async function CapabilityDetailPage({ params }: Props) {
 
               {relatedSolutions.length > 0 ? (
                 <div>
-                  <p className="tech-label mb-4 text-signal">Related solutions</p>
+                  <p className="tech-label mb-4">Related solutions</p>
                   <ul className="space-y-2">
                     {relatedSolutions.map((solution) => (
                       <li key={solution.slug}>
                         <Link
                           href={`/solutions/${solution.slug}`}
-                          className="text-sm font-semibold text-signal no-underline"
+                          className="text-sm font-medium text-accent no-underline"
                         >
-                          {solution.title} →
+                          {solution.title} <span aria-hidden="true">→</span>
                         </Link>
                       </li>
                     ))}

@@ -98,13 +98,3 @@ export function Reveal({
     </div>
   );
 }
-
-export function RevealGroup({
-  children,
-  className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  return <div className={`reveal-group ${className}`.trim()}>{children}</div>;
-}
