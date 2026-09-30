@@ -1,85 +1,77 @@
 import type { Config } from "tailwindcss";
 
+/**
+ * Avero "frosted glass at midnight" palette (see design/Design.md).
+ * Semantic names are kept from the previous system:
+ *   ink   = foreground text, brightest (950) to quietest (400)
+ *   chalk = canvas (50), lifted canvas (100), glass hairline (200)
+ *   paper = frosted glass surface
+ *   signal = the single violet CTA fill; accent = luminous text highlight
+ */
+const palette = {
+  ink: {
+    950: "#d8ecf8",
+    800: "#d1e4fa",
+    700: "#c7d3ea",
+    600: "#9da7ba",
+    500: "#8a94a8",
+    400: "#7a849a",
+  },
+  chalk: {
+    50: "#05060f",
+    100: "#0a0c19",
+    200: "#bad7f71f",
+  },
+  paper: "#bad6f708",
+  signal: {
+    DEFAULT: "#663af3",
+    hover: "#7650f6",
+    fg: "#ffffff",
+  },
+  /** Frosted wash for hover / selected surfaces */
+  frost: {
+    DEFAULT: "#bad6f70f",
+    hover: "#bad6f71f",
+  },
+  accent: "#b6d9fc",
+  arc: "#98c0ef",
+  danger: "#f2887a",
+  success: "#7fd6c4",
+};
+
 const config: Config = {
-  darkMode: "class",
   content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
-      colors: {
-        ink: {
-          950: "var(--ink-950)",
-          800: "var(--ink-800)",
-          600: "var(--ink-600)",
-          400: "var(--ink-400)",
-        },
-        chalk: {
-          50: "var(--chalk-50)",
-          100: "var(--chalk-100)",
-          200: "var(--chalk-200)",
-        },
-        paper: "var(--paper)",
-        signal: {
-          DEFAULT: "var(--signal)",
-          hover: "var(--signal-hover)",
-          subtle: "var(--signal-subtle)",
-          fg: "var(--on-signal)",
-        },
-        arc: "var(--arc)",
-        danger: "var(--danger)",
-        success: "var(--signal)",
-      },
+      colors: palette,
       fontFamily: {
         display: [
           "var(--font-display)",
           "Space Grotesk",
-          "Segoe UI",
           "ui-sans-serif",
           "system-ui",
           "sans-serif",
         ],
-        sans: [
-          "var(--font-sans)",
-          "Source Sans 3",
-          "Segoe UI",
-          "ui-sans-serif",
-          "system-ui",
-          "sans-serif",
-        ],
-        mono: [
-          "var(--font-mono)",
-          "IBM Plex Mono",
-          "ui-monospace",
-          "monospace",
-        ],
+        sans: ["var(--font-sans)", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "JetBrains Mono", "ui-monospace", "monospace"],
       },
       borderRadius: {
-        sm: "8px",
-        md: "12px",
-        lg: "18px",
-        xl: "28px",
+        sm: "6px",
+        md: "6px",
+        lg: "10px",
+        xl: "16px",
+        "2xl": "16px",
+        "3xl": "16px",
       },
       maxWidth: {
-        site: "1180px",
+        site: "1200px",
         prose: "680px",
       },
       boxShadow: {
-        lift: "0 24px 60px rgba(7, 17, 31, 0.14)",
-        soft: "0 10px 30px rgba(7, 17, 31, 0.07)",
-        glow: "0 0 0 1px rgba(13, 143, 156, 0.25), 0 12px 40px rgba(13, 143, 156, 0.18)",
-      },
-      keyframes: {
-        "fade-up": {
-          from: { opacity: "0", transform: "translateY(16px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
-        ken: {
-          from: { transform: "scale(1)" },
-          to: { transform: "scale(1.06)" },
-        },
-      },
-      animation: {
-        "fade-up": "fade-up 0.7s var(--ease-out) both",
-        ken: "ken 18s ease-out forwards",
+        hairline: "inset 0 0 0 1px rgba(186, 215, 247, 0.12)",
+        "hairline-strong": "inset 0 0 0 1px rgba(186, 215, 247, 0.24)",
+        glass:
+          "inset 0 1px 1px rgba(199, 211, 234, 0.12), inset 0 24px 48px rgba(199, 211, 234, 0.05), 0 24px 32px rgba(6, 6, 14, 0.7)",
       },
     },
   },

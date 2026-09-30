@@ -16,7 +16,6 @@ export default function EngineeringPage() {
   return (
     <>
       <PageHero
-        mediaKey="engineering"
         label="Engineering"
         title="How we engineer"
         description="A clear path from discovery through build, security, and operations."
@@ -27,7 +26,7 @@ export default function EngineeringPage() {
           <Reveal>
             <EngineeringLifecycle />
           </Reveal>
-          <Reveal className="mt-10 max-w-3xl space-y-4 text-ink-600" delay={80}>
+          <Reveal className="mt-10 max-w-3xl text-lg leading-relaxed text-ink-700" delay={80}>
             <p>
               Prefer clear architecture decisions over unnecessary complexity. Prefer verification
               over claims. Prefer systems that stay operable after launch.

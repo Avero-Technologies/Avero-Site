@@ -1,8 +1,7 @@
 import { PageHero } from "@/components/layout/PageHero";
-import { Container, Section } from "@/components/ui/Section";
+import { Container, Section, SectionIntro } from "@/components/ui/Section";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Reveal } from "@/components/visual/Reveal";
-import { SystemFrame } from "@/components/visual/SystemFrame";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -89,7 +88,6 @@ export default function SecurityPage() {
   return (
     <>
       <PageHero
-        mediaKey="security"
         label="Security"
         title="Security"
         description="Security is part of how we engineer. Controls belong in design, delivery, and operations."
@@ -99,31 +97,29 @@ export default function SecurityPage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-12">
             <Reveal className="lg:col-span-4" variant="left">
-              <p className="tech-label text-signal">Practice</p>
-              <h2 className="font-display mt-3 text-2xl md:text-3xl">
-                Security is built into delivery, not bolted on later.
-              </h2>
-              <p className="mt-4 text-ink-600">
-                This page describes practices we apply in delivery. It is not a compliance claim and
-                does not list certifications.
-              </p>
+              <SectionIntro
+                align="start"
+                size="md"
+                eyebrow="Practice"
+                title="Security is built into delivery, not bolted on later."
+                lead="This page describes practices we apply in delivery. It is not a compliance claim and does not list certifications."
+              />
             </Reveal>
             <Reveal className="lg:col-span-8" variant="right">
-              <SystemFrame className="overflow-hidden">
-                {practices.map((layer, index) => (
+              <div className="diagram-frame glass-list overflow-hidden">
+                {practices.map((layer) => (
                   <article
                     key={layer.code}
-                    className="grid gap-3 border-b border-chalk-200 p-5 last:border-b-0 md:grid-cols-[4rem_1fr]"
-                    style={{ paddingLeft: `${1.25 + Math.min(index, 4) * 0.35}rem` }}
+                    className="grid gap-3 px-6 py-5 md:grid-cols-[4rem_1fr]"
                   >
-                    <p className="font-mono text-xs text-signal">{layer.code}</p>
+                    <p className="tech-label pt-1 text-ink-400">{layer.code}</p>
                     <div>
-                      <h2 className="font-display text-xl text-ink-950">{layer.title}</h2>
+                      <h3 className="font-display text-xl text-ink-950">{layer.title}</h3>
                       <p className="mt-2 text-sm text-ink-600">{layer.body}</p>
                     </div>
                   </article>
                 ))}
-              </SystemFrame>
+              </div>
             </Reveal>
           </div>
         </Container>

@@ -4,9 +4,9 @@ import { Button } from "@/components/ui/Button";
 export default function NotFound() {
   return (
     <Container className="py-20 md:py-28">
-      <div className="mx-auto max-w-2xl rounded-3xl border border-chalk-200 bg-paper p-8 shadow-soft md:p-10">
-        <p className="tech-label text-signal">Page not found</p>
-        <h1 className="font-display mt-3 text-3xl font-bold text-ink-950 md:text-4xl">
+      <div className="mx-auto max-w-2xl glass-card p-8 md:p-10">
+        <p className="tech-label">Page not found</p>
+        <h1 className="font-display mt-3 text-3xl font-medium text-ink-950 md:text-4xl">
           This page is not available.
         </h1>
         <p className="mt-4 max-w-lg text-ink-600">

@@ -22,7 +22,7 @@ export default function CookiesPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Cookie Policy" }]}
       />
       <Section>
-        <Container className="max-w-3xl">
+        <Container prose>
           <div className="prose-legal">
             <p>
               This Cookie Policy explains how {siteConfig.legalName} uses cookies and local browser
@@ -41,8 +41,8 @@ export default function CookiesPage() {
             <h3>Analytics and advertising</h3>
             <p>
               As of the effective date, this production site does not load third-party advertising
-              cookies or marketing pixels. If we add analytics later, we will update this Policy and,
-              where required, request consent before non-essential cookies run.
+              cookies or marketing pixels. If we add analytics later, we will update this Policy
+              and, where required, request consent before non-essential cookies run.
             </p>
 
             <h2>2. Managing preferences</h2>

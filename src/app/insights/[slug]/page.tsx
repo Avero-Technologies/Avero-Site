@@ -3,6 +3,10 @@ import { PageHero } from "@/components/layout/PageHero";
 import { Container, Section } from "@/components/ui/Section";
 import { content } from "@/lib/content";
 import { absoluteUrl, buildMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
+import { CtaBand } from "@/components/sections/CtaBand";
+import { Markdown } from "@/components/ui/Markdown";
+import { formatDate } from "@/lib/format";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -37,7 +41,7 @@ export default async function ArticlePage({ params }: Props) {
     dateModified: article.updatedAt,
     author: article.authors.length
       ? article.authors.map((name) => ({ "@type": "Person", name }))
-      : [{ "@type": "Organization", name: "AVERO TECHNOLOGIES" }],
+      : [{ "@type": "Organization", name: siteConfig.legalName }],
     mainEntityOfPage: absoluteUrl(`/insights/${article.slug}`),
   };
 
@@ -48,7 +52,6 @@ export default async function ArticlePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <PageHero
-        index="INS"
         label="Insights"
         title={article.title}
         description={article.summary}
@@ -57,33 +60,34 @@ export default async function ArticlePage({ params }: Props) {
           { label: "Insights", href: "/insights" },
           { label: article.title },
         ]}
-        identity="editorial"
       />
       <Section>
         <Container prose>
-          <div className="mb-8 flex flex-wrap gap-3 font-mono text-xs text-ink-400 uppercase">
-            <span>{article.category}</span>
-            <span>Published {article.publishedAt}</span>
-            <span>Updated {article.updatedAt}</span>
+          <div className="tech-label flex flex-wrap items-center gap-x-3 gap-y-2 text-ink-600">
+            <span className="text-ink-800">{article.category}</span>
+            <span aria-hidden>·</span>
+            <span>Published {formatDate(article.publishedAt)}</span>
+            <span aria-hidden>·</span>
+            <span>Updated {formatDate(article.updatedAt)}</span>
+            <span aria-hidden>·</span>
             <span>{article.readingTimeMinutes} min</span>
           </div>
           {article.tags.length > 0 ? (
-            <ul className="mb-8 flex flex-wrap gap-2">
+            <ul className="mt-5 flex flex-wrap gap-2">
               {article.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-md border border-chalk-200 bg-chalk-100 px-2 py-1 text-xs text-ink-600"
-                >
+                <li key={tag} className="badge">
                   {tag}
                 </li>
               ))}
             </ul>
           ) : null}
-          <article className="space-y-4 text-base leading-7 text-ink-800 whitespace-pre-wrap">
-            {article.body}
+          <div className="hairline-x my-10" aria-hidden />
+          <article>
+            <Markdown source={article.body} className="text-lg leading-8 text-ink-700" />
           </article>
         </Container>
       </Section>
+      <CtaBand />
     </>
   );
 }

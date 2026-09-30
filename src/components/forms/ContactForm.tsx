@@ -34,11 +34,9 @@ const timelines = [
 type FieldErrors = Record<string, string[] | undefined>;
 type Intent = (typeof intents)[number]["value"] | "";
 
-const fieldClass =
-  "min-h-11 w-full rounded-xl border border-chalk-200 bg-paper px-3.5 text-ink-950 transition-[border-color,box-shadow] duration-150 focus:border-signal focus:outline-none focus:ring-2 focus:ring-signal/20";
+const fieldClass = "field";
 
-const fieldErrorClass =
-  "min-h-11 w-full rounded-xl border border-danger/40 bg-danger/[0.03] px-3.5 text-ink-950 transition-[border-color,box-shadow] duration-150 focus:border-danger focus:outline-none focus:ring-2 focus:ring-danger/20";
+const fieldErrorClass = "field bg-danger/[0.06]";
 
 export function ContactForm() {
   const [pending, setPending] = useState(false);
@@ -105,12 +103,9 @@ export function ContactForm() {
 
   if (success) {
     return (
-      <div
-        role="status"
-        className="rounded-3xl border border-signal/30 bg-signal-subtle p-6 md:p-8"
-      >
-        <p className="tech-label text-signal">Message received</p>
-        <h2 className="font-display mt-3 text-2xl text-ink-950">Thank you. We got your note.</h2>
+      <div role="status" className="glass-modal p-6 md:p-8">
+        <p className="tech-label">Message received</p>
+        <h3 className="font-display mt-3 text-2xl text-ink-950">Thank you. We got your note.</h3>
         <p className="mt-3 max-w-lg text-sm text-ink-700">
           We sent a confirmation to your email. Our team will follow up with a clear next step,
           usually within one business day.
@@ -143,6 +138,7 @@ export function ContactForm() {
           value={intent}
           onChange={(e) => setIntent(e.target.value as Intent)}
           aria-invalid={Boolean(fieldErrors.intent)}
+          aria-describedby={fieldErrors.intent ? "intent-error" : undefined}
         >
           <option value="" disabled>
             Select one
@@ -162,7 +158,14 @@ export function ContactForm() {
       </div>
 
       <div className="grid gap-5 md:grid-cols-2">
-        <Field id="name" label="Name" name="name" required autoComplete="name" errors={fieldErrors.name} />
+        <Field
+          id="name"
+          label="Name"
+          name="name"
+          required
+          autoComplete="name"
+          errors={fieldErrors.name}
+        />
         <Field
           id="workEmail"
           label="Work email"
@@ -210,6 +213,7 @@ export function ContactForm() {
               className={fieldErrors.projectType?.length ? fieldErrorClass : fieldClass}
               defaultValue=""
               aria-invalid={Boolean(fieldErrors.projectType)}
+              aria-describedby={fieldErrors.projectType ? "projectType-error" : undefined}
             >
               <option value="" disabled>
                 Select an area
@@ -234,6 +238,7 @@ export function ContactForm() {
               className={fieldErrors.timeline?.length ? fieldErrorClass : fieldClass}
               defaultValue=""
               aria-invalid={Boolean(fieldErrors.timeline)}
+              aria-describedby={fieldErrors.timeline ? "timeline-error" : undefined}
             >
               <option value="" disabled>
                 Select a timeline
@@ -255,7 +260,12 @@ export function ContactForm() {
       )}
 
       {showProjectDetails ? (
-        <Field id="budget" label="Budget range (optional)" name="budget" errors={fieldErrors.budget} />
+        <Field
+          id="budget"
+          label="Budget range (optional)"
+          name="budget"
+          errors={fieldErrors.budget}
+        />
       ) : null}
 
       <div className="min-w-0">
@@ -270,6 +280,7 @@ export function ContactForm() {
           maxLength={4000}
           className={`${fieldErrors.message?.length ? fieldErrorClass : fieldClass} py-2.5`}
           aria-invalid={Boolean(fieldErrors.message)}
+          aria-describedby={fieldErrors.message ? "message-error" : undefined}
           placeholder={
             intent === "general"
               ? "Ask your question. We will reply with a clear next step."
@@ -282,7 +293,7 @@ export function ContactForm() {
       {error ? (
         <p
           role="alert"
-          className="rounded-xl border border-danger/25 bg-danger/[0.04] px-4 py-3 text-sm text-danger"
+          className="rounded-md bg-danger/[0.08] px-4 py-3 text-sm text-danger shadow-[inset_0_0_0_1px_rgba(242,136,122,0.3)]"
         >
           {error}
         </p>
@@ -348,7 +359,7 @@ function Field({
 function FieldError({ id, errors }: { id: string; errors?: string[] }) {
   if (!errors?.length) return null;
   return (
-    <p id={id} className="mt-1.5 break-words text-sm leading-snug text-danger" role="alert">
+    <p id={id} className="mt-1.5 break-words text-sm leading-snug text-danger">
       {errors[0]}
     </p>
   );

@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/PageHero";
 import { PlaceholderNotice } from "@/components/ui/PlaceholderNotice";
-import { Container, Heading, Section } from "@/components/ui/Section";
+import { CtaBand } from "@/components/sections/CtaBand";
+import { Container, Section } from "@/components/ui/Section";
 import { content } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 
@@ -32,6 +33,7 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <>
       <PageHero
+        label="Case studies"
         title={study.title}
         description={study.summary}
         crumbs={[
@@ -41,46 +43,61 @@ export default async function CaseStudyPage({ params }: Props) {
         ]}
       />
       <Section>
-        <Container className="max-w-3xl space-y-8">
+        <Container className="max-w-4xl">
           {study.placeholder ? (
-            <PlaceholderNotice>
-              This entry demonstrates case-study structure. It is not a client engagement.
-            </PlaceholderNotice>
-          ) : null}
-          {(
-            [
-              ["Problem", study.problem],
-              ["Context", study.context],
-              ["Architecture", study.architecture],
-              ["Engineering challenge", study.engineeringChallenge],
-              ["Security considerations", study.securityConsiderations],
-              ["Implementation", study.implementation],
-              ["Results", study.results],
-              ["Lessons learned", study.lessonsLearned],
-            ] as const
-          ).map(([label, value]) => (
-            <div key={label}>
-              <Heading as="h2">{label}</Heading>
-              <p className="mt-3 text-ink-600">{value}</p>
-            </div>
-          ))}
-          {study.technology.length > 0 ? (
-            <div>
-              <Heading as="h2">Technology</Heading>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {study.technology.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-md border border-chalk-200 bg-chalk-100 px-3 py-1 text-sm"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
+            <div className="mb-8">
+              <PlaceholderNotice>
+                This entry demonstrates case-study structure. It is not a client engagement.
+              </PlaceholderNotice>
             </div>
           ) : null}
+          <div className="glass-card glass-list overflow-hidden">
+            {(
+              [
+                ["Problem", study.problem],
+                ["Context", study.context],
+                ["Architecture", study.architecture],
+                ["Engineering challenge", study.engineeringChallenge],
+                ["Security considerations", study.securityConsiderations],
+                ["Implementation", study.implementation],
+                ["Results", study.results],
+                ["Lessons learned", study.lessonsLearned],
+              ] as const
+            ).map(([label, value], i) => (
+              <div
+                key={label}
+                className="grid gap-2 px-6 py-6 md:grid-cols-[14rem_1fr] md:gap-8 md:px-8"
+              >
+                <div>
+                  <span className="tech-label block text-ink-400">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h2 className="font-display mt-1 text-xl text-ink-950">{label}</h2>
+                </div>
+                <p className="leading-relaxed text-ink-700 md:pt-5">{value}</p>
+              </div>
+            ))}
+            {study.technology.length > 0 ? (
+              <div className="grid gap-3 px-6 py-6 md:grid-cols-[14rem_1fr] md:gap-8 md:px-8">
+                <div>
+                  <span className="tech-label block text-ink-400">09</span>
+                  <h2 className="font-display mt-1 text-xl text-ink-950">Technology</h2>
+                </div>
+                <div className="md:pt-5">
+                  <ul className="flex flex-wrap gap-2">
+                    {study.technology.map((item) => (
+                      <li key={item} className="badge px-3 py-1 text-sm">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ) : null}
+          </div>
         </Container>
       </Section>
+      <CtaBand />
     </>
   );
 }

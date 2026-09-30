@@ -1,10 +1,7 @@
 import { NextResponse } from "next/server";
 import { getEmailProvider } from "@/lib/contact/email";
 import { rateLimit } from "@/lib/contact/rate-limit";
-import {
-  newsletterConfirmationEmail,
-  newsletterTeamNotifyEmail,
-} from "@/lib/contact/templates";
+import { newsletterConfirmationEmail, newsletterTeamNotifyEmail } from "@/lib/contact/templates";
 import { newsletterSchema } from "@/lib/newsletter/schema";
 import { siteConfig } from "@/lib/site";
 import { fieldErrorsFromZod, firstIssueMessage } from "@/lib/validation/messages";
@@ -56,7 +53,7 @@ export async function POST(request: Request) {
   const already = subscribers.has(email);
   subscribers.add(email);
   const source = parsed.data.source ?? "site";
-  const from = process.env.CONTACT_FROM_EMAIL ?? "noreply@avero.com";
+  const from = process.env.CONTACT_FROM_EMAIL ?? siteConfig.noreplyEmail;
   const teamTo = process.env.CONTACT_TO_EMAIL;
 
   try {

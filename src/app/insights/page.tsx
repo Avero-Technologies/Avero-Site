@@ -4,10 +4,13 @@ import { Container, Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/visual/Reveal";
 import { content } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
+import { CtaBand } from "@/components/sections/CtaBand";
+import { formatDate } from "@/lib/format";
 
 export const metadata = buildMetadata({
   title: "Insights",
-  description: "Engineering insights from Avero on AI, cloud, security, platforms, and reliability.",
+  description:
+    "Engineering insights from Avero on AI, cloud, security, platforms, and reliability.",
   path: "/insights",
 });
 
@@ -18,7 +21,6 @@ export default async function InsightsPage() {
   return (
     <>
       <PageHero
-        mediaKey="data"
         label="Insights"
         title="Engineering notes from the field"
         description="Practical writing on delivery, security, platforms, AI evaluation, and cloud architecture."
@@ -29,10 +31,7 @@ export default async function InsightsPage() {
           <Reveal>
             <div className="mb-8 flex flex-wrap gap-2">
               {categories.map((category) => (
-                <span
-                  key={category}
-                  className="rounded-full border border-chalk-200 bg-paper px-3 py-1 text-xs font-semibold tracking-wide text-ink-600 uppercase"
-                >
+                <span key={category} className="badge px-3 py-1">
                   {category}
                 </span>
               ))}
@@ -46,30 +45,28 @@ export default async function InsightsPage() {
                   href={`/insights/${article.slug}`}
                   className="surface-card group flex h-full flex-col p-6 no-underline"
                 >
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-ink-400">
-                    <span className="rounded-md bg-signal-subtle px-2 py-0.5 text-signal">
-                      {article.category}
-                    </span>
-                    <span>
-                      {new Date(article.publishedAt).toLocaleDateString("en-US", {
-                        year: "numeric",
-                        month: "short",
-                        day: "numeric",
-                      })}
-                    </span>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-ink-600">
+                    <span className="badge">{article.category}</span>
+                    <span>{formatDate(article.publishedAt)}</span>
+                    <span aria-hidden>·</span>
                     <span>{article.readingTimeMinutes} min read</span>
                   </div>
-                  <h2 className="font-display mt-4 text-2xl font-semibold text-ink-950 group-hover:text-signal">
+                  <h2 className="font-display mt-4 text-2xl font-medium text-ink-950 group-hover:text-accent">
                     {article.title}
                   </h2>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-600">{article.summary}</p>
-                  <p className="mt-5 text-sm font-semibold text-signal">Read article →</p>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-600">
+                    {article.summary}
+                  </p>
+                  <p className="mt-5 text-sm font-medium text-accent">
+                    Read article <span aria-hidden="true">→</span>
+                  </p>
                 </Link>
               </Reveal>
             ))}
           </div>
         </Container>
       </Section>
+      <CtaBand />
     </>
   );
 }

@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Source_Sans_3, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/layout/SkipLink";
-import { BootLoader } from "@/components/system/BootLoader";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import { PageTransition } from "@/components/system/PageTransition";
 import { ScrollProgressBar } from "@/components/system/ScrollProgressBar";
-import { ThemeProvider } from "@/components/system/ThemeProvider";
 import { buildMetadata, organizationJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
@@ -15,30 +14,26 @@ const display = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
-  weight: ["500", "600", "700"],
-  fallback: ["Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
+  weight: ["400", "500", "700"],
   adjustFontFallback: true,
   preload: true,
 });
 
-const sans = Source_Sans_3({
+const sans = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
-  fallback: ["Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
   adjustFontFallback: true,
   preload: true,
 });
 
-const mono = IBM_Plex_Mono({
+const mono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
   weight: ["400", "500"],
-  fallback: ["Consolas", "Menlo", "monospace"],
   adjustFontFallback: true,
-  preload: true,
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -62,7 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var d=document.documentElement;d.classList.add('avero-js');if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('avero-reduce');}d.classList.add('avero-ready');}catch(e){document.documentElement.classList.add('avero-js','avero-ready');}})();`,
+            __html: `(function(){try{var d=document.documentElement;d.classList.add('avero-js');if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('avero-reduce');}}catch(e){document.documentElement.classList.add('avero-js');}})();`,
           }}
         />
       </head>
@@ -72,14 +67,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
         />
         <SkipLink />
-        <ThemeProvider>
-          <BootLoader />
+        <MotionProvider>
           <ScrollProgressBar />
           <PageTransition />
           <SiteHeader />
           <main id="main">{children}</main>
           <SiteFooter />
-        </ThemeProvider>
+        </MotionProvider>
       </body>
     </html>
   );

@@ -11,9 +11,9 @@ export default function Error({
 }) {
   return (
     <Container className="py-20 md:py-28">
-      <div className="mx-auto max-w-2xl rounded-3xl border border-chalk-200 bg-paper p-8 shadow-soft md:p-10">
-        <p className="tech-label text-signal">Something went wrong</p>
-        <h1 className="font-display mt-3 text-3xl font-bold text-ink-950 md:text-4xl">
+      <div className="mx-auto max-w-2xl glass-card p-8 md:p-10">
+        <p className="tech-label">Something went wrong</p>
+        <h1 className="font-display mt-3 text-3xl font-medium text-ink-950 md:text-4xl">
           We hit an unexpected problem.
         </h1>
         <p className="mt-4 max-w-lg text-ink-600">

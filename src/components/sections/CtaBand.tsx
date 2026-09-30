@@ -1,5 +1,3 @@
-"use client";
-
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Section";
 import { Reveal } from "@/components/visual/Reveal";
@@ -18,17 +16,19 @@ export function CtaBand({
   primaryLabel = "Talk to us",
 }: CtaBandProps) {
   return (
-    <section className="section-y" style={{ background: "var(--footer-bg)", color: "var(--footer-fg)" }}>
+    <section className="section-y">
       <Container>
         <Reveal variant="fade">
-          <div className="rounded-3xl border border-white/15 p-8 md:p-12">
-            <p className="text-xs font-semibold tracking-[0.12em] text-signal">Next step</p>
-            <h2 className="font-display mt-4 max-w-3xl text-3xl text-balance md:text-5xl">{title}</h2>
-            <p className="mt-4 max-w-2xl text-lg" style={{ color: "var(--footer-muted)" }}>
-              {description}
-            </p>
-            <div className="mt-8">
-              <Button href={primaryHref}>{primaryLabel}</Button>
+          <div className="glass-modal spotlight px-6 py-14 text-center md:px-12 md:py-20">
+            <p className="eyebrow">Next step</p>
+            <h2 className="font-display text-skywash mx-auto mt-5 max-w-3xl text-balance text-3xl leading-[1.16] md:text-[44px]">
+              {title}
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-base text-ink-700 md:text-lg">{description}</p>
+            <div className="mt-8 flex justify-center">
+              <Button href={primaryHref} size="lg">
+                {primaryLabel}
+              </Button>
             </div>
           </div>
         </Reveal>

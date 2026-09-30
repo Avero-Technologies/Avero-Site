@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Container, Section } from "@/components/ui/Section";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { DetailTabs } from "@/components/ui/DetailTabs";
+import { Markdown } from "@/components/ui/Markdown";
 import { Reveal } from "@/components/visual/Reveal";
 import { content } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
@@ -47,27 +48,23 @@ export default async function SolutionDetailPage({ params }: Props) {
       id: "problem",
       label: "Problem",
       body: solution.problem,
-      mediaKey: "office" as const,
     },
     {
       id: "outcome",
       label: "Outcome",
       body: solution.outcome,
-      mediaKey: "delivery" as const,
     },
     {
       id: "approach",
       label: "Approach",
       body: solution.approach,
-      mediaKey: "engineering" as const,
     },
     ...(solution.body
       ? [
           {
             id: "detail",
             label: "Detail",
-            body: solution.body.replace(/\s+/g, " ").trim(),
-            mediaKey: "cloud" as const,
+            body: <Markdown source={solution.body} />,
           },
         ]
       : []),
@@ -76,7 +73,6 @@ export default async function SolutionDetailPage({ params }: Props) {
   return (
     <>
       <PageHero
-        mediaKey="delivery"
         label="Solution"
         title={solution.title}
         description={solution.outcome}
@@ -95,14 +91,14 @@ export default async function SolutionDetailPage({ params }: Props) {
 
             <Reveal className="space-y-6 lg:col-span-4" variant="right">
               {relatedCapabilities.length > 0 ? (
-                <div className="rounded-3xl border border-chalk-200 bg-chalk-50 p-5">
-                  <p className="tech-label text-signal">Capabilities</p>
+                <div className="glass-card p-5">
+                  <p className="tech-label">Capabilities</p>
                   <ul className="mt-4 space-y-2">
                     {relatedCapabilities.map((cap) => (
                       <li key={cap.slug}>
                         <Link
                           href={`/capabilities/${cap.slug}`}
-                          className="text-sm font-medium text-ink-800 no-underline hover:text-signal"
+                          className="text-sm font-medium text-ink-800 no-underline hover:text-accent"
                         >
                           {cap.name}
                         </Link>
@@ -113,14 +109,14 @@ export default async function SolutionDetailPage({ params }: Props) {
               ) : null}
 
               {relatedServices.length > 0 ? (
-                <div className="rounded-3xl border border-chalk-200 bg-paper p-5 shadow-soft">
-                  <p className="tech-label text-signal">Related services</p>
+                <div className="glass-card p-5">
+                  <p className="tech-label">Related services</p>
                   <ul className="mt-4 space-y-3">
                     {relatedServices.map((service) => (
                       <li key={service.slug}>
                         <Link
                           href={`/services/${service.slug}`}
-                          className="block text-sm font-semibold text-ink-950 no-underline hover:text-signal"
+                          className="block text-sm font-medium text-ink-950 no-underline hover:text-accent"
                         >
                           {service.title}
                         </Link>

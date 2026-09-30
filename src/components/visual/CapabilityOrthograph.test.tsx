@@ -1,15 +1,11 @@
 /**
  * @vitest-environment jsdom
  */
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { CapabilityOrthograph } from "@/components/visual/CapabilityOrthograph";
 import type { Capability } from "@/types/content";
-
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: vi.fn() }),
-}));
 
 const caps = [
   {
@@ -47,8 +43,11 @@ describe("CapabilityOrthograph", () => {
 
     expect(screen.getByRole("heading", { name: "Avero AI" })).toBeInTheDocument();
 
-    await user.click(screen.getByRole("option", { name: /Cloud/i }));
+    const cloud = screen.getByRole("button", { name: "Cloud" });
+    expect(cloud).toHaveAttribute("aria-pressed", "false");
+    await user.click(cloud);
 
+    expect(cloud).toHaveAttribute("aria-pressed", "true");
     expect(await screen.findByRole("heading", { name: "Avero Cloud" })).toBeInTheDocument();
     expect(screen.getByText("Cloud summary")).toBeInTheDocument();
   });

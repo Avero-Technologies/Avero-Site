@@ -22,13 +22,13 @@ export default function PrivacyPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]}
       />
       <Section>
-        <Container className="max-w-3xl">
+        <Container prose>
           <div className="prose-legal">
             <p>
               This Privacy Policy explains how {siteConfig.legalName} (“Avero”, “we”, “us”) collects
-              and uses personal data when you use our website and contact channels. It is written for
-              clarity for website visitors. Jurisdiction-specific requirements may require additional
-              notices for certain processing activities.
+              and uses personal data when you use our website and contact channels. It is written
+              for clarity for website visitors. Jurisdiction-specific requirements may require
+              additional notices for certain processing activities.
             </p>
 
             <h2>1. Controller</h2>
@@ -54,8 +54,8 @@ export default function PrivacyPage() {
             <h3>Technical and security logs</h3>
             <p>
               Servers may process IP address, user agent, request path, and similar logs needed to
-              operate, secure, and debug the site. We do not use the contact form to request passwords,
-              payment card data, or government ID numbers.
+              operate, secure, and debug the site. We do not use the contact form to request
+              passwords, payment card data, or government ID numbers.
             </p>
 
             <h2>3. Purposes and legal bases</h2>
@@ -65,8 +65,8 @@ export default function PrivacyPage() {
                 interests / steps prior to contract, as applicable.
               </li>
               <li>
-                <strong>Secure and operate the website</strong>, legitimate interests in integrity and
-                availability; legal obligations where applicable.
+                <strong>Secure and operate the website</strong>, legitimate interests in integrity
+                and availability; legal obligations where applicable.
               </li>
               <li>
                 <strong>Improve site reliability</strong>, limited technical diagnostics; we do not
@@ -76,26 +76,26 @@ export default function PrivacyPage() {
 
             <h2>4. Sharing</h2>
             <p>
-              We do not sell personal data. We may share data with service providers who process it on
-              our instructions (for example email delivery or hosting), and when required by law or to
-              protect rights, safety, and security. Providers are expected to protect data
+              We do not sell personal data. We may share data with service providers who process it
+              on our instructions (for example email delivery or hosting), and when required by law
+              or to protect rights, safety, and security. Providers are expected to protect data
               appropriately.
             </p>
 
             <h2>5. Retention</h2>
             <p>
-              Contact submissions are retained as long as needed to respond and manage follow-up, then
-              deleted or archived according to internal retention practice, unless a longer period is
-              required for legal claims or compliance. Server logs are retained for a limited
-              operational window.
+              Contact submissions are retained as long as needed to respond and manage follow-up,
+              then deleted or archived according to internal retention practice, unless a longer
+              period is required for legal claims or compliance. Server logs are retained for a
+              limited operational window.
             </p>
 
             <h2>6. Security</h2>
             <p>
               We apply reasonable technical and organizational measures (HTTPS, security headers,
-              validation, and rate limiting on the contact form). No method of transmission or storage is
-              completely secure. Do not send secrets or highly sensitive personal data through website
-              forms.
+              validation, and rate limiting on the contact form). No method of transmission or
+              storage is completely secure. Do not send secrets or highly sensitive personal data
+              through website forms.
             </p>
 
             <h2>7. International transfers</h2>
@@ -107,10 +107,10 @@ export default function PrivacyPage() {
 
             <h2>8. Your rights</h2>
             <p>
-              Depending on your location, you may have rights to access, correct, delete, restrict, or
-              object to certain processing, and to lodge a complaint with a supervisory authority.
-              Contact us at <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> to exercise
-              applicable rights. We may need to verify your request.
+              Depending on your location, you may have rights to access, correct, delete, restrict,
+              or object to certain processing, and to lodge a complaint with a supervisory
+              authority. Contact us at <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>{" "}
+              to exercise applicable rights. We may need to verify your request.
             </p>
 
             <h2>9. Children</h2>
