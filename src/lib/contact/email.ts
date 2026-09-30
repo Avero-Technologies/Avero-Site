@@ -65,3 +65,12 @@ export function getEmailProvider(): EmailProvider {
   }
   return new ConsoleEmailProvider();
 }
+
+/**
+ * Formats a sender with a display name, e.g. `Avero Newsletter <noreply@domain>`.
+ * Accepts either a bare address or an existing "Name <address>" value from env.
+ */
+export function withSenderName(displayName: string, from: string): string {
+  const address = /<([^>]+)>/.exec(from)?.[1] ?? from.trim();
+  return `${displayName} <${address}>`;
+}

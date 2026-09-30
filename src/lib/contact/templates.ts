@@ -19,15 +19,25 @@ const INTENT_LABELS: Record<string, string> = {
   careers: "Careers",
 };
 
-const BRAND = {
-  ink: "#050b14",
-  muted: "#5a6a7a",
-  line: "#e4e9ee",
-  paper: "#ffffff",
-  canvas: "#f3f6f8",
-  signal: "#0d9eab",
-  signalSoft: "#e8f7f9",
+/**
+ * The site's midnight palette, flattened to solid hex: many email clients (notably
+ * Outlook) drop rgba and CSS variables, so translucent glass becomes its nearest solid.
+ */
+const THEME = {
+  canvas: "#05060f",
+  card: "#0a0c19",
+  panel: "#10131f",
+  line: "#1c2233",
+  heading: "#d8ecf8",
+  body: "#c7d3ea",
+  muted: "#9da7ba",
+  helper: "#7a849a",
+  accent: "#b6d9fc",
+  violet: "#663af3",
 } as const;
+
+const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif";
+const MONO = "'JetBrains Mono',SFMono-Regular,Menlo,Consolas,monospace";
 
 function escapeHtml(value: string): string {
   return value
@@ -47,13 +57,64 @@ function intentLabel(intent: string): string {
   return INTENT_LABELS[intent] ?? intent;
 }
 
+function siteHost(): string {
+  try {
+    return new URL(siteConfig.url).host;
+  } catch {
+    return siteConfig.url;
+  }
+}
+
+/** Small tracked-caps label, the email version of the site's eyebrow. */
+function eyebrow(label: string): string {
+  return `<p style="margin:0 0 12px 0;font-family:${MONO};font-size:11px;line-height:1.4;letter-spacing:0.12em;text-transform:uppercase;color:${THEME.muted};">${escapeHtml(label)}</p>`;
+}
+
+function heading(text: string): string {
+  return `<h1 style="margin:0 0 16px 0;font-family:${FONT};font-size:26px;line-height:1.25;font-weight:500;letter-spacing:-0.01em;color:${THEME.heading};">${escapeHtml(text)}</h1>`;
+}
+
+function paragraph(html: string, color: string = THEME.body): string {
+  return `<p style="margin:0 0 14px 0;font-family:${FONT};font-size:15px;line-height:1.65;color:${color};">${html}</p>`;
+}
+
+/** Framed detail rows, like the site's glass cards. */
+function detailPanel(rows: { label: string; value: string }[]): string {
+  const body = rows
+    .map(
+      ({ label, value }, i) => `
+        <p style="margin:${i === 0 ? "0" : "14px"} 0 0 0;font-family:${MONO};font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:${THEME.helper};">${escapeHtml(label)}</p>
+        <p style="margin:4px 0 0 0;font-family:${FONT};font-size:15px;line-height:1.5;color:${THEME.heading};">${escapeHtml(value)}</p>`,
+    )
+    .join("");
+  return `
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="${THEME.panel}" style="margin:8px 0 20px 0;background:${THEME.panel};border:1px solid ${THEME.line};border-radius:12px;">
+      <tr><td style="padding:18px 20px;">${body}</td></tr>
+    </table>`;
+}
+
+/** Pill CTA in the site's violet, the one chromatic accent. */
+function button(label: string, href: string): string {
+  return `
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 4px 0;">
+      <tr>
+        <td bgcolor="${THEME.violet}" style="border-radius:999px;background:${THEME.violet};">
+          <a href="${escapeHtml(href)}" style="display:inline-block;padding:12px 24px;font-family:${FONT};font-size:14px;font-weight:600;line-height:1;color:#ffffff;text-decoration:none;border-radius:999px;">${escapeHtml(label)} &rarr;</a>
+        </td>
+      </tr>
+    </table>`;
+}
+
 function emailShell(options: {
   preheader: string;
   title: string;
+  kicker: string;
   bodyHtml: string;
+  footerNote?: string;
 }): string {
-  const { preheader, title, bodyHtml } = options;
+  const { preheader, title, kicker, bodyHtml, footerNote } = options;
   const year = new Date().getFullYear();
+  const logo = `${siteConfig.url.replace(/\/$/, "")}/brand/avero-mark-email.png`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -61,66 +122,70 @@ function emailShell(options: {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="supported-color-schemes" content="dark" />
   <title>${escapeHtml(title)}</title>
+  <style>
+    :root { color-scheme: dark; supported-color-schemes: dark; }
+    a { color: ${THEME.accent}; }
+    @media (max-width: 600px) { .px { padding-left: 22px !important; padding-right: 22px !important; } }
+  </style>
 </head>
-<body style="margin:0;padding:0;background:${BRAND.canvas};-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+<body bgcolor="${THEME.canvas}" style="margin:0;padding:0;background:${THEME.canvas};-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
   <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;visibility:hidden;mso-hide:all;">
     ${escapeHtml(preheader)}
   </div>
-  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:${BRAND.canvas};">
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="${THEME.canvas}" style="background:${THEME.canvas};">
     <tr>
-      <td align="center" style="padding:32px 16px;">
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:560px;background:${BRAND.paper};border:1px solid ${BRAND.line};">
+      <td align="center" style="padding:40px 16px;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="${THEME.card}" style="max-width:560px;background:${THEME.card};border:1px solid ${THEME.line};border-radius:16px;">
           <tr>
-            <td style="height:4px;background:${BRAND.signal};font-size:0;line-height:0;">&nbsp;</td>
-          </tr>
-          <tr>
-            <td style="padding:28px 32px 8px 32px;">
-              <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.2;letter-spacing:-0.02em;color:${BRAND.ink};">
-                ${escapeHtml(siteConfig.name)}
-              </p>
-              <p style="margin:6px 0 0 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:${BRAND.muted};">
-                ${escapeHtml(siteConfig.tagline)}
-              </p>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:8px 32px 0 32px;">
-              <div style="height:1px;background:${BRAND.line};line-height:1px;font-size:1px;">&nbsp;</div>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:28px 32px 8px 32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:${BRAND.ink};">
-              ${bodyHtml}
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:8px 32px 28px 32px;">
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+            <td class="px" style="padding:28px 36px 22px 36px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
                 <tr>
-                  <td style="border-radius:8px;background:${BRAND.signal};">
-                    <a href="${escapeHtml(siteConfig.url)}" style="display:inline-block;padding:12px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;color:#ffffff;text-decoration:none;">
-                      Visit averotechnologies.com
-                    </a>
+                  <td width="44" style="vertical-align:middle;">
+                    <img src="${escapeHtml(logo)}" width="40" height="40" alt="Avero" style="display:block;border:0;border-radius:10px;" />
+                  </td>
+                  <td style="vertical-align:middle;padding-left:12px;">
+                    <p style="margin:0;font-family:${FONT};font-size:17px;line-height:1.1;font-weight:700;letter-spacing:-0.02em;color:${THEME.heading};">${escapeHtml(siteConfig.name)}</p>
+                    <p style="margin:3px 0 0 0;font-family:${FONT};font-size:9px;line-height:1;letter-spacing:0.18em;text-transform:uppercase;color:${THEME.helper};">Technologies</p>
+                  </td>
+                  <td align="right" style="vertical-align:middle;font-family:${MONO};font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:${THEME.helper};">
+                    ${escapeHtml(kicker)}
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
           <tr>
-            <td style="padding:0 32px 28px 32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
-              <div style="height:1px;background:${BRAND.line};line-height:1px;font-size:1px;margin-bottom:20px;">&nbsp;</div>
-              <p style="margin:0 0 4px 0;font-size:14px;font-weight:600;color:${BRAND.ink};">${escapeHtml(siteConfig.legalName)}</p>
-              <p style="margin:0 0 2px 0;font-size:13px;line-height:1.5;color:${BRAND.muted};">
-                <a href="mailto:${escapeHtml(siteConfig.email)}" style="color:${BRAND.signal};text-decoration:none;">${escapeHtml(siteConfig.email)}</a>
+            <td style="padding:0 36px;" class="px">
+              <div style="height:1px;line-height:1px;font-size:1px;background:${THEME.line};">&nbsp;</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="px" style="padding:30px 36px 14px 36px;">
+              ${bodyHtml}
+            </td>
+          </tr>
+          <tr>
+            <td class="px" style="padding:10px 36px 30px 36px;">
+              <div style="height:1px;line-height:1px;font-size:1px;background:${THEME.line};margin-bottom:22px;">&nbsp;</div>
+              <p style="margin:0 0 6px 0;font-family:${FONT};font-size:13px;font-weight:600;color:${THEME.body};">${escapeHtml(siteConfig.legalName)}</p>
+              <p style="margin:0 0 4px 0;font-family:${FONT};font-size:13px;line-height:1.6;">
+                <a href="mailto:${escapeHtml(siteConfig.email)}" style="color:${THEME.accent};text-decoration:none;">${escapeHtml(siteConfig.email)}</a>
+                <span style="color:${THEME.helper};">&nbsp;&middot;&nbsp;</span>
+                <a href="${escapeHtml(siteConfig.url)}" style="color:${THEME.accent};text-decoration:none;">${escapeHtml(siteHost())}</a>
               </p>
-              <p style="margin:0 0 2px 0;font-size:13px;line-height:1.5;color:${BRAND.muted};">
-                <a href="tel:${escapeHtml(siteConfig.phoneTel)}" style="color:${BRAND.muted};text-decoration:none;">${escapeHtml(siteConfig.phoneDisplay)}</a>
-                &nbsp;·&nbsp;
-                <a href="tel:${escapeHtml(siteConfig.phoneSecondaryTel)}" style="color:${BRAND.muted};text-decoration:none;">${escapeHtml(siteConfig.phoneSecondaryDisplay)}</a>
+              <p style="margin:0;font-family:${MONO};font-size:12px;line-height:1.6;color:${THEME.helper};">
+                ${escapeHtml(siteConfig.phoneDisplay)}&nbsp;&middot;&nbsp;${escapeHtml(siteConfig.phoneSecondaryDisplay)}
               </p>
-              <p style="margin:16px 0 0 0;font-size:11px;line-height:1.5;color:${BRAND.muted};">
-                © ${year} ${escapeHtml(siteConfig.legalName)}. Systems built for production.
+              ${
+                footerNote
+                  ? `<p style="margin:16px 0 0 0;font-family:${FONT};font-size:12px;line-height:1.6;color:${THEME.helper};">${footerNote}</p>`
+                  : ""
+              }
+              <p style="margin:16px 0 0 0;font-family:${FONT};font-size:11px;line-height:1.6;color:${THEME.helper};">
+                &copy; ${year} ${escapeHtml(siteConfig.legalName)}. ${escapeHtml(siteConfig.tagline)}
               </p>
             </td>
           </tr>
@@ -136,7 +201,7 @@ export function contactAcknowledgementEmail(input: ContactAckInput): OutboundEma
   const name = firstName(input.name);
   const intent = intentLabel(input.intent);
   const topic = input.lookingToBuild.trim();
-  const subject = `We received your message — ${siteConfig.legalName}`;
+  const subject = `We received your message | ${siteConfig.legalName}`;
 
   const text = [
     `Hi ${name},`,
@@ -158,36 +223,22 @@ export function contactAcknowledgementEmail(input: ContactAckInput): OutboundEma
     siteConfig.url,
   ].join("\n");
 
-  const bodyHtml = `
-    <p style="margin:0 0 16px 0;font-size:16px;line-height:1.55;color:${BRAND.ink};">Hi ${escapeHtml(name)},</p>
-    <p style="margin:0 0 12px 0;font-size:15px;line-height:1.6;color:${BRAND.ink};">
-      Thank you for reaching out to <strong>${escapeHtml(siteConfig.legalName)}</strong>.
-      We have received your message and will reply with a clear next step.
-    </p>
-    <p style="margin:0 0 20px 0;font-size:15px;line-height:1.6;color:${BRAND.muted};">
-      We typically respond within one business day. If your note is urgent, reply to this email or call us directly.
-    </p>
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:${BRAND.signalSoft};border:1px solid #cfeef2;">
-      <tr>
-        <td style="padding:16px 18px;">
-          <p style="margin:0 0 10px 0;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:${BRAND.signal};font-weight:700;">
-            Your submission
-          </p>
-          <p style="margin:0 0 8px 0;font-size:14px;line-height:1.5;color:${BRAND.ink};">
-            <span style="color:${BRAND.muted};">Intent</span><br />
-            <strong>${escapeHtml(intent)}</strong>
-          </p>
-          <p style="margin:0;font-size:14px;line-height:1.5;color:${BRAND.ink};">
-            <span style="color:${BRAND.muted};">Topic</span><br />
-            <strong>${escapeHtml(topic)}</strong>
-          </p>
-        </td>
-      </tr>
-    </table>
-    <p style="margin:20px 0 0 0;font-size:14px;line-height:1.6;color:${BRAND.muted};">
-      We look forward to continuing the conversation.
-    </p>
-  `;
+  const bodyHtml = [
+    eyebrow("Message received"),
+    heading(`Thanks, ${name}.`),
+    paragraph(
+      `Thank you for reaching out to <strong style="color:${THEME.heading};font-weight:600;">${escapeHtml(siteConfig.legalName)}</strong>. We have received your message and will reply with a clear next step.`,
+    ),
+    paragraph(
+      "We typically respond within one business day. If your note is urgent, reply to this email or call us directly.",
+      THEME.muted,
+    ),
+    detailPanel([
+      { label: "Intent", value: intent },
+      { label: "Topic", value: topic },
+    ]),
+    button("Visit our site", siteConfig.url),
+  ].join("");
 
   return {
     subject,
@@ -195,115 +246,103 @@ export function contactAcknowledgementEmail(input: ContactAckInput): OutboundEma
     html: emailShell({
       preheader: "We received your message and will reply with a clear next step.",
       title: subject,
+      kicker: "Talk to us",
       bodyHtml,
     }),
   };
 }
 
-export function newsletterConfirmationEmail(email: string): OutboundEmail {
-  const subject = `You're subscribed — ${siteConfig.legalName}`;
+export function newsletterConfirmationEmail(
+  email: string,
+  options: { returning?: boolean } = {},
+): OutboundEmail {
+  const returning = options.returning ?? false;
+  const subject = returning
+    ? "Welcome back to the Avero Newsletter"
+    : "Welcome to the Avero Newsletter";
+  const insightsUrl = `${siteConfig.url.replace(/\/$/, "")}/insights`;
 
   const text = [
-    "Welcome to the Avero Technologies list.",
+    returning ? "Welcome back to the Avero Newsletter." : "Welcome to the Avero Newsletter.",
     "",
     `You're subscribed as ${email}.`,
     "",
-    "Expect occasional notes on engineering, architecture, security, and delivery — practical writing for teams shipping production systems.",
+    "Expect occasional, practical notes on engineering, architecture, security, and delivery, written for teams shipping production systems.",
     "",
-    "No spam. Low volume. Reply anytime if you prefer to unsubscribe.",
+    `Start with our latest insights: ${insightsUrl}`,
+    "",
+    "Low volume, no spam. To unsubscribe at any time, reply to this email and we'll remove you.",
     "",
     siteConfig.legalName,
     siteConfig.email,
     siteConfig.url,
   ].join("\n");
 
-  const bodyHtml = `
-    <p style="margin:0 0 8px 0;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:${BRAND.signal};font-weight:700;">
-      Subscription confirmed
-    </p>
-    <p style="margin:0 0 16px 0;font-size:22px;line-height:1.3;font-family:Georgia,'Times New Roman',serif;color:${BRAND.ink};">
-      You're on the list.
-    </p>
-    <p style="margin:0 0 12px 0;font-size:15px;line-height:1.6;color:${BRAND.ink};">
-      Thanks for subscribing to updates from <strong>${escapeHtml(siteConfig.legalName)}</strong>.
-    </p>
-    <p style="margin:0 0 20px 0;font-size:15px;line-height:1.6;color:${BRAND.muted};">
-      We'll share occasional notes on engineering, architecture, security, and delivery — practical writing for teams shipping production systems.
-    </p>
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:${BRAND.signalSoft};border:1px solid #cfeef2;">
-      <tr>
-        <td style="padding:16px 18px;">
-          <p style="margin:0 0 6px 0;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:${BRAND.signal};font-weight:700;">
-            Subscribed as
-          </p>
-          <p style="margin:0;font-size:15px;line-height:1.5;color:${BRAND.ink};font-weight:600;">
-            ${escapeHtml(email)}
-          </p>
-        </td>
-      </tr>
-    </table>
-    <p style="margin:20px 0 0 0;font-size:14px;line-height:1.6;color:${BRAND.muted};">
-      No spam. Low volume. Prefer to leave the list? Reply to this email and we'll remove you.
-    </p>
-  `;
+  const bodyHtml = [
+    eyebrow(returning ? "Subscription renewed" : "Subscription confirmed"),
+    heading(returning ? "Good to have you back." : "You're on the list."),
+    paragraph(
+      `Thanks for subscribing to the <strong style="color:${THEME.heading};font-weight:600;">Avero Newsletter</strong>.`,
+    ),
+    paragraph(
+      "Expect occasional, practical notes on engineering, architecture, security, and delivery, written for teams shipping production systems.",
+      THEME.muted,
+    ),
+    detailPanel([{ label: "Subscribed as", value: email }]),
+    button("Read the latest insights", insightsUrl),
+  ].join("");
 
   return {
     subject,
     text,
     html: emailShell({
-      preheader: "Subscription confirmed. Occasional engineering notes from Avero Technologies.",
+      preheader: "Occasional, practical engineering notes from Avero Technologies.",
       title: subject,
+      kicker: "Newsletter",
       bodyHtml,
+      footerNote:
+        "Low volume, no spam. To unsubscribe at any time, reply to this email and we'll remove you.",
     }),
   };
 }
 
-export function newsletterTeamNotifyEmail(email: string, source?: string): OutboundEmail {
-  const subject = `[Avero newsletter] New subscriber`;
+export function newsletterTeamNotifyEmail(
+  email: string,
+  source?: string,
+  options: { returning?: boolean } = {},
+): OutboundEmail {
+  const returning = options.returning ?? false;
+  const subject = returning
+    ? "[Avero Newsletter] Subscriber returned"
+    : "[Avero Newsletter] New subscriber";
   const when = new Date().toISOString();
   const sourceLabel = source ?? "site";
 
   const text = [
-    "New newsletter subscription",
+    returning ? "A previous subscriber re-subscribed" : "New newsletter subscription",
     "",
     `Email: ${email}`,
     `Source: ${sourceLabel}`,
     `Time: ${when}`,
   ].join("\n");
 
-  const bodyHtml = `
-    <p style="margin:0 0 8px 0;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:${BRAND.signal};font-weight:700;">
-      Internal notice
-    </p>
-    <p style="margin:0 0 16px 0;font-size:20px;line-height:1.3;font-family:Georgia,'Times New Roman',serif;color:${BRAND.ink};">
-      New newsletter subscriber
-    </p>
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:${BRAND.signalSoft};border:1px solid #cfeef2;">
-      <tr>
-        <td style="padding:16px 18px;">
-          <p style="margin:0 0 10px 0;font-size:14px;line-height:1.5;color:${BRAND.ink};">
-            <span style="color:${BRAND.muted};">Email</span><br />
-            <strong>${escapeHtml(email)}</strong>
-          </p>
-          <p style="margin:0 0 10px 0;font-size:14px;line-height:1.5;color:${BRAND.ink};">
-            <span style="color:${BRAND.muted};">Source</span><br />
-            <strong>${escapeHtml(sourceLabel)}</strong>
-          </p>
-          <p style="margin:0;font-size:14px;line-height:1.5;color:${BRAND.ink};">
-            <span style="color:${BRAND.muted};">Time</span><br />
-            <strong>${escapeHtml(when)}</strong>
-          </p>
-        </td>
-      </tr>
-    </table>
-  `;
+  const bodyHtml = [
+    eyebrow("Internal notice"),
+    heading(returning ? "Subscriber returned" : "New newsletter subscriber"),
+    detailPanel([
+      { label: "Email", value: email },
+      { label: "Source", value: sourceLabel },
+      { label: "Time", value: when },
+    ]),
+  ].join("");
 
   return {
     subject,
     text,
     html: emailShell({
-      preheader: `New subscriber: ${email}`,
+      preheader: `${returning ? "Returning subscriber" : "New subscriber"}: ${email}`,
       title: subject,
+      kicker: "Internal",
       bodyHtml,
     }),
   };

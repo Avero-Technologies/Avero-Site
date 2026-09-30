@@ -160,7 +160,7 @@ export default async function HomePage() {
             <SectionIntro
               eyebrow="How we work"
               title="One engineering rhythm. Three outcomes."
-              lead="Immersive delivery across build, secure, and operate — not bolted-on afterthoughts."
+              lead="Immersive delivery across build, secure, and operate, not bolted-on afterthoughts."
             />
           </Reveal>
 

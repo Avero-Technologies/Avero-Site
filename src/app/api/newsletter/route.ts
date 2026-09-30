@@ -1,14 +1,15 @@
 import { NextResponse } from "next/server";
-import { getEmailProvider } from "@/lib/contact/email";
+import { getEmailProvider, withSenderName } from "@/lib/contact/email";
 import { rateLimit } from "@/lib/contact/rate-limit";
 import { newsletterConfirmationEmail, newsletterTeamNotifyEmail } from "@/lib/contact/templates";
 import { newsletterSchema } from "@/lib/newsletter/schema";
+import { getSubscriberStore, type SubscriberStatus } from "@/lib/newsletter/store";
 import { siteConfig } from "@/lib/site";
 import { fieldErrorsFromZod, firstIssueMessage } from "@/lib/validation/messages";
 
 export const runtime = "nodejs";
 
-const subscribers = new Set<string>();
+const NEWSLETTER_SENDER = "Avero Newsletter";
 
 export async function POST(request: Request) {
   const ip =
@@ -50,49 +51,24 @@ export async function POST(request: Request) {
   }
 
   const email = parsed.data.email.toLowerCase();
-  const already = subscribers.has(email);
-  subscribers.add(email);
   const source = parsed.data.source ?? "site";
-  const from = process.env.CONTACT_FROM_EMAIL ?? siteConfig.noreplyEmail;
-  const teamTo = process.env.CONTACT_TO_EMAIL;
 
+  // Persist first: the subscriber list, not the welcome email, is the source of truth.
+  let previous: SubscriberStatus;
   try {
-    const provider = getEmailProvider();
-
-    if (!already) {
-      const confirm = newsletterConfirmationEmail(email);
-      await provider.send({
-        to: email,
-        from,
-        replyTo: siteConfig.email,
-        subject: confirm.subject,
-        text: confirm.text,
-        html: confirm.html,
+    const store = getSubscriberStore();
+    previous = await store.status(email);
+    if (previous === "subscribed") {
+      return NextResponse.json({
+        ok: true,
+        alreadySubscribed: true,
+        message: "You're already subscribed with this email. Thanks for reading.",
       });
-
-      if (teamTo) {
-        const notify = newsletterTeamNotifyEmail(email, source);
-        try {
-          await provider.send({
-            to: teamTo,
-            from,
-            subject: notify.subject,
-            text: notify.text,
-            html: notify.html,
-          });
-        } catch (notifyError) {
-          console.error(
-            "[newsletter] team notify failed",
-            notifyError instanceof Error ? notifyError.message : "unknown",
-          );
-        }
-      }
-    } else {
-      console.info("[newsletter] already subscribed", { email, source });
     }
+    await store.subscribe(email, previous);
   } catch (error) {
     console.error(
-      "[newsletter] confirmation failed",
+      "[newsletter] subscriber store failed",
       error instanceof Error ? error.message : "unknown",
     );
     return NextResponse.json(
@@ -103,10 +79,45 @@ export async function POST(request: Request) {
     );
   }
 
+  const returning = previous === "unsubscribed";
+  const address = process.env.CONTACT_FROM_EMAIL ?? siteConfig.noreplyEmail;
+  const teamTo = process.env.CONTACT_TO_EMAIL;
+
+  // The subscription is saved, so an email failure is logged rather than surfaced:
+  // retrying would now (correctly) report "already subscribed" instead of re-sending.
+  try {
+    const provider = getEmailProvider();
+    const welcome = newsletterConfirmationEmail(email, { returning });
+    await provider.send({
+      to: email,
+      from: withSenderName(NEWSLETTER_SENDER, address),
+      replyTo: siteConfig.email,
+      subject: welcome.subject,
+      text: welcome.text,
+      html: welcome.html,
+    });
+
+    if (teamTo) {
+      const notify = newsletterTeamNotifyEmail(email, source, { returning });
+      await provider.send({
+        to: teamTo,
+        from: withSenderName(NEWSLETTER_SENDER, address),
+        subject: notify.subject,
+        text: notify.text,
+        html: notify.html,
+      });
+    }
+  } catch (error) {
+    console.error(
+      "[newsletter] welcome or notify email failed",
+      error instanceof Error ? error.message : "unknown",
+    );
+  }
+
   return NextResponse.json({
     ok: true,
-    message: already
-      ? "You are already on the list. Thank you."
-      : "Thanks — check your inbox for a confirmation email.",
+    message: returning
+      ? "Welcome back. You're subscribed again."
+      : "You're subscribed. Check your inbox for a welcome email.",
   });
 }
