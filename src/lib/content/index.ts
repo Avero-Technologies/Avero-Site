@@ -140,10 +140,9 @@ export const filesystemContentRepository: ContentRepository = {
     const files = await listMdx("case-studies");
     const items: CaseStudy[] = [];
     for (const file of files) {
-      const doc = await readMdxFrontmatter<CaseStudy>("case-studies", file);
+      const doc = await readMdxFrontmatter<Omit<CaseStudy, "body">>("case-studies", file);
       if (doc) {
-        const rest = withoutBody(doc);
-        items.push({ ...rest, slug: rest.slug || slugFromFile(file) });
+        items.push({ ...doc, slug: doc.slug || slugFromFile(file) });
       }
     }
     return items;

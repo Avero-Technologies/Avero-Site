@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/PageHero";
 import { PlaceholderNotice } from "@/components/ui/PlaceholderNotice";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { Container, Section } from "@/components/ui/Section";
+import { Markdown } from "@/components/ui/Markdown";
+import { Container, Section, SectionIntro } from "@/components/ui/Section";
 import { content } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 
@@ -96,6 +97,17 @@ export default async function CaseStudyPage({ params }: Props) {
             ) : null}
           </div>
         </Container>
+        {study.body ? (
+          <Container prose className="mt-20">
+            <SectionIntro
+              align="start"
+              eyebrow="Engagement write-up"
+              title="How it came together"
+            />
+            <div className="hairline-x my-10" aria-hidden />
+            <Markdown source={study.body} className="text-lg leading-8 text-ink-700" />
+          </Container>
+        ) : null}
       </Section>
       <CtaBand />
     </>
