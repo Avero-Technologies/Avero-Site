@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
+import { Select } from "@/components/ui/Select";
 import { contactSchema } from "@/lib/contact/schema";
 import { fieldErrorsFromZod } from "@/lib/validation/messages";
 
@@ -127,28 +128,24 @@ export function ContactForm() {
       </div>
 
       <div className="min-w-0">
-        <label htmlFor="intent" className="mb-1.5 block text-sm font-medium text-ink-800">
+        <label
+          id="intent-label"
+          htmlFor="intent"
+          className="mb-1.5 block text-sm font-medium text-ink-800"
+        >
           How can we help?
         </label>
-        <select
+        <Select
           id="intent"
           name="intent"
-          required
-          className={fieldErrors.intent?.length ? fieldErrorClass : fieldClass}
+          labelId="intent-label"
+          placeholder="Select one"
+          options={intents}
           value={intent}
-          onChange={(e) => setIntent(e.target.value as Intent)}
-          aria-invalid={Boolean(fieldErrors.intent)}
-          aria-describedby={fieldErrors.intent ? "intent-error" : undefined}
-        >
-          <option value="" disabled>
-            Select one
-          </option>
-          {intents.map((item) => (
-            <option key={item.value} value={item.value}>
-              {item.label}
-            </option>
-          ))}
-        </select>
+          onChange={(v) => setIntent(v as Intent)}
+          invalid={Boolean(fieldErrors.intent)}
+          describedBy={fieldErrors.intent ? "intent-error" : undefined}
+        />
         <FieldError id="intent-error" errors={fieldErrors.intent} />
         {intent === "general" ? (
           <p className="mt-1.5 text-xs leading-relaxed text-ink-400">
@@ -203,52 +200,42 @@ export function ContactForm() {
       {showProjectDetails ? (
         <div className="grid items-start gap-5 md:grid-cols-2">
           <div className="min-w-0">
-            <label htmlFor="projectType" className="mb-1.5 block text-sm font-medium text-ink-800">
+            <label
+              id="projectType-label"
+              htmlFor="projectType"
+              className="mb-1.5 block text-sm font-medium text-ink-800"
+            >
               Area
             </label>
-            <select
+            <Select
               id="projectType"
               name="projectType"
-              required
-              className={fieldErrors.projectType?.length ? fieldErrorClass : fieldClass}
-              defaultValue=""
-              aria-invalid={Boolean(fieldErrors.projectType)}
-              aria-describedby={fieldErrors.projectType ? "projectType-error" : undefined}
-            >
-              <option value="" disabled>
-                Select an area
-              </option>
-              {projectTypes.map((type) => (
-                <option key={type.value} value={type.value}>
-                  {type.label}
-                </option>
-              ))}
-            </select>
+              labelId="projectType-label"
+              placeholder="Select an area"
+              options={projectTypes}
+              invalid={Boolean(fieldErrors.projectType)}
+              describedBy={fieldErrors.projectType ? "projectType-error" : undefined}
+            />
             <FieldError id="projectType-error" errors={fieldErrors.projectType} />
           </div>
 
           <div className="min-w-0">
-            <label htmlFor="timeline" className="mb-1.5 block text-sm font-medium text-ink-800">
+            <label
+              id="timeline-label"
+              htmlFor="timeline"
+              className="mb-1.5 block text-sm font-medium text-ink-800"
+            >
               Timeline
             </label>
-            <select
+            <Select
               id="timeline"
               name="timeline"
-              required
-              className={fieldErrors.timeline?.length ? fieldErrorClass : fieldClass}
-              defaultValue=""
-              aria-invalid={Boolean(fieldErrors.timeline)}
-              aria-describedby={fieldErrors.timeline ? "timeline-error" : undefined}
-            >
-              <option value="" disabled>
-                Select a timeline
-              </option>
-              {timelines.map((t) => (
-                <option key={t.value} value={t.value}>
-                  {t.label}
-                </option>
-              ))}
-            </select>
+              labelId="timeline-label"
+              placeholder="Select a timeline"
+              options={timelines}
+              invalid={Boolean(fieldErrors.timeline)}
+              describedBy={fieldErrors.timeline ? "timeline-error" : undefined}
+            />
             <FieldError id="timeline-error" errors={fieldErrors.timeline} />
           </div>
         </div>

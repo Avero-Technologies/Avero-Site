@@ -26,13 +26,7 @@ export type Company = {
 };
 
 export type CapabilityId =
-  | "ai"
-  | "engineering"
-  | "cloud"
-  | "platform"
-  | "security"
-  | "data"
-  | "labs";
+  "ai" | "engineering" | "cloud" | "platform" | "security" | "data" | "labs";
 
 export type Capability = {
   id: CapabilityId;
@@ -119,6 +113,8 @@ export type CaseStudy = {
   implementation: string;
   results: string;
   lessonsLearned: string;
+  /** Long-form write-up (Markdown) under the structured brief. */
+  body: string;
   clientDisplayName: string | null;
   capabilities: CapabilityId[];
   visibility: Visibility;

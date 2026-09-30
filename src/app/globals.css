@@ -324,15 +324,41 @@
     transition: box-shadow 150ms ease;
   }
 
-  .field:focus {
+  .field:hover {
+    box-shadow: inset 0 0 0 1px rgb(186 215 247 / 0.18);
+  }
+
+  /* Quiet frosted focus: a brighter hairline and faint glow, not a coloured ring. */
+  .field:focus,
+  .field:focus-visible,
+  .field[aria-expanded="true"] {
     outline: none;
+    background: rgb(199 211 234 / 0.08);
     box-shadow:
-      inset 0 0 0 1px var(--hairline-strong),
-      0 0 0 3px rgb(102 58 243 / 0.28);
+      inset 0 0 0 1px rgb(186 215 247 / 0.32),
+      0 0 0 4px rgb(186 215 247 / 0.06);
   }
 
   .field[aria-invalid="true"] {
     box-shadow: inset 0 0 0 1px rgb(242 136 122 / 0.5);
+  }
+
+  /* Opaque popover for the themed Select (same surface language as the mega menu). */
+  .select-popover {
+    border-radius: 10px;
+    background: #0a0c19;
+    box-shadow:
+      inset 0 0 0 1px var(--hairline),
+      inset 0 1px 1px rgb(216 236 248 / 0.12),
+      0 16px 40px rgb(0 0 0 / 0.55);
+  }
+
+  .select-popover::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .select-popover::-webkit-scrollbar-thumb {
+    border-color: #0a0c19;
   }
 
   /* —— Hero spotlight —— */
@@ -381,6 +407,31 @@
 
   .link-row:hover {
     background: rgb(186 214 247 / 0.04);
+  }
+
+  /* —— Markdown code —— */
+  .md-code {
+    @apply rounded bg-frost px-1.5 py-0.5 font-mono text-[0.85em] text-ink-950;
+  }
+
+  .md-pre {
+    @apply relative overflow-x-auto rounded-lg p-5 font-mono text-[13px] leading-6 text-ink-800;
+    background: #0a0c19;
+    box-shadow: inset 0 0 0 1px var(--hairline);
+    tab-size: 2;
+  }
+
+  .md-pre[data-lang]::before {
+    content: attr(data-lang);
+    @apply absolute right-3 top-2 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-400;
+  }
+
+  .md-pre::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .md-pre::-webkit-scrollbar-thumb {
+    border-color: #0a0c19;
   }
 
   /* —— Legal / long-form prose —— */
