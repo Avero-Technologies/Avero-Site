@@ -20,15 +20,6 @@ export function SiteFooter() {
             Software, cloud, AI, platforms, security, and data engineered for production.
           </p>
           <div className="mt-8 space-y-2 text-sm">
-            <a href={`tel:${siteConfig.phoneTel}`} className={`block font-mono ${linkClass}`}>
-              {siteConfig.phoneDisplay}
-            </a>
-            <a
-              href={`tel:${siteConfig.phoneSecondaryTel}`}
-              className={`block font-mono ${linkClass}`}
-            >
-              {siteConfig.phoneSecondaryDisplay}
-            </a>
             <a href={`mailto:${siteConfig.email}`} className={`block ${linkClass}`}>
               {siteConfig.email}
             </a>

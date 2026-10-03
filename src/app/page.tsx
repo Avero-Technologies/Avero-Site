@@ -354,22 +354,6 @@ export default async function HomePage() {
                         {siteConfig.email}
                       </a>
                     </li>
-                    <li>
-                      <a
-                        href={`tel:${siteConfig.phoneTel}`}
-                        className="font-mono text-ink-800 no-underline hover:text-white"
-                      >
-                        {siteConfig.phoneDisplay}
-                      </a>
-                    </li>
-                    <li>
-                      <a
-                        href={`tel:${siteConfig.phoneSecondaryTel}`}
-                        className="font-mono text-ink-800 no-underline hover:text-white"
-                      >
-                        {siteConfig.phoneSecondaryDisplay}
-                      </a>
-                    </li>
                   </ul>
                 </div>
               </div>

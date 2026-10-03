@@ -176,9 +176,6 @@ function emailShell(options: {
                 <span style="color:${THEME.helper};">&nbsp;&middot;&nbsp;</span>
                 <a href="${escapeHtml(siteConfig.url)}" style="color:${THEME.accent};text-decoration:none;">${escapeHtml(siteHost())}</a>
               </p>
-              <p style="margin:0;font-family:${MONO};font-size:12px;line-height:1.6;color:${THEME.helper};">
-                ${escapeHtml(siteConfig.phoneDisplay)}&nbsp;&middot;&nbsp;${escapeHtml(siteConfig.phoneSecondaryDisplay)}
-              </p>
               ${
                 footerNote
                   ? `<p style="margin:16px 0 0 0;font-family:${FONT};font-size:12px;line-height:1.6;color:${THEME.helper};">${footerNote}</p>`
@@ -214,9 +211,7 @@ export function contactAcknowledgementEmail(input: ContactAckInput): OutboundEma
     `Topic: ${topic}`,
     "",
     "We typically respond within one business day.",
-    "For anything urgent, reply to this email or call us:",
-    siteConfig.phoneDisplay,
-    siteConfig.phoneSecondaryDisplay,
+    "For anything urgent, reply to this email.",
     "",
     siteConfig.legalName,
     siteConfig.email,
@@ -230,7 +225,7 @@ export function contactAcknowledgementEmail(input: ContactAckInput): OutboundEma
       `Thank you for reaching out to <strong style="color:${THEME.heading};font-weight:600;">${escapeHtml(siteConfig.legalName)}</strong>. We have received your message and will reply with a clear next step.`,
     ),
     paragraph(
-      "We typically respond within one business day. If your note is urgent, reply to this email or call us directly.",
+      "We typically respond within one business day. If your note is urgent, reply to this email.",
       THEME.muted,
     ),
     detailPanel([
