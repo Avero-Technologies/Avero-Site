@@ -39,23 +39,6 @@ export default function ContactPage() {
                       </a>
                     </dd>
                   </div>
-                  <div>
-                    <dt className="tech-label text-ink-400">Phone</dt>
-                    <dd className="mt-1 space-y-1">
-                      <a
-                        href={`tel:${siteConfig.phoneTel}`}
-                        className="block font-mono text-base font-medium text-ink-950 no-underline hover:text-accent"
-                      >
-                        {siteConfig.phoneDisplay}
-                      </a>
-                      <a
-                        href={`tel:${siteConfig.phoneSecondaryTel}`}
-                        className="block font-mono text-base font-medium text-ink-950 no-underline hover:text-accent"
-                      >
-                        {siteConfig.phoneSecondaryDisplay}
-                      </a>
-                    </dd>
-                  </div>
                 </dl>
               </div>
               <div className="glass-card p-6">

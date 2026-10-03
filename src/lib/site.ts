@@ -21,10 +21,6 @@ export const siteConfig = {
     "Avero Technologies designs and delivers software, cloud, AI, platform, security, and data systems for production workloads.",
   url: siteUrl(),
   locale: "en_US",
-  phoneDisplay: "+92 303 9692131",
-  phoneTel: "+923039692131",
-  phoneSecondaryDisplay: "+92 313 8554552",
-  phoneSecondaryTel: "+923138554552",
   email: "contact@averotechnologies.com",
   /** Default sender when CONTACT_FROM_EMAIL is not set. */
   noreplyEmail: "noreply@averotechnologies.com",

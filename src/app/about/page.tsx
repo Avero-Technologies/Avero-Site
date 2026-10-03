@@ -36,7 +36,6 @@ const facts = [
   { label: "Focus", value: "Production systems engineering" },
   { label: "Domains", value: "AI, software, cloud, platform, security, data" },
   { label: "Support", value: siteConfig.email },
-  { label: "Phone", value: `${siteConfig.phoneDisplay}\n${siteConfig.phoneSecondaryDisplay}` },
 ];
 
 export default function AboutPage() {

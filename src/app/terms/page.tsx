@@ -129,9 +129,7 @@ export default function TermsPage() {
             <h2>13. Contact</h2>
             <p>
               Questions about these Terms:{" "}
-              <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> ·{" "}
-              <a href={`tel:${siteConfig.phoneTel}`}>{siteConfig.phoneDisplay}</a> ·{" "}
-              <a href={`tel:${siteConfig.phoneSecondaryTel}`}>{siteConfig.phoneSecondaryDisplay}</a>
+              <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
             </p>
           </div>
         </Container>
