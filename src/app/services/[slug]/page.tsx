@@ -130,9 +130,6 @@ export default async function ServiceDetailPage({ params }: Props) {
                   </Link>
                 ) : null}
                 <div className="mt-8">
-                  <Button href="/contact">Book a 30-minute call</Button>
-                </div>
-                <div className="mt-4">
                   <Button href="/services" variant="secondary" size="sm">
                     All services
                   </Button>
