@@ -10,7 +10,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 export const metadata = buildMetadata({
   title: "Services",
   description:
-    "Engineering services from Avero Technologies across software, AI, cloud, platform, security, and data.",
+    "Engineering services from Avero Technologies across software, AI, cloud, platform, security, and design.",
   path: "/services",
 });
 

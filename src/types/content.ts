@@ -26,7 +26,7 @@ export type Company = {
 };
 
 export type CapabilityId =
-  "ai" | "engineering" | "cloud" | "platform" | "security" | "data" | "labs";
+  "ai" | "engineering" | "cloud" | "platform" | "security" | "design" | "labs";
 
 export type Capability = {
   id: CapabilityId;
@@ -69,7 +69,7 @@ export type TechnologyItem = {
     | "observability"
     | "security"
     | "ai"
-    | "data";
+    | "design";
   capabilities: CapabilityId[];
   partnerClaim: boolean;
   visibility: Visibility;

@@ -13,7 +13,7 @@ const positions: Record<NodeId, { x: number; y: number }> = {
   cloud: { x: 332, y: 180 },
   platform: { x: 268, y: 268 },
   security: { x: 150, y: 300 },
-  data: { x: 48, y: 248 },
+  design: { x: 48, y: 248 },
   labs: { x: 52, y: 108 },
 };
 

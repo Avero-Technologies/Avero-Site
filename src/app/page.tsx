@@ -42,7 +42,7 @@ const capabilities = [
   "Cloud Architecture",
   "Platform Engineering",
   "DevSecOps",
-  "Data Platforms",
+  "Product Design",
   "SRE",
   "Automation",
 ];
@@ -62,7 +62,7 @@ export default async function HomePage() {
     "cloud-architecture",
     "platform-engineering",
     "devsecops",
-    "data-engineering",
+    "ui-ux-design",
   ]
     .map((slug) => services.find((s) => s.slug === slug))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
@@ -85,8 +85,8 @@ export default async function HomePage() {
               Engineering Systems for the Real World
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-base text-ink-700 md:text-lg">
-              Software, cloud, AI, platforms, security, and data engineered for real production
-              load.
+              Software, AI, cloud, platforms, security, and product design, built for real
+              production load.
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button href="/contact" size="lg">
@@ -296,7 +296,7 @@ export default async function HomePage() {
                   Avero Technologies
                 </h2>
                 <p className="mt-5 max-w-xl text-lg text-ink-700">
-                  We build systems across AI, software, cloud, platform, security, and data with
+                  We build systems across AI, software, cloud, platform, security, and design with
                   secure defaults and operational ownership.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">

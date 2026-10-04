@@ -9,7 +9,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "About",
   description:
-    "Avero Technologies designs and delivers software, cloud, AI, platform, security, and data systems for production workloads.",
+    "Avero Technologies designs and delivers software, AI, cloud, platform, and security systems, with product and UI/UX design, for production workloads.",
   path: "/about",
 });
 
@@ -28,7 +28,7 @@ const principles = [
   },
   {
     t: "Depth across disciplines",
-    d: "AI, software, cloud, platform, security, and data work as one system instead of disconnected vendors.",
+    d: "AI, software, cloud, platform, security, and design work as one system instead of disconnected vendors.",
   },
 ];
 

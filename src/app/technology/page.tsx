@@ -9,7 +9,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 export const metadata = buildMetadata({
   title: "Technology",
   description:
-    "Technology ecosystem used in Avero engineering across cloud, containers, platform, security, AI, and data.",
+    "Technology ecosystem used in Avero engineering across cloud, containers, platform, security, AI, and design.",
   path: "/technology",
 });
 
@@ -21,7 +21,7 @@ const categoryOrder = [
   "observability",
   "security",
   "ai",
-  "data",
+  "design",
 ] as const;
 
 export default async function TechnologyPage() {

@@ -9,13 +9,13 @@ import { capabilityNodes } from "@/lib/site";
 import type { Capability } from "@/types/content";
 
 const relations: Record<NodeId, NodeId[]> = {
-  ai: ["data", "platform", "security", "engineering"],
-  engineering: ["platform", "cloud", "security", "ai"],
-  cloud: ["platform", "security", "data", "engineering"],
+  ai: ["platform", "security", "engineering", "design"],
+  engineering: ["design", "platform", "cloud", "ai"],
+  cloud: ["platform", "security", "engineering", "ai"],
   platform: ["cloud", "security", "engineering", "ai"],
-  security: ["cloud", "platform", "ai", "data"],
-  data: ["ai", "cloud", "security", "platform"],
-  labs: ["ai", "engineering", "data"],
+  security: ["cloud", "platform", "ai", "engineering"],
+  design: ["engineering", "ai", "platform", "security"],
+  labs: ["ai", "engineering", "design"],
 };
 
 export function CapabilityOrthograph({ capabilities }: { capabilities: Capability[] }) {

@@ -6,19 +6,19 @@ useCases:
   - "Patient and provider portal backends"
   - "Secure integrations with EHR-adjacent systems"
   - "PHI-aware logging and access patterns"
-  - "Analytics pipelines with de-identification strategies"
+  - "Patient and clinician interface design"
   - "Cloud foundations for research workloads"
 relatedServiceSlugs:
   - "software-engineering"
   - "application-security"
   - "cloud-architecture"
-  - "data-platforms"
+  - "ui-ux-design"
   - "observability"
 relatedCapabilities:
   - "engineering"
   - "security"
   - "cloud"
-  - "data"
+  - "design"
 evidenceLevel: "directional"
 visibility: "public"
 seo:
@@ -32,5 +32,5 @@ Privacy-aware platforms, secure integrations, and reliable clinical or operation
 - Patient and provider portal backends
 - Secure integrations with EHR-adjacent systems
 - PHI-aware logging and access patterns
-- Analytics pipelines with de-identification strategies
+- Patient and clinician interface design
 - Cloud foundations for research workloads

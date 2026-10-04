@@ -86,7 +86,7 @@ export function organizationJsonLd() {
           "Cloud architecture",
           "Platform engineering",
           "DevSecOps",
-          "Data engineering",
+          "Product and UI/UX design",
         ],
       },
       {
