@@ -206,10 +206,10 @@ export function HeroGlassCards() {
                   </div>
                 </div>
                 <Link
-                  href="/contact"
-                  className="mt-5 flex min-h-11 items-center justify-center gap-2 rounded-full bg-signal text-sm font-medium text-white no-underline transition-[background-color,transform] duration-200 hover:bg-signal-hover active:scale-[0.97]"
+                  href="/engineering"
+                  className="mt-5 flex min-h-11 items-center justify-center gap-2 rounded-full bg-frost text-sm font-medium text-ink-950 no-underline transition-[background-color,transform] duration-200 hover:bg-frost-hover active:scale-[0.97]"
                 >
-                  Book a 30-minute call <span aria-hidden>→</span>
+                  See how we work <span aria-hidden>→</span>
                 </Link>
               </div>
             </TiltCard>

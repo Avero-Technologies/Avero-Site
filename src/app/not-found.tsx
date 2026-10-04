@@ -14,9 +14,6 @@ export default function NotFound() {
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Button href="/">Back to home</Button>
-          <Button href="/contact" variant="secondary">
-            Book a 30-minute call
-          </Button>
         </div>
       </div>
     </Container>

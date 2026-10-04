@@ -127,7 +127,6 @@ export default async function SolutionDetailPage({ params }: Props) {
                 </div>
               ) : null}
 
-              <Button href="/contact">Book a 30-minute call</Button>
               <div>
                 <Button href="/solutions" variant="secondary">
                   All solutions

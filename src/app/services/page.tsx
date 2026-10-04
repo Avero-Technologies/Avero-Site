@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { PageHero } from "@/components/layout/PageHero";
-import { Button } from "@/components/ui/Button";
 import { Container, Section, SectionIntro } from "@/components/ui/Section";
 import { Reveal } from "@/components/visual/Reveal";
 import { content } from "@/lib/content";
@@ -39,7 +38,6 @@ export default async function ServicesPage() {
                   slice before proposing architecture or timeline.
                 </p>
               </div>
-              <Button href="/contact">Book a 30-minute call</Button>
             </div>
           </Reveal>
 

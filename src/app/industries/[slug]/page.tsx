@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/PageHero";
-import { Button } from "@/components/ui/Button";
 import { Container, Section, SectionIntro } from "@/components/ui/Section";
 import { Reveal } from "@/components/visual/Reveal";
 import { content } from "@/lib/content";
@@ -85,11 +84,6 @@ export default async function IndustryDetailPage({ params }: Props) {
                   Industry pages describe applicable engineering work. Published outcomes appear in
                   case studies when verified.
                 </p>
-                <div className="mt-6">
-                  <Button href="/contact" size="sm">
-                    Book a 30-minute call
-                  </Button>
-                </div>
               </div>
             </Reveal>
           </div>
