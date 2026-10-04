@@ -22,8 +22,8 @@ securityConsiderations: "Break-glass access, encryption keys ownership, and priv
 engagementContext: "Essential for multi-account cloud estates and regulated workloads."
 visibility: "public"
 seo:
-  title: "Cloud Security Engineering"
-  description: "Cloud posture, identity, network controls, and workload protection designed together."
+  title: "Cloud Security Engineering Services"
+  description: "Cloud security engineering services covering posture, identity, network controls, and workload protection, designed together rather than bolted on."
 ---
 
 Cloud posture, identity, network controls, and workload protection designed together.

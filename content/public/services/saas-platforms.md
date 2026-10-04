@@ -23,8 +23,8 @@ securityConsiderations: "Strict tenant boundaries, encryption at rest for sensit
 engagementContext: "Best for B2B SaaS companies preparing for mid-market and enterprise growth."
 visibility: "public"
 seo:
-  title: "SaaS Platforms"
-  description: "Multi-tenant product foundations: tenancy, billing hooks, entitlements, and admin surfaces."
+  title: "SaaS Platform Development Services"
+  description: "SaaS platform development services: multi-tenant foundations including tenancy, billing hooks, entitlements, and admin surfaces."
 ---
 
 Multi-tenant product foundations: tenancy, billing hooks, entitlements, and admin surfaces.

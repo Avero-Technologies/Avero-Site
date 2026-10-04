@@ -22,8 +22,8 @@ securityConsiderations: "PII redaction, provider secret handling, output filteri
 engagementContext: "For product organizations adding generative features to customer or internal workflows."
 visibility: "public"
 seo:
-  title: "Generative AI Systems"
-  description: "Production generative AI features with evaluation, safety controls, and measurable quality."
+  title: "Generative AI Development Services"
+  description: "Generative AI development services: production LLM features with evaluation, safety controls, and quality you can measure before and after launch."
 ---
 
 Production generative AI features with evaluation, safety controls, and measurable quality.

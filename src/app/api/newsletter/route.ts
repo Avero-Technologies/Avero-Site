@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getEmailProvider, withSenderName } from "@/lib/contact/email";
-import { rateLimit } from "@/lib/contact/rate-limit";
+import { clientIp, rateLimit } from "@/lib/contact/rate-limit";
 import { newsletterConfirmationEmail, newsletterTeamNotifyEmail } from "@/lib/contact/templates";
 import { newsletterSchema } from "@/lib/newsletter/schema";
 import { getSubscriberStore, type SubscriberStatus } from "@/lib/newsletter/store";
@@ -12,13 +12,8 @@ export const runtime = "nodejs";
 const NEWSLETTER_SENDER = "Avero Newsletter";
 
 export async function POST(request: Request) {
-  const ip =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    request.headers.get("x-real-ip") ||
-    "unknown";
-
   const limited = rateLimit(
-    `newsletter:${ip}`,
+    `newsletter:${clientIp(request.headers)}`,
     Number(process.env.NEWSLETTER_RATE_LIMIT_MAX ?? 8),
     Number(process.env.NEWSLETTER_RATE_LIMIT_WINDOW_MS ?? 600_000),
   );

@@ -42,8 +42,8 @@ export default function PrivacyPage() {
             <h3>Contact messages</h3>
             <p>When you submit the contact form or email us, we may process:</p>
             <ul>
-              <li>Name, work email, organization, and role</li>
-              <li>Project description, timeline preferences, and related message content</li>
+              <li>Name, work email, and company size</li>
+              <li>Problem description and timeline preference</li>
               <li>Technical metadata such as submission time and security/rate-limit signals</li>
             </ul>
             <h3>Technical and security logs</h3>

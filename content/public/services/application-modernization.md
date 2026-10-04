@@ -23,8 +23,8 @@ securityConsiderations: "Preserve audit trails, revalidate authZ models, and avo
 engagementContext: "Used when core systems must keep running while teams move to modern delivery models."
 visibility: "public"
 seo:
-  title: "Application Modernization"
-  description: "Evolve legacy systems into modular, cloud-ready applications without big-bang risk."
+  title: "Application Modernization Services"
+  description: "Application modernization services that move legacy systems to modular, cloud-ready applications in controlled steps, without big-bang rewrite risk."
 ---
 
 Evolve legacy systems into modular, cloud-ready applications without big-bang risk.

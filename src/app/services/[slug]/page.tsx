@@ -7,7 +7,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { DetailTabs } from "@/components/ui/DetailTabs";
 import { Reveal } from "@/components/visual/Reveal";
 import { content } from "@/lib/content";
-import { buildMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, buildMetadata, serviceJsonLd } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -87,17 +87,28 @@ export default async function ServiceDetailPage({ params }: Props) {
     },
   ];
 
+  const crumbs = [
+    { label: "Home", href: "/" },
+    { label: "Services", href: "/services" },
+    { label: service.title },
+  ];
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            serviceJsonLd(service),
+            breadcrumbJsonLd(crumbs, `/services/${service.slug}`),
+          ]),
+        }}
+      />
       <PageHero
         label={capability?.name ?? "Engagement"}
         title={service.title}
         description={service.summary}
-        crumbs={[
-          { label: "Home", href: "/" },
-          { label: "Services", href: "/services" },
-          { label: service.title },
-        ]}
+        crumbs={crumbs}
       />
       <Section>
         <Container>
@@ -119,7 +130,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                   </Link>
                 ) : null}
                 <div className="mt-8">
-                  <Button href="/contact">Talk to us</Button>
+                  <Button href="/contact">Book a 30-minute call</Button>
                 </div>
                 <div className="mt-4">
                   <Button href="/services" variant="secondary" size="sm">

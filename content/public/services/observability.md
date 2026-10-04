@@ -22,8 +22,8 @@ securityConsiderations: "Scrub PII from traces and logs, encrypt telemetry store
 engagementContext: "Pairs with SRE and platform engineering for production readiness."
 visibility: "public"
 seo:
-  title: "Observability"
-  description: "Traces, metrics, and logs designed for fast diagnosis and product decision-making."
+  title: "Observability Consulting Services"
+  description: "Observability consulting services: traces, metrics, and logs designed for fast incident diagnosis and better product decisions."
 ---
 
 Traces, metrics, and logs designed for fast diagnosis and product decision-making.

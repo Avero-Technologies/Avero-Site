@@ -23,8 +23,8 @@ securityConsiderations: "Break-glass procedures, encryption defaults, and contin
 engagementContext: "Foundational for startups scaling cloud usage and enterprises consolidating cloud estates."
 visibility: "public"
 seo:
-  title: "Cloud Architecture"
-  description: "Identity-first cloud foundations across accounts, networks, and shared platform services."
+  title: "Cloud Architecture Consulting"
+  description: "Cloud architecture consulting for AWS, Azure, and Google Cloud: identity-first foundations across accounts, networks, and shared platform services."
 ---
 
 Identity-first cloud foundations across accounts, networks, and shared platform services.

@@ -1,62 +1,40 @@
 import { z } from "zod";
 
-const intents = ["general", "project", "partnership", "careers"] as const;
-
-const projectTypes = [
-  "ai",
-  "software",
-  "cloud",
-  "platform",
-  "security",
-  "data",
-  "advisory",
-  "other",
+export const companySizes = [
+  { value: "1-10", label: "1-10 people" },
+  { value: "11-50", label: "11-50 people" },
+  { value: "51-200", label: "51-200 people" },
+  { value: "201-1000", label: "201-1,000 people" },
+  { value: "1000+", label: "More than 1,000 people" },
 ] as const;
 
-const timelines = ["asap", "1-3m", "3-6m", "exploratory", "n-a"] as const;
+export const timelines = [
+  { value: "asap", label: "As soon as possible" },
+  { value: "1-3m", label: "1-3 months" },
+  { value: "3-6m", label: "3-6 months" },
+  { value: "exploratory", label: "Exploring options" },
+] as const;
 
 export const contactSchema = z.object({
-  intent: z.enum(intents, { error: "Please choose how we can help" }),
-  name: z
-    .string()
-    .trim()
-    .min(2, "Please enter your full name")
-    .max(100, "Name is too long"),
+  name: z.string().trim().min(2, "Please enter your full name").max(100, "Name is too long"),
   workEmail: z
     .string()
     .trim()
     .pipe(z.email("Enter a valid work email"))
     .refine((v) => !v.toLowerCase().endsWith("@example.com"), "Please use your work email"),
-  company: z
+  companySize: z.enum(
+    companySizes.map((s) => s.value),
+    { error: "Please select your company size" },
+  ),
+  problem: z
     .string()
     .trim()
-    .max(120, "Company name is too long")
-    .optional()
-    .or(z.literal("")),
-  role: z
-    .string()
-    .trim()
-    .max(120, "Role is too long")
-    .optional()
-    .or(z.literal("")),
-  lookingToBuild: z
-    .string()
-    .trim()
-    .min(8, "Please share a short description (at least a few words)")
-    .max(240, "Please keep this under 240 characters"),
-  projectType: z.enum(projectTypes, { error: "Please select a topic area" }),
-  timeline: z.enum(timelines, { error: "Please select a timeline" }),
-  budget: z
-    .string()
-    .trim()
-    .max(80, "Budget note is too long")
-    .optional()
-    .or(z.literal("")),
-  message: z
-    .string()
-    .trim()
-    .min(20, "Please add a bit more context (at least a short paragraph)")
-    .max(4000, "Message is too long"),
+    .min(20, "Please describe the problem in a sentence or two")
+    .max(2000, "Please keep this under 2,000 characters"),
+  timeline: z.enum(
+    timelines.map((t) => t.value),
+    { error: "Please select a timeline" },
+  ),
   website: z.string().max(0).optional().or(z.literal("")),
 });
 

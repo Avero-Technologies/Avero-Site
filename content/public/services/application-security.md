@@ -21,8 +21,8 @@ securityConsiderations: "Prioritize identity, data classification, and injection
 engagementContext: "Works alongside product engineering and DevSecOps pipelines."
 visibility: "public"
 seo:
-  title: "Application Security"
-  description: "Threat modeling, secure design reviews, and application hardening for product teams."
+  title: "Application Security Consulting"
+  description: "Application security consulting for product teams: threat modeling, secure design reviews, and application hardening built into how you ship."
 ---
 
 Threat modeling, secure design reviews, and application hardening for product teams.

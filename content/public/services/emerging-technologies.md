@@ -20,8 +20,8 @@ securityConsiderations: "Isolate experiments from production data unless control
 engagementContext: "For Labs-driven exploration before broader capability investment."
 visibility: "public"
 seo:
-  title: "Emerging Technologies"
-  description: "Time-boxed evaluations of emerging tools with clear go or no-go recommendations."
+  title: "Emerging Technology Evaluation and Prototyping"
+  description: "Emerging technology evaluation and prototyping: time-boxed assessments of new tools that end in a clear go or no-go recommendation."
 ---
 
 Time-boxed evaluations of emerging tools with clear go or no-go recommendations.

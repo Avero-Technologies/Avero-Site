@@ -209,7 +209,7 @@ export function HeroGlassCards() {
                   href="/contact"
                   className="mt-5 flex min-h-11 items-center justify-center gap-2 rounded-full bg-signal text-sm font-medium text-white no-underline transition-[background-color,transform] duration-200 hover:bg-signal-hover active:scale-[0.97]"
                 >
-                  Start a project <span aria-hidden>→</span>
+                  Book a 30-minute call <span aria-hidden>→</span>
                 </Link>
               </div>
             </TiltCard>

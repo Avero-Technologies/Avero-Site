@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getEmailProvider } from "@/lib/contact/email";
-import { rateLimit } from "@/lib/contact/rate-limit";
+import { clientIp, rateLimit } from "@/lib/contact/rate-limit";
 import { contactSchema } from "@/lib/contact/schema";
 import { contactAcknowledgementEmail } from "@/lib/contact/templates";
 import { siteConfig } from "@/lib/site";
@@ -8,14 +8,8 @@ import { fieldErrorsFromZod } from "@/lib/validation/messages";
 
 export const runtime = "nodejs";
 
-function clientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0]?.trim() || "unknown";
-  return request.headers.get("x-real-ip") ?? "unknown";
-}
-
 export async function POST(request: Request) {
-  const limit = rateLimit(`contact:${clientIp(request)}`);
+  const limit = rateLimit(`contact:${clientIp(request.headers)}`);
   if (!limit.ok) {
     return NextResponse.json(
       { ok: false, error: "Too many requests. Please wait a moment and try again." },
@@ -68,17 +62,13 @@ export async function POST(request: Request) {
   }
 
   const text = [
-    `Intent: ${data.intent}`,
+    "Call request",
     `Name: ${data.name}`,
     `Work email: ${data.workEmail}`,
-    `Company: ${data.company}`,
-    `Role: ${data.role}`,
-    `Topic: ${data.lookingToBuild}`,
-    `Area: ${data.projectType}`,
+    `Company size: ${data.companySize}`,
     `Timeline: ${data.timeline}`,
-    `Budget: ${data.budget || "n/a"}`,
     "",
-    data.message,
+    data.problem,
   ].join("\n");
 
   try {
@@ -87,7 +77,7 @@ export async function POST(request: Request) {
       to: to || "dev-null@localhost",
       from,
       replyTo: data.workEmail,
-      subject: `[Avero ${data.intent}] ${data.projectType} / ${data.company || "inquiry"}`,
+      subject: `[Avero call request] ${data.name} / ${data.companySize} people`,
       text,
     });
 
@@ -95,8 +85,7 @@ export async function POST(request: Request) {
     try {
       const ack = contactAcknowledgementEmail({
         name: data.name,
-        intent: data.intent,
-        lookingToBuild: data.lookingToBuild,
+        problem: data.problem,
       });
       await provider.send({
         to: data.workEmail,

@@ -22,8 +22,8 @@ securityConsiderations: "Scoped credentials, approval for destructive actions, a
 engagementContext: "Useful once platforms exist and teams need to scale operations."
 visibility: "public"
 seo:
-  title: "Automation"
-  description: "Operational and business workflow automation that replaces ticket-driven toil."
+  title: "IT and Workflow Automation Services"
+  description: "IT and workflow automation services that replace ticket-driven toil with reliable, auditable operational and business process automation."
 ---
 
 Operational and business workflow automation that replaces ticket-driven toil.

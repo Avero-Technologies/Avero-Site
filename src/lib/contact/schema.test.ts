@@ -4,16 +4,11 @@ import { isPublic } from "@/lib/content/repository";
 import { rateLimit } from "@/lib/contact/rate-limit";
 
 const validBase = {
-  intent: "project" as const,
   name: "Ada Lovelace",
   workEmail: "ada@contoso.com",
-  company: "Contoso",
-  role: "CTO",
-  lookingToBuild: "A secure multi-account cloud platform",
-  projectType: "security" as const,
+  companySize: "51-200" as const,
+  problem: "We need a secure cloud platform review for a multi-account estate.",
   timeline: "1-3m" as const,
-  budget: "",
-  message: "We need a secure cloud platform review for a multi-account estate.",
   website: "",
 };
 
@@ -23,63 +18,26 @@ describe("contactSchema", () => {
     expect(result.success).toBe(true);
   });
 
-  it("accepts a general inquiry without company or budget", () => {
-    const result = contactSchema.safeParse({
-      ...validBase,
-      intent: "general",
-      company: "",
-      role: "",
-      projectType: "other",
-      timeline: "n-a",
-      lookingToBuild: "Question about your services",
-      message: "I have a general question about how Avero engages with new clients.",
-    });
-    expect(result.success).toBe(true);
-  });
-
-  it("rejects short messages with a clear message", () => {
-    const result = contactSchema.safeParse({
-      ...validBase,
-      projectType: "ai",
-      message: "Too short",
-    });
+  it("rejects a short problem with a clear message", () => {
+    const result = contactSchema.safeParse({ ...validBase, problem: "Too short" });
     expect(result.success).toBe(false);
     if (!result.success) {
-      expect(result.error.issues[0]?.message).toMatch(/context|short paragraph/i);
+      expect(result.error.issues[0]?.message).toMatch(/describe the problem/i);
     }
   });
 
-  it("requires lookingToBuild and timeline with friendly copy", () => {
-    const rest = {
-      name: validBase.name,
-      workEmail: validBase.workEmail,
-      company: validBase.company,
-      role: validBase.role,
-      projectType: validBase.projectType,
-      budget: validBase.budget,
-      message: validBase.message,
-      website: validBase.website,
-    };
-    const result = contactSchema.safeParse(rest);
-    expect(result.success).toBe(false);
-    if (!result.success) {
-      const messages = result.error.issues.map((i) => i.message).join(" ");
-      expect(messages).not.toMatch(/Too small|Invalid option|expected one of/i);
-    }
+  it("rejects a filled honeypot", () => {
+    expect(contactSchema.safeParse({ ...validBase, website: "spam" }).success).toBe(false);
   });
 
-  it("asks for area and timeline in plain language", () => {
-    const result = contactSchema.safeParse({
-      ...validBase,
-      projectType: "",
-      timeline: "",
-    });
+  it("asks for company size and timeline in plain language", () => {
+    const result = contactSchema.safeParse({ ...validBase, companySize: "", timeline: "" });
     expect(result.success).toBe(false);
     if (!result.success) {
       const byPath = Object.fromEntries(
         result.error.issues.map((i) => [i.path.join("."), i.message]),
       );
-      expect(byPath.projectType).toBe("Please select a topic area");
+      expect(byPath.companySize).toBe("Please select your company size");
       expect(byPath.timeline).toBe("Please select a timeline");
     }
   });

@@ -29,7 +29,7 @@
 
   <rect x="760" y="92" width="120" height="5" rx="2.5" fill="url(#beam)"/>
 
-  <text x="760" y="160" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700" fill="#F4F7FB">Systems built for production.</text>
+  <text x="760" y="160" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700" fill="#F4F7FB">Engineering Systems for the Real World</text>
   <text x="760" y="205" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="500" fill="#A8B7CC">Software, cloud, AI, platforms, security, and data engineering.</text>
 
   <g font-family="Consolas, monospace" font-size="16" font-weight="700" letter-spacing="1.5">

@@ -22,8 +22,8 @@ securityConsiderations: "Remote state locking, least-privilege runners, and secr
 engagementContext: "Pairs with cloud architecture and platform engineering engagements."
 visibility: "public"
 seo:
-  title: "Infrastructure as Code"
-  description: "Repeatable infrastructure modules, pipelines, and policy checks for every environment."
+  title: "Infrastructure as Code Consulting"
+  description: "Infrastructure as code consulting: repeatable infrastructure modules, pipelines, and policy checks that keep every environment consistent."
 ---
 
 Repeatable infrastructure modules, pipelines, and policy checks for every environment.
