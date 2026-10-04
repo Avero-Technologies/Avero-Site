@@ -49,6 +49,15 @@ const nextConfig: NextConfig = {
     return [
       { source: "/about/leadership", destination: "/about", permanent: true },
       { source: "/about/people", destination: "/about", permanent: true },
+      // Data practice retired in favour of design; keep old links and search results alive.
+      { source: "/services/data-engineering", destination: "/services", permanent: true },
+      { source: "/services/data-platforms", destination: "/services", permanent: true },
+      { source: "/capabilities/data", destination: "/capabilities/design", permanent: true },
+      {
+        source: "/solutions/ai-ready-data-foundations",
+        destination: "/solutions",
+        permanent: true,
+      },
     ];
   },
   async headers() {

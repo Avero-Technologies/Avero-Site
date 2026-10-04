@@ -18,7 +18,7 @@ export const siteConfig = {
   legalName: "Avero Technologies",
   tagline: "Engineering Systems for the Real World",
   description:
-    "Avero Technologies designs and delivers software, cloud, AI, platform, security, and data systems for production workloads.",
+    "Avero Technologies designs and delivers software, AI, cloud, platform, and security systems, with product and UI/UX design, for production workloads.",
   url: siteUrl(),
   locale: "en_US",
   email: "contact@averotechnologies.com",
@@ -106,10 +106,10 @@ export const navPrimary: readonly NavItem[] = [
         meta: "SEC",
       },
       {
-        label: "Data Engineering",
-        href: "/services/data-engineering",
-        description: "Pipelines and AI-ready foundations",
-        meta: "DAT",
+        label: "UI/UX Design",
+        href: "/services/ui-ux-design",
+        description: "Interfaces and flows users understand",
+        meta: "DSN",
       },
       {
         label: "SaaS Platforms",
@@ -206,11 +206,11 @@ export const capabilityNodes = [
     research: false,
   },
   {
-    id: "data",
-    label: "Data",
-    tabLabel: "Data",
-    href: "/capabilities/data",
-    code: "DAT",
+    id: "design",
+    label: "Design",
+    tabLabel: "Design",
+    href: "/capabilities/design",
+    code: "DSN",
     research: false,
   },
   {

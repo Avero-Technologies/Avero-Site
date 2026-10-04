@@ -17,7 +17,7 @@ export function SiteFooter() {
           <Logo inverted markClassName="h-11 w-11" />
           <p className="font-display mt-6 max-w-md text-xl text-ink-950">{siteConfig.tagline}</p>
           <p className="mt-3 max-w-md text-sm text-ink-600">
-            Software, cloud, AI, platforms, security, and data engineered for production.
+            Software, AI, cloud, platforms, security, and product design, built for production.
           </p>
           <div className="mt-8 space-y-2 text-sm">
             <a href={`mailto:${siteConfig.email}`} className={`block ${linkClass}`}>

@@ -6,17 +6,17 @@ useCases:
   - "Shipment and tracking service platforms"
   - "Partner integration hubs"
   - "Real-time operational dashboards"
-  - "Warehouse and route optimization data pipelines"
+  - "Dispatch and tracking dashboard design"
   - "Reliable mobile backend services"
 relatedServiceSlugs:
   - "software-engineering"
-  - "data-engineering"
+  - "ui-ux-design"
   - "observability"
   - "cloud-migration"
   - "automation"
 relatedCapabilities:
   - "engineering"
-  - "data"
+  - "design"
   - "platform"
   - "cloud"
 evidenceLevel: "directional"
@@ -32,5 +32,5 @@ Event-driven integrations, tracking platforms, and operational data systems for 
 - Shipment and tracking service platforms
 - Partner integration hubs
 - Real-time operational dashboards
-- Warehouse and route optimization data pipelines
+- Dispatch and tracking dashboard design
 - Reliable mobile backend services

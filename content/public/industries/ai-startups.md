@@ -16,7 +16,7 @@ relatedServiceSlugs:
   - "devsecops"
 relatedCapabilities:
   - "ai"
-  - "data"
+  - "design"
   - "cloud"
   - "security"
 evidenceLevel: "directional"

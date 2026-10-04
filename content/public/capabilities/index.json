@@ -18,7 +18,11 @@
       "AI automation",
       "AI security"
     ],
-    "relatedServiceSlugs": ["generative-ai-systems", "rag-and-knowledge-systems", "ai-agents-and-automation"],
+    "relatedServiceSlugs": [
+      "generative-ai-systems",
+      "rag-and-knowledge-systems",
+      "ai-agents-and-automation"
+    ],
     "status": "active",
     "visibility": "public",
     "seo": {
@@ -99,7 +103,11 @@
       "Infrastructure automation",
       "Developer platforms"
     ],
-    "relatedServiceSlugs": ["devops-and-cicd", "platform-engineering", "site-reliability-engineering"],
+    "relatedServiceSlugs": [
+      "devops-and-cicd",
+      "platform-engineering",
+      "site-reliability-engineering"
+    ],
     "status": "active",
     "visibility": "public",
     "seo": {
@@ -136,29 +144,29 @@
     }
   },
   {
-    "id": "data",
-    "slug": "data",
-    "name": "Avero Data",
-    "shortName": "Data",
-    "summary": "Data platforms, pipelines, analytics infrastructure, and streaming systems.",
-    "mandate": "Engineer trustworthy data foundations for analytics and AI workloads.",
+    "id": "design",
+    "slug": "design",
+    "name": "Avero Design",
+    "shortName": "Design",
+    "summary": "Product, UI/UX, and brand design for digital products.",
+    "mandate": "Design products people can use, in a form engineering can build.",
     "capabilities": [
-      "Data engineering",
-      "Data platforms",
-      "Data pipelines",
-      "Analytics infrastructure",
-      "Data lakes",
-      "Data warehouses",
-      "Streaming",
-      "Real-time processing",
-      "AI data infrastructure"
+      "Product design",
+      "UI/UX design",
+      "User research",
+      "Wireframing and prototyping",
+      "Design systems",
+      "Interaction design",
+      "Accessibility",
+      "Brand identity",
+      "Presentation design"
     ],
-    "relatedServiceSlugs": ["data-engineering", "data-platforms"],
+    "relatedServiceSlugs": ["ui-ux-design", "product-design"],
     "status": "active",
     "visibility": "public",
     "seo": {
-      "title": "Avero Data",
-      "description": "Data engineering and intelligent data infrastructure from Avero."
+      "title": "Avero Design",
+      "description": "Product, UI/UX, and brand design from Avero Technologies."
     }
   },
   {

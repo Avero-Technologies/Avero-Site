@@ -25,7 +25,8 @@ jobs:
         continue-on-error: true
       - name: Secret scan (basic)
         run: |
-          if grep -RInE "(RESEND_API_KEY|AWS_SECRET|PRIVATE_KEY|BEGIN RSA)" --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git . ; then
+          # Match secret values, not variable names: code and .env.example name these keys legitimately.
+          if grep -RInE "(\bre_[A-Za-z0-9_]{24,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(RESEND_API_KEY|AWS_SECRET_ACCESS_KEY|SMTP_PASS)=[\"']?[^\"'[:space:]]{8,})" --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git . ; then
             echo "Potential secret material found"
             exit 1
           fi

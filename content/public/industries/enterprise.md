@@ -7,19 +7,19 @@ useCases:
   - "Legacy application modernization waves"
   - "Zero-trust delivery pipelines"
   - "Enterprise cloud landing zones"
-  - "Governed data platforms for analytics"
+  - "Design systems for internal tools"
 relatedServiceSlugs:
   - "platform-engineering"
   - "application-modernization"
   - "devsecops"
   - "cloud-architecture"
-  - "data-platforms"
+  - "ui-ux-design"
 relatedCapabilities:
   - "platform"
   - "engineering"
   - "security"
   - "cloud"
-  - "data"
+  - "design"
 evidenceLevel: "directional"
 visibility: "public"
 seo:
@@ -34,4 +34,4 @@ Platform standardization, modernization programs, and security controls across l
 - Legacy application modernization waves
 - Zero-trust delivery pipelines
 - Enterprise cloud landing zones
-- Governed data platforms for analytics
+- Design systems for internal tools

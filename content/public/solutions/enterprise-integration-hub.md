@@ -11,7 +11,6 @@ relatedServiceSlugs:
 relatedCapabilities:
   - "engineering"
   - "platform"
-  - "data"
 visibility: "public"
 seo:
   title: "Enterprise integration hub"

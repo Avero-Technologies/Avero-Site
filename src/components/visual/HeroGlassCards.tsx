@@ -31,7 +31,7 @@ const domains: { icon: LineIconName; label: string; href: string }[] = [
   { icon: "cloud", label: "Cloud", href: "/services/cloud-architecture" },
   { icon: "platform", label: "Platform", href: "/services/platform-engineering" },
   { icon: "shield", label: "Security", href: "/security" },
-  { icon: "data", label: "Data", href: "/services/data-engineering" },
+  { icon: "design", label: "Design", href: "/services/ui-ux-design" },
 ];
 
 /**

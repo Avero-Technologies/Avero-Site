@@ -9,7 +9,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Capabilities",
   description:
-    "Avero capabilities across AI, Engineering, Cloud, Platform, Security, Data, and Labs.",
+    "Avero capabilities across AI, Engineering, Cloud, Platform, Security, Design, and Labs.",
   path: "/capabilities",
 });
 
@@ -21,7 +21,7 @@ export default async function CapabilitiesPage() {
       <PageHero
         label="Capabilities"
         title="Capabilities"
-        description="What we build across AI, software, cloud, platform, security, and data. Pick a domain to see focus areas and related services."
+        description="What we build across AI, software, cloud, platform, security, and design. Pick a domain to see focus areas and related services."
         crumbs={[{ label: "Home", href: "/" }, { label: "Capabilities" }]}
       />
       <Section>

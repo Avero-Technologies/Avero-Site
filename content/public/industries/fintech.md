@@ -5,7 +5,7 @@ summary: "Secure cloud, identity, data controls, and resilient product platforms
 useCases:
   - "Secure multi-account cloud landing zones"
   - "Customer-facing product and API platforms"
-  - "Fraud and risk data pipelines"
+  - "Onboarding and payment flow UX design"
   - "DevSecOps evidence for enterprise bank reviews"
   - "High-availability payment and ledger adjacent services"
 relatedServiceSlugs:
@@ -13,12 +13,12 @@ relatedServiceSlugs:
   - "cloud-security-engineering"
   - "software-engineering"
   - "devsecops"
-  - "data-engineering"
+  - "ui-ux-design"
 relatedCapabilities:
   - "engineering"
   - "cloud"
   - "security"
-  - "data"
+  - "design"
 evidenceLevel: "directional"
 visibility: "public"
 seo:
@@ -31,6 +31,6 @@ Secure cloud, identity, data controls, and resilient product platforms for regul
 ## Typical engagement themes
 - Secure multi-account cloud landing zones
 - Customer-facing product and API platforms
-- Fraud and risk data pipelines
+- Onboarding and payment flow UX design
 - DevSecOps evidence for enterprise bank reviews
 - High-availability payment and ledger adjacent services
