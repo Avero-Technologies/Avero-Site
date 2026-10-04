@@ -31,9 +31,9 @@ export default async function WorkPage() {
           {published.length === 0 ? (
             <div className="glass-modal p-8 text-center">
               <p className="font-display text-2xl font-medium">Case studies coming soon</p>
-              <p className="mt-3 text-ink-600">Talk to us and we will share relevant patterns.</p>
+              <p className="mt-3 text-ink-600">Book a call and we will share relevant patterns.</p>
               <div className="mt-6">
-                <Button href="/contact">Talk to us</Button>
+                <Button href="/contact">Book a 30-minute call</Button>
               </div>
             </div>
           ) : (

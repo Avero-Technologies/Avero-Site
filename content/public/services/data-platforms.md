@@ -21,8 +21,8 @@ securityConsiderations: "Least privilege, encryption, and monitoring of bulk exp
 engagementContext: "Natural follow-on to data engineering when multiple teams share data."
 visibility: "public"
 seo:
-  title: "Data Platforms"
-  description: "Lakehouse and warehouse foundations with governance, access control, and self-service."
+  title: "Data Lakehouse and Warehouse Consulting"
+  description: "Data lakehouse and warehouse consulting: platform foundations with governance, access control, and self-service for analytics teams."
 ---
 
 Lakehouse and warehouse foundations with governance, access control, and self-service.

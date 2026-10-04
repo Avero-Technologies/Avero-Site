@@ -39,7 +39,7 @@ export default async function ServicesPage() {
                   slice before proposing architecture or timeline.
                 </p>
               </div>
-              <Button href="/contact">Talk to us</Button>
+              <Button href="/contact">Book a 30-minute call</Button>
             </div>
           </Reveal>
 

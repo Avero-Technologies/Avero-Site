@@ -22,8 +22,8 @@ securityConsiderations: "Least-privilege tool credentials, action allowlists, an
 engagementContext: "Useful for ops automation, internal copilots, and controlled customer workflow assistants."
 visibility: "public"
 seo:
-  title: "AI Agents and Automation"
-  description: "Tool-using agents and workflow automation with guardrails, approvals, and observability."
+  title: "AI Agent Development Services"
+  description: "AI agent development services: tool-using agents and workflow automation built with guardrails, human approvals, and observability for production use."
 ---
 
 Tool-using agents and workflow automation with guardrails, approvals, and observability.

@@ -22,8 +22,8 @@ securityConsiderations: "Column-level access where needed, encryption, and audit
 engagementContext: "For analytics platforms and AI-ready data foundations."
 visibility: "public"
 seo:
-  title: "Data Engineering"
-  description: "Reliable pipelines for analytics and AI with quality checks and lineage."
+  title: "Data Engineering Services"
+  description: "Data engineering services: reliable data pipelines for analytics and AI, with quality checks and lineage you can trace end to end."
 ---
 
 Reliable pipelines for analytics and AI with quality checks and lineage.

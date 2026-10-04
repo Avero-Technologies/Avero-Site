@@ -54,15 +54,13 @@ export function SiteFooter() {
             © {year} {siteConfig.legalName}
           </p>
           <ul className="flex flex-wrap gap-5">
-            {navSecondary
-              .filter((item) => !footerNav.some((f) => f.href === item.href))
-              .map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className={linkClass}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+            {navSecondary.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className={linkClass}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </Container>

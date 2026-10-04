@@ -1,4 +1,5 @@
 import { PageHero } from "@/components/layout/PageHero";
+import { Button } from "@/components/ui/Button";
 import { Container, Section, SectionIntro } from "@/components/ui/Section";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Reveal } from "@/components/visual/Reveal";
@@ -104,6 +105,14 @@ export default function SecurityPage() {
                 title="Security is built into delivery, not bolted on later."
                 lead="This page describes practices we apply in delivery. It is not a compliance claim and does not list certifications."
               />
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button href="/services/devsecops" variant="secondary">
+                  DevSecOps service
+                </Button>
+                <Button href="/services/application-security" variant="secondary">
+                  Application security service
+                </Button>
+              </div>
             </Reveal>
             <Reveal className="lg:col-span-8" variant="right">
               <div className="diagram-frame glass-list overflow-hidden">

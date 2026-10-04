@@ -96,7 +96,7 @@ export function SiteHeader() {
 
           <div className="hidden items-center gap-3 xl:flex">
             <Button href="/contact" size="sm">
-              Talk to us
+              Book a 30-minute call
             </Button>
           </div>
 
@@ -176,7 +176,7 @@ export function SiteHeader() {
             </Container>
             <div className="fixed inset-x-0 bottom-0 bg-chalk-50 p-4 shadow-[inset_0_1px_0_var(--hairline)]">
               <Button href="/contact" size="lg" className="w-full" onClick={() => setOpen(false)}>
-                Talk to us
+                Book a 30-minute call
               </Button>
             </div>
           </m.div>

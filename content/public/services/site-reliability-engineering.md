@@ -22,8 +22,8 @@ securityConsiderations: "Protect observability data, control access to productio
 engagementContext: "For products with uptime commitments or rising operational load."
 visibility: "public"
 seo:
-  title: "Site Reliability Engineering"
-  description: "SLOs, error budgets, incident response, and reliability engineering practices."
+  title: "SRE Consulting Services"
+  description: "SRE consulting services: SLOs, error budgets, incident response, and reliability engineering practices for systems that must stay up."
 ---
 
 SLOs, error budgets, incident response, and reliability engineering practices.

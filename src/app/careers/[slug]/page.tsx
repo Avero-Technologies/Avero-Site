@@ -4,6 +4,7 @@ import { Container, Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { content } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -80,7 +81,7 @@ export default async function JobPage({ params }: Props) {
             {job.applyUrl ? (
               <Button href={job.applyUrl}>Apply</Button>
             ) : (
-              <Button href="/contact">Talk to us about this role</Button>
+              <Button href={`mailto:${siteConfig.email}`}>Email us about this role</Button>
             )}
           </div>
         </Container>

@@ -87,7 +87,7 @@ export default async function IndustryDetailPage({ params }: Props) {
                 </p>
                 <div className="mt-6">
                   <Button href="/contact" size="sm">
-                    Talk to us
+                    Book a 30-minute call
                   </Button>
                 </div>
               </div>

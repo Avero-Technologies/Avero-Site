@@ -16,7 +16,7 @@ function siteUrl(): string {
 export const siteConfig = {
   name: "Avero",
   legalName: "Avero Technologies",
-  tagline: "Systems built for production.",
+  tagline: "Engineering Systems for the Real World",
   description:
     "Avero Technologies designs and delivers software, cloud, AI, platform, security, and data systems for production workloads.",
   url: siteUrl(),
@@ -144,53 +144,11 @@ export const navPrimary: readonly NavItem[] = [
       { label: "All industries", href: "/industries" },
     ],
   },
-  {
-    label: "Case Studies",
-    href: "/work",
-    children: [
-      { label: "All case studies", href: "/work", description: "Architecture and outcomes" },
-      {
-        label: "Secure cloud platforms",
-        href: "/work/secure-multi-cloud-landing",
-        description: "Identity-first cloud landing zones",
-      },
-      {
-        label: "AI delivery platform",
-        href: "/work/ai-evaluation-platform",
-        description: "Governed generative AI rollout",
-      },
-      {
-        label: "Developer platform",
-        href: "/work/developer-self-service-platform",
-        description: "Faster, safer software delivery",
-      },
-      {
-        label: "Zero-trust delivery",
-        href: "/work/zero-trust-delivery-pipeline",
-        description: "Signed artifacts and identity-based CI/CD",
-      },
-    ],
-  },
-  { label: "Careers", href: "/careers" },
-  {
-    label: "Insights",
-    href: "/insights",
-    children: [
-      { label: "All insights", href: "/insights", description: "Engineering notes and briefings" },
-      { label: "Secure defaults", href: "/insights/secure-defaults-in-delivery" },
-      { label: "Platform ROI", href: "/insights/measuring-platform-engineering-roi" },
-      { label: "AI evaluation", href: "/insights/ai-evaluation-is-product-work" },
-      { label: "Incident readiness", href: "/insights/incident-ready-by-default" },
-    ],
-  },
+  { label: "Case Studies", href: "/work" },
+  { label: "Insights", href: "/insights" },
 ] as const;
 
 export const navSecondary = [
-  { label: "Solutions", href: "/solutions" },
-  { label: "Capabilities", href: "/capabilities" },
-  { label: "Technology", href: "/technology" },
-  { label: "Engineering", href: "/engineering" },
-  { label: "Security", href: "/security" },
   { label: "Privacy", href: "/privacy" },
   { label: "Terms", href: "/terms" },
   { label: "Cookies", href: "/cookies" },
@@ -199,12 +157,11 @@ export const navSecondary = [
 export const footerNav = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Solutions", href: "/solutions" },
   { label: "Industries", href: "/industries" },
   { label: "Case Studies", href: "/work" },
   { label: "Careers", href: "/careers" },
   { label: "Insights", href: "/insights" },
-  { label: "Talk to us", href: "/contact" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 export const capabilityNodes = [

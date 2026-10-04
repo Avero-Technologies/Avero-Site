@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Container, SectionIntro } from "@/components/ui/Section";
-import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { CountUp } from "@/components/motion/CountUp";
 import { HeroGlassCards } from "@/components/visual/HeroGlassCards";
 import { LineIcon, type LineIconName } from "@/components/visual/LineIcon";
@@ -35,15 +34,6 @@ const pillars: { title: string; body: string; href: string; icon: LineIconName }
     href: "/services/platform-engineering",
     icon: "pulse",
   },
-];
-
-const domains: { label: string; icon: LineIconName; href: string }[] = [
-  { label: "Software", icon: "code", href: "/services/software-engineering" },
-  { label: "AI Systems", icon: "ai", href: "/services/generative-ai-systems" },
-  { label: "Cloud", icon: "cloud", href: "/services/cloud-architecture" },
-  { label: "Platform", icon: "platform", href: "/services/platform-engineering" },
-  { label: "Security", icon: "shield", href: "/security" },
-  { label: "Data", icon: "data", href: "/services/data-engineering" },
 ];
 
 const capabilities = [
@@ -92,7 +82,7 @@ export default async function HomePage() {
               Avero
             </p>
             <h1 className="font-display mx-auto mt-6 max-w-2xl text-balance text-2xl text-ink-950 md:text-[28px] md:leading-[1.2]">
-              Systems built for production.
+              Engineering Systems for the Real World
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-base text-ink-700 md:text-lg">
               Software, cloud, AI, platforms, security, and data engineered for real production
@@ -100,7 +90,7 @@ export default async function HomePage() {
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button href="/contact" size="lg">
-                Talk to us
+                Book a 30-minute call
               </Button>
               <Button href="/work" variant="secondary" size="lg">
                 See case studies
@@ -164,31 +154,7 @@ export default async function HomePage() {
             />
           </Reveal>
 
-          <Reveal className="relative mx-auto mt-14 max-w-4xl">
-            <span
-              aria-hidden
-              className="hairline-x absolute left-[8%] right-[8%] top-7 hidden md:block"
-            />
-            <ol className="grid grid-cols-3 gap-y-8 md:grid-cols-6">
-              {domains.map((d) => (
-                <li key={d.label} className="relative flex flex-col items-center gap-3">
-                  <Link
-                    href={d.href}
-                    className="group flex flex-col items-center gap-3 no-underline"
-                  >
-                    <span className="icon-tile bg-chalk-50 transition-colors group-hover:text-white">
-                      <LineIcon name={d.icon} />
-                    </span>
-                    <span className="text-sm text-ink-700 transition-colors group-hover:text-white">
-                      {d.label}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
-
-          <div className="mt-16 grid gap-5 lg:grid-cols-3">
+          <div className="mt-14 grid gap-5 lg:grid-cols-3">
             {pillars.map((pillar, i) => (
               <Reveal key={pillar.title} delay={i * 70}>
                 <Link
@@ -337,9 +303,6 @@ export default async function HomePage() {
                   <Button href="/about" variant="secondary">
                     About us
                   </Button>
-                  <Button href="/careers" variant="ghost">
-                    Careers
-                  </Button>
                 </div>
               </div>
               <div className="lg:col-span-5">
@@ -394,67 +357,21 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {jobs.length > 0 ? (
-        <section className="section-y">
-          <Container>
-            <Reveal>
-              <SectionIntro eyebrow="Careers" title="Open roles" />
-            </Reveal>
-            <Reveal className="mt-12">
-              <ul className="glass-card glass-list mx-auto max-w-4xl overflow-hidden">
-                {jobs.slice(0, 3).map((job) => (
-                  <li key={job.slug}>
-                    <Link
-                      href={`/careers/${job.slug}`}
-                      className="link-row flex flex-col gap-1 px-5 py-5 sm:flex-row sm:items-center sm:justify-between md:px-8"
-                    >
-                      <span>
-                        <span className="font-display block text-lg text-ink-950">{job.title}</span>
-                        <span className="text-sm text-ink-600">
-                          {job.department} · {job.locationType} · {job.employmentType}
-                        </span>
-                      </span>
-                      <span className="text-sm font-medium text-accent">
-                        Apply <span aria-hidden="true">→</span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-            <div className="mt-10 flex justify-center">
-              <Button href="/careers" variant="secondary">
-                View careers
-              </Button>
-            </div>
-          </Container>
-        </section>
-      ) : null}
-
       <section className="section-y">
         <Container>
           <Reveal variant="fade">
-            <div className="glass-modal spotlight grid gap-10 p-6 md:grid-cols-2 md:p-12 lg:p-16">
-              <div>
-                <p className="eyebrow eyebrow--start">Next step</p>
-                <h2 className="font-display text-skywash mt-5 text-3xl md:text-[44px] md:leading-[1.16]">
-                  Ready to build something that lasts?
-                </h2>
-                <p className="mt-4 max-w-md text-ink-700">
-                  Send a message and we will reply with a clear next step.
-                </p>
-                <div className="mt-8">
-                  <Button href="/contact" size="lg">
-                    Talk to us
-                  </Button>
-                </div>
-              </div>
-              <div className="glass-card self-start p-6">
-                <p className="tech-label">Newsletter</p>
-                <p className="mt-3 text-sm text-ink-600">Engineering notes. No spam.</p>
-                <div className="mt-5">
-                  <NewsletterForm variant="inline" />
-                </div>
+            <div className="glass-modal spotlight p-6 md:p-12 lg:p-16">
+              <p className="eyebrow eyebrow--start">Next step</p>
+              <h2 className="font-display text-skywash mt-5 text-3xl md:text-[44px] md:leading-[1.16]">
+                Ready to build something that lasts?
+              </h2>
+              <p className="mt-4 max-w-md text-ink-700">
+                Send a message and we will reply with a clear next step.
+              </p>
+              <div className="mt-8">
+                <Button href="/contact" size="lg">
+                  Book a 30-minute call
+                </Button>
               </div>
             </div>
           </Reveal>

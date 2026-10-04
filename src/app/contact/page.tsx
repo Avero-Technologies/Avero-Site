@@ -6,9 +6,9 @@ import { siteConfig } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Talk to us",
+  title: "Book a 30-minute call",
   description:
-    "Reach Avero Technologies with a question or project discussion. We reply with a clear next step.",
+    "Book a 30-minute call with Avero Technologies. Tell us your company size, problem, and timeline.",
   path: "/contact",
 });
 
@@ -16,10 +16,10 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        label="Talk to us"
-        title="Get in touch"
-        description="Questions, ideas, and project context are all welcome. We reply with a clear next step."
-        crumbs={[{ label: "Home", href: "/" }, { label: "Talk to us" }]}
+        label="Book a call"
+        title="Book a 30-minute call"
+        description="Thirty minutes with an engineer on your system: what is in the way and what we would do about it."
+        crumbs={[{ label: "Home", href: "/" }, { label: "Book a call" }]}
       />
       <Section>
         <Container>
@@ -44,7 +44,7 @@ export default function ContactPage() {
               <div className="glass-card p-6">
                 <p className="tech-label">Good to know</p>
                 <ul className="mt-4 space-y-3 text-sm text-ink-600">
-                  <li>General questions are welcome, not only project briefs.</li>
+                  <li>We reply with call times, usually within one business day.</li>
                   <li>Use a work email when possible.</li>
                   <li>Do not include secrets or credentials.</li>
                 </ul>
@@ -55,8 +55,8 @@ export default function ContactPage() {
                 <SectionIntro
                   align="start"
                   size="md"
-                  title="Send us a message"
-                  lead="Choose general inquiry or project discussion, whichever fits."
+                  title="Request your call"
+                  lead="Three questions, then we reply with times."
                   className="mb-8"
                 />
                 <ContactForm />

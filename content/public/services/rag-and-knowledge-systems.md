@@ -22,8 +22,8 @@ securityConsiderations: "Respect document ACLs in retrieval, encrypt stores, and
 engagementContext: "Common for support, policy Q&A, engineering knowledge bases, and regulated document assistants."
 visibility: "public"
 seo:
-  title: "RAG and Knowledge Systems"
-  description: "Retrieval-augmented generation grounded in your documents, policies, and operational knowledge."
+  title: "RAG Development Services"
+  description: "RAG development services: retrieval-augmented generation grounded in your documents, policies, and operational knowledge, with measured answer quality."
 ---
 
 Retrieval-augmented generation grounded in your documents, policies, and operational knowledge.

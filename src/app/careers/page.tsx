@@ -65,10 +65,13 @@ export default async function CareersPage() {
                 </div>
                 {jobs.length === 0 ? (
                   <div className="p-6 text-sm text-ink-600">
-                    No open roles right now. Send a note via{" "}
-                    <Link href="/contact" className="font-medium text-accent no-underline">
-                      Talk to us
-                    </Link>{" "}
+                    No open roles right now. Email{" "}
+                    <a
+                      href={`mailto:${siteConfig.email}`}
+                      className="font-medium text-accent no-underline"
+                    >
+                      {siteConfig.email}
+                    </a>{" "}
                     if you want to introduce yourself.
                   </div>
                 ) : (
@@ -96,8 +99,8 @@ export default async function CareersPage() {
                 )}
               </div>
               <div className="mt-6">
-                <Button href="/contact" variant="secondary">
-                  Talk to us
+                <Button href={`mailto:${siteConfig.email}`} variant="secondary">
+                  Email us
                 </Button>
               </div>
             </Reveal>

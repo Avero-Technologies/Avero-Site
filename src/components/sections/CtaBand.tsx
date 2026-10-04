@@ -11,9 +11,9 @@ type CtaBandProps = {
 
 export function CtaBand({
   title = "Ready to talk?",
-  description = "Send a message. General questions and project ideas are both welcome. We reply with a clear next step.",
+  description = "Tell us your company size, problem, and timeline. We reply with times for a 30-minute call.",
   primaryHref = "/contact",
-  primaryLabel = "Talk to us",
+  primaryLabel = "Book a 30-minute call",
 }: CtaBandProps) {
   return (
     <section className="section-y">

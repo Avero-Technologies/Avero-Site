@@ -95,8 +95,7 @@ export default function AboutPage() {
                 ["/engineering", "Engineering", "How we deliver"],
                 ["/security", "Security", "Security posture"],
                 ["/services", "Services", "What we build"],
-                ["/careers", "Careers", "Open roles"],
-                ["/contact", "Talk to us", "Ask a question or share an idea"],
+                ["/contact", "Book a 30-minute call", "Talk through your system with an engineer"],
               ].map(([href, label, hint]) => (
                 <li key={href}>
                   <Link

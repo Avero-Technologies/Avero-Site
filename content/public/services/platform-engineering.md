@@ -22,8 +22,8 @@ securityConsiderations: "Templates include SAST/SCA, secret injection patterns, 
 engagementContext: "For organizations with multiple product teams and rising delivery complexity."
 visibility: "public"
 seo:
-  title: "Platform Engineering"
-  description: "Internal developer platforms that make the secure path the easy path."
+  title: "Platform Engineering Consulting"
+  description: "Platform engineering consulting: internal developer platforms that make the secure, supported path the easiest one for your teams."
 ---
 
 Internal developer platforms that make the secure path the easy path.

@@ -22,8 +22,8 @@ securityConsiderations: "Preserve identity boundaries during migration and valid
 engagementContext: "For organizations leaving data centers or consolidating clouds."
 visibility: "public"
 seo:
-  title: "Cloud Migration"
-  description: "Plan and execute migrations with wave strategies, dual-run windows, and measurable cutovers."
+  title: "Cloud Migration Services"
+  description: "Cloud migration services with wave planning, dual-run windows, and measurable cutovers, so workloads move without surprise downtime."
 ---
 
 Plan and execute migrations with wave strategies, dual-run windows, and measurable cutovers.

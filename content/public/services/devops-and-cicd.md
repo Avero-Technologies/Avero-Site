@@ -22,8 +22,8 @@ securityConsiderations: "OIDC to cloud, no long-lived keys, signed artifacts, an
 engagementContext: "Often the first platform investment before broader developer experience work."
 visibility: "public"
 seo:
-  title: "DevOps and CI/CD"
-  description: "Reliable build, test, and release pipelines with evidence for every promotion."
+  title: "DevOps and CI/CD Consulting"
+  description: "DevOps and CI/CD consulting: reliable build, test, and release pipelines that produce evidence for every promotion to production."
 ---
 
 Reliable build, test, and release pipelines with evidence for every promotion.

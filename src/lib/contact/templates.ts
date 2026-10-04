@@ -8,15 +8,7 @@ export type OutboundEmail = {
 
 type ContactAckInput = {
   name: string;
-  intent: string;
-  lookingToBuild: string;
-};
-
-const INTENT_LABELS: Record<string, string> = {
-  general: "General inquiry",
-  project: "Project discussion",
-  partnership: "Partnership",
-  careers: "Careers",
+  problem: string;
 };
 
 /**
@@ -51,10 +43,6 @@ function escapeHtml(value: string): string {
 function firstName(name: string): string {
   const first = name.trim().split(/\s+/)[0];
   return first || "there";
-}
-
-function intentLabel(intent: string): string {
-  return INTENT_LABELS[intent] ?? intent;
 }
 
 function siteHost(): string {
@@ -196,19 +184,17 @@ function emailShell(options: {
 
 export function contactAcknowledgementEmail(input: ContactAckInput): OutboundEmail {
   const name = firstName(input.name);
-  const intent = intentLabel(input.intent);
-  const topic = input.lookingToBuild.trim();
-  const subject = `We received your message | ${siteConfig.legalName}`;
+  const problem = input.problem.trim();
+  const subject = `We received your call request | ${siteConfig.legalName}`;
 
   const text = [
     `Hi ${name},`,
     "",
     "Thank you for reaching out to Avero Technologies.",
-    "We have received your message and will reply with a clear next step.",
+    "We have received your request and will reply with times for your 30-minute call.",
     "",
-    "Your submission",
-    `Intent: ${intent}`,
-    `Topic: ${topic}`,
+    "What you told us",
+    problem,
     "",
     "We typically respond within one business day.",
     "For anything urgent, reply to this email.",
@@ -219,19 +205,16 @@ export function contactAcknowledgementEmail(input: ContactAckInput): OutboundEma
   ].join("\n");
 
   const bodyHtml = [
-    eyebrow("Message received"),
+    eyebrow("Request received"),
     heading(`Thanks, ${name}.`),
     paragraph(
-      `Thank you for reaching out to <strong style="color:${THEME.heading};font-weight:600;">${escapeHtml(siteConfig.legalName)}</strong>. We have received your message and will reply with a clear next step.`,
+      `Thank you for reaching out to <strong style="color:${THEME.heading};font-weight:600;">${escapeHtml(siteConfig.legalName)}</strong>. We have received your request and will reply with times for your 30-minute call.`,
     ),
     paragraph(
       "We typically respond within one business day. If your note is urgent, reply to this email.",
       THEME.muted,
     ),
-    detailPanel([
-      { label: "Intent", value: intent },
-      { label: "Topic", value: topic },
-    ]),
+    detailPanel([{ label: "What you told us", value: problem }]),
     button("Visit our site", siteConfig.url),
   ].join("");
 
@@ -239,9 +222,9 @@ export function contactAcknowledgementEmail(input: ContactAckInput): OutboundEma
     subject,
     text,
     html: emailShell({
-      preheader: "We received your message and will reply with a clear next step.",
+      preheader: "We received your request and will reply with times for your call.",
       title: subject,
-      kicker: "Talk to us",
+      kicker: "Book a call",
       bodyHtml,
     }),
   };

@@ -22,8 +22,8 @@ securityConsiderations: "Protect scanner credentials, prevent false sense of sec
 engagementContext: "For teams preparing enterprise security reviews or regulated deliveries."
 visibility: "public"
 seo:
-  title: "DevSecOps"
-  description: "Security controls embedded in CI/CD: SAST, SCA, secrets, and policy gates."
+  title: "DevSecOps Consulting Services"
+  description: "DevSecOps consulting services that embed security in CI/CD: SAST, SCA, secret scanning, and policy gates without slowing every release."
 ---
 
 Security controls embedded in CI/CD: SAST, SCA, secrets, and policy gates.
