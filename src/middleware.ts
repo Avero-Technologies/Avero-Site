@@ -34,5 +34,6 @@ export function middleware(request: NextRequest) {
 
 // Hashed static assets are cheap and cacheable; health probes must never be throttled.
 export const config = {
-  matcher: ["/((?!_next/static|health|ready).*)"],
+  // Static files (site assets, art, fonts, sitemap) skip the middleware entirely.
+  matcher: ["/((?!_next/static|assets/|brand/|health|ready|.*\.(?:css|js|svg|png|jpg|jpeg|webp|ico|txt|xml|woff2?)$).*)"],
 };

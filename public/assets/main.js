@@ -373,7 +373,7 @@
 
   /* ---------------- ambient contour drift (only while on screen) ---------------- */
   if (!reduced && 'IntersectionObserver' in w) {
-    var drifters = $$('.art, .phero__art, .art-banner').filter(function (el) { return el.querySelector('svg') && !el.closest('.mega'); });
+    var drifters = $$('.art, .phero__art, .art-banner').filter(function (el) { return el.querySelector('svg, img.art-img') && !el.closest('.mega'); });
     var dio = new IntersectionObserver(function (es) { es.forEach(function (en) { en.target.classList.toggle('drift-on', en.isIntersecting); }); }, { rootMargin: '80px' });
     drifters.forEach(function (el) { el.classList.add('drift'); dio.observe(el); });
   }
