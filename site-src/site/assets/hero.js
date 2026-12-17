@@ -27,7 +27,8 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const DEG = Math.PI / 180;
 
-if (!host || !canvas) { /* not on this page */ }
+const NOGL = /[?&]nogl/.test(location.search); // measurement switch: skip the hero scene entirely
+if (!host || !canvas || NOGL) { /* not on this page, or disabled for profiling */ }
 else if (!hasWebGL()) fallback('no webgl');
 else {
   const guard = setTimeout(() => fallback('timeout'), 12000);
@@ -47,7 +48,7 @@ async function start() {
   }
   if (failed) return;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' });
-  const DPR = Math.min(devicePixelRatio || 1, mobile ? 2 : 1.75);
+  const DPR = Math.min(devicePixelRatio || 1, mobile ? 2 : 1.5);
   renderer.setPixelRatio(DPR);
   renderer.setClearColor(0x000000, 1);
   const scene = new THREE.Scene();
@@ -202,6 +203,9 @@ async function start() {
     composer = new Post.EffectComposer(renderer);
     composer.addPass(new Post.RenderPass(scene, camera));
     bloom = new Post.UnrealBloomPass(new THREE.Vector2(256, 256), 0.6, 0.4, 0.82);
+    // bloom only lights the Islamabad node and flashes: render its blur chain at 60% resolution (visually identical, far cheaper)
+    const bloomSize = bloom.setSize.bind(bloom);
+    bloom.setSize = (bw, bh) => bloomSize(Math.max(1, Math.round(bw * 0.6)), Math.max(1, Math.round(bh * 0.6)));
     composer.addPass(bloom); composer.addPass(new Post.OutputPass());
   }
 
@@ -228,14 +232,23 @@ async function start() {
 
   // visibility
   let onscreen = true, tabVisible = !document.hidden, raf = 0;
-  new IntersectionObserver((e) => { onscreen = e[0].isIntersecting; kick(); }, { threshold: 0 }).observe(host);
-  document.addEventListener('visibilitychange', () => { tabVisible = !document.hidden; kick(); });
-  function kick() { if (!reduced && onscreen && tabVisible && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  // one animation loop for the page: ride gsap.ticker (which also drives Lenis and ScrollTrigger) when present
+  const ticker = window.gsap && window.gsap.ticker; let ticking = false;
+  function stopLoop() { if (ticking) { ticker.remove(tickFn); ticking = false; } }
+  function tickFn() { if (!onscreen || !tabVisible) { stopLoop(); return; } const now = performance.now(); const dt = Math.min(0.05, (now - last) / 1000); last = now; render(now, dt); }
+  new IntersectionObserver((e) => { onscreen = e[0].isIntersecting; if (!onscreen) stopLoop(); kick(); }, { threshold: 0 }).observe(host);
+  document.addEventListener('visibilitychange', () => { tabVisible = !document.hidden; if (!tabVisible) stopLoop(); kick(); });
+  function kick() {
+    if (reduced || !onscreen || !tabVisible) return;
+    if (ticker) { if (!ticking) { ticking = true; last = performance.now(); ticker.add(tickFn); } }
+    else if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  }
 
   // ---------- frame
   const isbAz = Math.atan2(isbV.x, isbV.z);
   let rotY = -isbAz - 1.15, autoT = 0, last = performance.now(), t0 = last, spawnAcc = 0;
   const shot = window.AVERO_SHOT;
+  const markEl = host.querySelector('.hero__mark'); let markLast = '', flashWas = true, labelOn = false;
   function render(now, dt) {
     const t = (now - t0) / 1000;
     const p = mobile ? 0.12 : Math.min(1, Math.max(0, S.p || 0));
@@ -287,9 +300,10 @@ async function start() {
     tg.attributes.position.needsUpdate = true; tg.attributes.aA.needsUpdate = true;
     const decay = Math.exp(-dt / 0.18); let any = false;
     for (let i = 0; i < flash.length; i++) { if (flash[i] > 0.002) { flash[i] *= decay; any = true; } else flash[i] = 0; }
-    if (any || true) shellGeo.attributes.aFlash.needsUpdate = true;
+    if (any || flashWas) shellGeo.attributes.aFlash.needsUpdate = true; // upload only while something is fading
+    flashWas = any;
     // mark overlay
-    const mark = host.querySelector('.hero__mark'); if (mark) mark.style.opacity = String(seg(p, 0.86, 1) * 0.9);
+    if (markEl) { const mo = (seg(p, 0.86, 1) * 0.9).toFixed(3); if (mo !== markLast) { markLast = mo; markEl.style.opacity = mo; } }
     if (composer) composer.render(); else renderer.render(scene, camera);
     // hover labels
     if (label && ptr.px >= 0) {
@@ -300,9 +314,9 @@ async function start() {
         tmp.project(camera); const sx = (tmp.x + 1) / 2 * W, sy = (1 - tmp.y) / 2 * H;
         if (Math.hypot(sx - ptr.px, sy - ptr.py) < 26) { hitName = e.userData.name; hx = sx; hy = sy; break; }
       }
-      if (hitName) { label.textContent = hitName; label.style.left = hx + 'px'; label.style.top = hy + 'px'; label.classList.add('on'); } else label.classList.remove('on');
+      if (hitName) { if (label.textContent !== hitName) label.textContent = hitName; label.style.left = hx + 'px'; label.style.top = hy + 'px'; if (!labelOn) { labelOn = true; label.classList.add('on'); } } else if (labelOn) { labelOn = false; label.classList.remove('on'); }
     }
-    if (ring && ptr.cx != null) { rp.x += (ptr.cx - rp.x) * 0.15; rp.y += (ptr.cy - rp.y) * 0.15; ring.style.transform = `translate(${rp.x}px,${rp.y}px)`; }
+    if (ring && ptr.cx != null && (Math.abs(ptr.cx - rp.x) > 0.2 || Math.abs(ptr.cy - rp.y) > 0.2)) { rp.x += (ptr.cx - rp.x) * 0.15; rp.y += (ptr.cy - rp.y) * 0.15; ring.style.transform = `translate3d(${rp.x.toFixed(1)}px,${rp.y.toFixed(1)}px,0)`; }
   }
   function frame(now) {
     raf = 0; if (!onscreen || !tabVisible) return;

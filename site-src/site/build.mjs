@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import crypto from 'node:crypto';
 // Avero Technologies v3 ("BASTION"). Zero-dependency static site builder.
 // Usage: node site/build.mjs   ->  writes ./dist
 import fs from 'node:fs';
@@ -90,7 +91,15 @@ const firstSentence = (s) => (String(s).match(/^.*?[.?](\s|$)/) || [s])[0].trim(
 const sizeCls = (name) => { const longest = Math.max(...name.split(/\s+/).map((x) => x.length)); return name.length > 34 || longest > 15 ? 'sz-xl' : name.length > 20 || longest > 12 ? 'sz-l' : ''; };
 const mono = (t, extra = '') => `<p class="mono eyebrow"${extra}>${t}</p>`;
 const crumbs = (rel, items) => `<nav class="crumbs mono" aria-label="Breadcrumb"><ol><li><a href="${rel}index.html">Avero</a></li>${items.map(([l, h], k) => `<li>${h && k < items.length - 1 ? `<a href="${h}">${esc(l)}</a>` : `<span aria-current="page">${esc(l)}</span>`}</li>`).join('')}</ol></nav>`;
-const art = (seed, o = {}) => strataSVG(seed, o);
+const VER = crypto.createHash('sha1').update(['site.css', 'main.js', 'globe2d.js'].map((f) => fs.readFileSync(path.join(HERE, 'assets', f))).join('')).digest('hex').slice(0, 10);
+const ART = new Map();
+const art = (seed, o = {}) => {
+  if (o.raw || o.cls || o.inline) return strataSVG(seed, o);
+  const svg = strataSVG(seed, o).replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+  const name = crypto.createHash('sha1').update(svg).digest('hex').slice(0, 12) + '.svg';
+  ART.set(name, svg);
+  return `<img class="art-img" src="/assets/art/${name}" alt="" aria-hidden="true" loading="lazy" decoding="async" width="${o.w || 1600}" height="${o.h || 900}">`;
+};
 const cols = () => '<div class="cols" aria-hidden="true"><div><div></div></div></div>';
 const faqHTML = (faqs) => `<div class="faq">${arr(faqs).map((f) => `<details><summary><span>${esc(f.q)}</span><i aria-hidden="true"></i></summary><div class="a">${esc(f.a)}</div></details>`).join('')}</div>`;
 const priceModel = (s) => (/fractional/.test(s.slug) ? 'Monthly retainer' : 'Fixed price against an agreed scope');
@@ -190,9 +199,9 @@ function page({ title, description, rel, active, body, cls = '', hero = false })
 <meta property="og:type" content="website">
 <link rel="icon" href="${FAVICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="${CDN.fonts}">
-<link rel="stylesheet" href="${CDN.lenisCss}">
-<link rel="stylesheet" href="${rel}assets/site.css">
+<link rel="preload" as="style" href="${CDN.fonts}"><link rel="stylesheet" href="${CDN.fonts}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="${CDN.fonts}"></noscript>
+<style>html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}.lenis.lenis-autoToggle{transition-property:overflow;transition-duration:1ms;transition-behavior:allow-discrete}</style>
+<link rel="stylesheet" href="${rel}assets/site.css?v=${VER}">
 <script>document.documentElement.classList.add('js');(function(){var E=window.AVERO_ERRS=[];window.AVERO_LOG=function(m){E.push(String(m));try{document.documentElement.setAttribute('data-errs',E.join(' | '))}catch(e){}};addEventListener('error',function(e){var t=e.target;AVERO_LOG('error: '+(e.message||(t&&(t.src||t.href))||'unknown'))},true);addEventListener('unhandledrejection',function(e){AVERO_LOG('rejection: '+(e.reason&&e.reason.message||e.reason))})})();</script>
 ${hero ? `<script type="importmap">{"imports":{"three":"${CDN.three}","three/addons/":"${CDN.threeAddons}"}}</script>` : ''}
 </head>
@@ -204,13 +213,13 @@ ${body}
 </main>
 ${footer(rel)}
 <div class="ring" aria-hidden="true"></div>
-<script src="${rel}assets/land.js"></script>
-<script src="${rel}assets/globe2d.js"></script>
-<script src="${CDN.gsap}"></script>
-<script src="${CDN.st}"></script>
-<script src="${CDN.split}"></script>
-<script src="${CDN.lenis}"></script>
-<script src="${rel}assets/main.js"></script>
+<script src="${rel}assets/land.js?v=${VER}" defer></script>
+<script src="${rel}assets/globe2d.js?v=${VER}" defer></script>
+<script src="${CDN.gsap}" defer></script>
+<script src="${CDN.st}" defer></script>
+<script src="${CDN.split}" defer></script>
+<script src="${CDN.lenis}" defer></script>
+<script src="${rel}assets/main.js?v=${VER}" defer></script>
 ${hero ? `<script type="module">\n${HERO_JS}\n</script>` : ''}
 </body>
 </html>`;
@@ -335,10 +344,7 @@ const emit = (p, html) => out.push([p, html]);
 
 <section class="sec light pidx" id="index"><div class="wrap">
   <div class="g12 pidx__head"><h2 class="h2" data-split>Where we <em>work.</em></h2><p>${services.length} services across seven practices. Each one is delivered by senior engineers, in your repositories, and handed over in full.</p></div>
-  <div class="pidx__grid">
-    <aside class="pidx__panel" aria-hidden="true"><div class="pidx__art">${CATS.map((c, i) => `<div class="pidx__slide${i === 0 ? ' is-on' : ''}" data-k="${c.slug}">${art(c.slug + '-panel', { w: 640, h: 800, cols: 48, levels: 22, intensity: 1.3 })}<div class="pidx__meta"><span class="mono pidx__num">${pad(c.i + 1)} / ${pad(CATS.length)}</span><span class="pidx__label">${esc(c.label)}</span><span class="mono pidx__count">${c.services.length} services</span></div></div>`).join('')}</div></aside>
-    <div class="pidx__list">${CATS.map((c) => `<a class="prow" data-k="${c.slug}" href="services/index.html#${c.slug}"><span class="mono prow__n">${pad(c.i + 1)}</span><span class="prow__name">${esc(c.label)}</span><p class="prow__line">${esc(c.blurb)}<small class="mono">${c.services.length} services</small></p><svg class="prow__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>`).join('')}</div>
-  </div>
+  <div class="pstack">${CATS.map((c) => `<a class="pcard" style="--i:${c.i}" href="services/index.html#${c.slug}"><i class="pcard__shade" aria-hidden="true"></i><div class="pcard__txt"><span class="mono pcard__n">${pad(c.i + 1)} / ${pad(CATS.length)}</span><div><h3 class="pcard__name">${esc(c.label)}</h3><p class="pcard__line">${esc(c.blurb)}</p></div><span class="mono pcard__count">${c.services.length} services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div><div class="pcard__art" aria-hidden="true">${art(c.slug + '-card', { w: 720, h: 560, cols: 50, levels: 20, intensity: 1.3 })}</div></a>`).join('')}</div>
 </div></section>
 
 <section class="how light" id="how"><div class="how__pin"><div class="how__bar"><i></i></div>
@@ -829,6 +835,8 @@ fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
 for (const [p, html] of out) { const f = path.join(DIST, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); }
 for (const f of ['site.css', 'main.js', 'globe2d.js']) fs.copyFileSync(path.join(HERE, 'assets', f), path.join(DIST, 'assets', f));
 const mask = packMask(landMask(path.join(HERE, 'data', 'land-110m.json'), 720, 360));
+fs.mkdirSync(path.join(DIST, 'assets', 'art'), { recursive: true });
+for (const [n, svg] of ART) fs.writeFileSync(path.join(DIST, 'assets', 'art', n), svg);
 fs.writeFileSync(path.join(DIST, 'assets', 'land.js'), `/* Land mask 720x360, equirectangular, from world-atlas@2.0.2 land-110m (Natural Earth, public domain). */\nwindow.AVERO_LAND=${JSON.stringify(mask)};\n`);
 fs.mkdirSync(path.join(DIST, '.well-known'), { recursive: true });
 fs.writeFileSync(path.join(DIST, '.well-known', 'security.txt'), `Contact: mailto:${EMAIL}\nExpires: 2027-12-17T00:00:00.000Z\nPreferred-Languages: en\nPolicy: https://averotechnologies.com/security.html\n`);
