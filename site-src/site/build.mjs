@@ -31,7 +31,7 @@ for (const f of fs.readdirSync(path.join(CONTENT, 'posts')).filter((f) => f.ends
   posts.push({
     slug: slugify(f.replace(/\.md$/, '')), title: str(data.title), date: str(data.date), category: str(data.category, 'Field Notes'),
     author: str(data.author, 'Avero Engineering'), excerpt: str(data.excerpt), tags: arr(data.tags).map(String),
-    readingTime: str(data.readingTime, `${Math.round(body.split(/\s+/).length / 220)} min read`), featured: data.featured === true, html, headings: ctx.headings,
+    words: body.split(/\s+/).length, readingTime: str(data.readingTime, `${Math.max(1, Math.round(body.split(/\s+/).length / 220))} min read`), featured: data.featured === true, html, headings: ctx.headings,
   });
 }
 posts.sort((a, b) => b.date.localeCompare(a.date));
@@ -91,7 +91,7 @@ const firstSentence = (s) => (String(s).match(/^.*?[.?](\s|$)/) || [s])[0].trim(
 const sizeCls = (name) => { const longest = Math.max(...name.split(/\s+/).map((x) => x.length)); return name.length > 34 || longest > 15 ? 'sz-xl' : name.length > 20 || longest > 12 ? 'sz-l' : ''; };
 const mono = (t, extra = '') => `<p class="mono eyebrow"${extra}>${t}</p>`;
 const crumbs = (rel, items) => `<nav class="crumbs mono" aria-label="Breadcrumb"><ol><li><a href="${rel}index.html">Avero</a></li>${items.map(([l, h], k) => `<li>${h && k < items.length - 1 ? `<a href="${h}">${esc(l)}</a>` : `<span aria-current="page">${esc(l)}</span>`}</li>`).join('')}</ol></nav>`;
-const VER = crypto.createHash('sha1').update(['site.css', 'main.js', 'globe2d.js'].map((f) => fs.readFileSync(path.join(HERE, 'assets', f))).join('')).digest('hex').slice(0, 10);
+const VER = crypto.createHash('sha1').update(['site.css', 'main.js', 'globe2d.js', 'motion-numbers.css', 'motion-numbers.js', 'motion-text.css', 'motion-text.js', 'motion-micro.css', 'motion-micro.js'].map((f) => fs.readFileSync(path.join(HERE, 'assets', f))).join('')).digest('hex').slice(0, 10);
 const ART = new Map();
 const art = (seed, o = {}) => {
   if (o.raw || o.cls || o.inline) return strataSVG(seed, o);
@@ -101,7 +101,7 @@ const art = (seed, o = {}) => {
   return `<img class="art-img" src="/assets/art/${name}" alt="" aria-hidden="true" ${o.eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="${o.w || 1600}" height="${o.h || 900}">`;
 };
 const cols = () => '<div class="cols" aria-hidden="true"><div><div></div></div></div>';
-const faqHTML = (faqs) => `<div class="faq">${arr(faqs).map((f) => `<details><summary><span>${esc(f.q)}</span><i aria-hidden="true"></i></summary><div class="a">${esc(f.a)}</div></details>`).join('')}</div>`;
+const faqHTML = (faqs) => `<div class="faq">${arr(faqs).map((f) => `<details><summary><span>${esc(f.q)}</span><i aria-hidden="true"></i></summary><div class="acc"><div class="a">${esc(f.a)}</div></div></details>`).join('')}</div>`;
 const priceModel = (s) => (/fractional/.test(s.slug) ? 'Monthly retainer' : 'Fixed price against an agreed scope');
 
 /* ------------------------------------------------------------- chrome */
@@ -110,7 +110,7 @@ function header(rel, active) {
   const svcMega = `<div class="mega" id="mega-services" role="region" aria-label="Services"><div class="wrap">
     <div class="mega__col">${CATS.map((c) => `<a class="mega__item" href="${rel}services/index.html#${c.slug}">${glyph(c.glyph)}<div><b>${esc(c.label)}</b><span>${esc(c.blurb)}</span></div></a>`).join('')}
       <a class="mega__item" href="${rel}services/index.html"><span aria-hidden="true"></span><div><b>All ${services.length} services</b><span>The full catalogue, grouped by practice.</span></div></a></div>
-    <div class="mega__side"><a class="mega__feature" href="${rel}insights/${featuredPost.slug}.html"><div class="art">${art(featuredPost.slug, { cols: 44, levels: 16, w: 600, h: 300, intensity: 1.3 })}</div><p class="mono muted">Field Notes</p><h4>${esc(featuredPost.title)}</h4></a></div>
+    <div class="mega__side"><a class="mega__feature" href="${rel}insights/${featuredPost.slug}.html"><div class="art">${art(featuredPost.slug, { cols: 44, levels: 16, w: 600, h: 300, intensity: 1.3 })}</div><p class="mono muted">Field Notes</p><p class="mega__feature-t">${esc(featuredPost.title)}</p></a></div>
   </div></div>`;
   const solMega = `<div class="mega" id="mega-solutions" role="region" aria-label="Solutions"><div class="wrap">
     <div class="mega__col mega__col--3" style="grid-column: span 9">${solutions.map((s) => `<a class="mega__item mega__item--plain" href="${rel}solutions/${s.slug}.html"><div><b>${esc(s.name)}</b><span>${esc(s.tagline)}</span></div></a>`).join('')}</div>
@@ -142,8 +142,8 @@ function header(rel, active) {
   <div class="nav__cta"><a class="btn btn--sm" href="${rel}contact.html">Start a conversation ${ARROW}</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button></div>
 </div>${svcMega}${solMega}${coMega}</header>
 <div class="mnav" id="mnav"><ul>
-  <li><details><summary>Services ${PLUS}</summary><ul>${CATS.map((c) => `<li><a href="${rel}services/index.html#${c.slug}">${esc(c.label)}</a></li>`).join('')}<li><a href="${rel}services/index.html">All ${services.length} services</a></li></ul></details></li>
-  <li><details><summary>Solutions ${PLUS}</summary><ul>${solutions.map((s) => `<li><a href="${rel}solutions/${s.slug}.html">${esc(s.name)}</a></li>`).join('')}</ul></details></li>
+  <li><details><summary>Services ${PLUS}</summary><div class="acc"><ul>${CATS.map((c) => `<li><a href="${rel}services/index.html#${c.slug}">${esc(c.label)}</a></li>`).join('')}<li><a href="${rel}services/index.html">All ${services.length} services</a></li></ul></div></details></li>
+  <li><details><summary>Solutions ${PLUS}</summary><div class="acc"><ul>${solutions.map((s) => `<li><a href="${rel}solutions/${s.slug}.html">${esc(s.name)}</a></li>`).join('')}<li><a href="${rel}solutions/index.html">All solutions</a></li></ul></div></details></li>
   <li><a href="${rel}industries/index.html">Industries</a></li>
   <li><a href="${rel}insights/index.html">Insights</a></li>
   <li><a href="${rel}about.html">About</a></li>
@@ -153,7 +153,7 @@ function header(rel, active) {
 }
 
 function footer(rel) {
-  const col = (title, links) => `<div><h4 class="mono">${title}</h4><ul>${links.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul></div>`;
+  const col = (title, links) => `<div><h2 class="mono">${title}</h2><ul>${links.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul></div>`;
   return `<footer class="foot">
   <div class="wrap foot__top g12">
     <div class="foot__brand"><a class="logo" href="${rel}index.html" aria-label="Avero Technologies home">${MARK()}<span>Avero</span><small>TECHNOLOGIES</small></a>
@@ -184,31 +184,71 @@ const CDN = {
 };
 const HERO_JS = fs.readFileSync(path.join(HERE, 'assets', 'hero.js'), 'utf8');
 
-function page({ title, description, rel, active, body, cls = '', hero = false }) {
-  const t = title ? `${title} | Avero Technologies` : 'Avero Technologies | Security, compliance and cloud engineering';
+/* ---------------------------------------------------------------- SEO */
+const SITE = 'https://averotechnologies.com';
+const OG_IMAGE = `${SITE}/assets/og.png`;
+const LOGO = `${SITE}/assets/logo.png`;
+// Search snippets: keep descriptions to about 160 characters, cut at a sentence, else at a word.
+function metaDesc(s) {
+  const t = String(s || '').replace(/\s+/g, ' ').trim();
+  if (t.length <= 160) return t;
+  // last sentence end (punctuation followed by a space and a capital) within the limit
+  let end = 0;
+  for (const m of t.matchAll(/[.?!](?=\s+[A-Z0-9])/g)) { if (m.index + 1 > 160) break; end = m.index + 1; }
+  if (end >= 70) return t.slice(0, end);
+  const cut = t.slice(0, 157); return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:]$/, '') + '...';
+}
+const ORG = {
+  '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Avero Technologies', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: LOGO, width: 512, height: 512 },
+  email: EMAIL, foundingDate: String(company.founded || '2025'), description: company.positioning,
+  address: { '@type': 'PostalAddress', addressLocality: 'Islamabad', addressCountry: 'PK' }, areaServed: 'Worldwide',
+  contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: EMAIL, availableLanguage: ['English'] }],
+};
+const ldScript = (o) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c')}</script>`;
+
+function page({ title, description, rel, active, body, cls = '', hero = false, ogType = 'website', ld = [], published = '' }) {
+  // long page titles carry the brand in og:site_name instead of the title suffix
+  const t = title ? (title.length <= 42 ? `${title} | Avero Technologies` : title) : 'Avero Technologies | Security, compliance and cloud engineering';
+  const desc = metaDesc(description || company.positioning);
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(t)}</title>
-<meta name="description" content="${esc(description || company.positioning)}">
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="__CANON__">
 <meta name="theme-color" content="#0A0A0B">
+<meta property="og:site_name" content="Avero Technologies">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="${esc(t)}">
-<meta property="og:description" content="${esc(description || company.positioning)}">
-<meta property="og:type" content="website">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:type" content="${ogType}">
+<meta property="og:url" content="__CANON__">
+<meta property="og:image" content="${OG_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Avero Technologies: security, compliance and cloud engineering">
+${published ? `<meta property="article:published_time" content="${esc(published)}">\n` : ''}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(t)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${OG_IMAGE}">
+${ld.map(ldScript).join('\n')}${ld.length ? '\n' : ''}__CRUMBLD__
 <link rel="icon" href="${FAVICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" as="style" href="${CDN.fonts}"><link rel="stylesheet" href="${CDN.fonts}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="${CDN.fonts}"></noscript>
 <style>html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}.lenis.lenis-autoToggle{transition-property:overflow;transition-duration:1ms;transition-behavior:allow-discrete}</style>
 <link rel="stylesheet" href="${rel}assets/site.css?v=${VER}">
-<script>document.documentElement.classList.add('js');(function(){var E=window.AVERO_ERRS=[];window.AVERO_LOG=function(m){E.push(String(m));try{document.documentElement.setAttribute('data-errs',E.join(' | '))}catch(e){}};addEventListener('error',function(e){var t=e.target;AVERO_LOG('error: '+(e.message||(t&&(t.src||t.href))||'unknown'))},true);addEventListener('unhandledrejection',function(e){AVERO_LOG('rejection: '+(e.reason&&e.reason.message||e.reason))})})();</script>
+<link rel="stylesheet" href="${rel}assets/motion-text.css?v=${VER}">
+<link rel="stylesheet" href="${rel}assets/motion-numbers.css?v=${VER}">
+<link rel="stylesheet" href="${rel}assets/motion-micro.css?v=${VER}">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.AVERO_MAIN)document.documentElement.classList.remove('js')},6000);(function(){var E=window.AVERO_ERRS=[];window.AVERO_LOG=function(m){E.push(String(m));try{document.documentElement.setAttribute('data-errs',E.join(' | '))}catch(e){}};addEventListener('error',function(e){var t=e.target;AVERO_LOG('error: '+(e.message||(t&&(t.src||t.href))||'unknown'))},true);addEventListener('unhandledrejection',function(e){AVERO_LOG('rejection: '+(e.reason&&e.reason.message||e.reason))})})();</script>
 ${hero ? `<script type="importmap">{"imports":{"three":"${CDN.three}","three/addons/":"${CDN.threeAddons}"}}</script>` : ''}
 </head>
 <body class="${cls}">
 <div class="wipe" aria-hidden="true"></div><div class="wipe-out" aria-hidden="true"></div>
 ${header(rel, active)}
-<main id="main">
+<main id="main" tabindex="-1">
 ${body}
 </main>
 ${footer(rel)}
@@ -220,10 +260,17 @@ ${footer(rel)}
 <script src="${CDN.split}" defer></script>
 <script src="${CDN.lenis}" defer></script>
 <script src="${rel}assets/main.js?v=${VER}" defer></script>
+<script src="${rel}assets/motion-text.js?v=${VER}" defer></script>
+<script src="${rel}assets/motion-numbers.js?v=${VER}" defer></script>
+<script src="${rel}assets/motion-micro.js?v=${VER}" defer></script>
 ${hero ? `<script type="module">\n${HERO_JS}\n</script>` : ''}
 </body>
 </html>`;
 }
+
+// Link each form field to its error message (aria-describedby); errors are announced when focus lands on the field.
+const fieldA11y = (h) => h.replace(/<(input|select|textarea) id="([a-z]-[a-z]+)"/g, '<$1 id="$2" aria-describedby="$2-err"')
+  .replace(/(<(?:input|select|textarea) id="([a-z]-[a-z]+)"[\s\S]*?<span class="err")(?: role="alert")?>/g, '$1 id="$2-err">');
 
 function ctaBand(rel, title = 'Tell us what must not <em>fail.</em>', sub = 'A first call is with an engineer who does the work. We will tell you plainly whether we are the right fit.') {
   return `<section class="cta-band dark grain">${cols()}<div class="wrap"><div class="cta-band__row"><h2 class="h1" data-split>${title}</h2><div><p>${esc(sub)}</p><a class="btn" href="${rel}contact.html">Start a conversation ${ARROW}</a></div></div></div></section>`;
@@ -293,7 +340,23 @@ const LEDGER = [
 
 /* =============================================================== PAGES */
 const out = [];
-const emit = (p, html) => out.push([p, html]);
+const canonOf = (p) => `${SITE}/${p === 'index.html' ? '' : p}`;
+const unesc = (s) => String(s).replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const emit = (p, html) => {
+  const canon = canonOf(p);
+  // BreadcrumbList structured data, derived from the visible breadcrumb trail
+  const m = html.match(/<nav class="crumbs[^>]*><ol>([\s\S]*?)<\/ol><\/nav>/);
+  let crumbLd = '';
+  if (m) {
+    const items = [...m[1].matchAll(/<li>(?:<a href="([^"]+)">([^<]*)<\/a>|<span aria-current="page">([^<]*)<\/span>)<\/li>/g)]
+      .map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: unesc(x[2] || x[3]), item: (x[1] ? new URL(x[1], canon).href : canon).replace(`${SITE}/index.html`, `${SITE}/`) }));
+    crumbLd = ldScript({ '@type': 'BreadcrumbList', itemListElement: items });
+  }
+  html = p === '404.html'
+    ? html.replace('<link rel="canonical" href="__CANON__">', '<meta name="robots" content="noindex">').replace(/\n<meta property="og:url" content="__CANON__">/, '')
+    : html.replace(/__CANON__/g, canon);
+  out.push([p, html.replace('__CRUMBLD__\n', crumbLd ? crumbLd + '\n' : '')]);
+};
 
 /* ---------------- HOME ---------------- */
 {
@@ -390,7 +453,7 @@ const emit = (p, html) => out.push([p, html]);
       <div class="ledger is-done" role="table" aria-label="Illustrative findings ledger: typical issues and the fixes that close them">
         <div class="ledger__bar"><span class="mono">Findings ledger</span><span class="mono ledger__tag">Illustrative</span><span class="ledger__count mono" aria-hidden="true"><b class="ledger__open">0</b> open <i></i> <b class="ledger__done">${LEDGER.length}</b> verified</span></div>
         <div class="ledger__prog" aria-hidden="true"><i></i></div>
-        <ol class="ledger__rows">${LEDGER.map((r, i) => `<li class="lrow is-fixed" role="row"><span class="mono lrow__id" role="cell">F-${pad(i + 1)}</span><span class="mono lrow__tag" role="cell">${esc(r.tag)}</span><span class="lrow__txt" role="cell"><s class="lrow__open">${esc(r.open)}</s><span class="lrow__fix">${esc(r.fix)}</span></span><span class="lrow__st" role="cell"><svg class="lrow__chk" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3 8.5 6.5 12 13 4.5"/></svg><span class="mono lrow__chip"><span class="lrow__chip-o">Open</span><span class="lrow__chip-v">Verified</span></span></span></li>`).join('')}</ol>
+        <ol class="ledger__rows" role="rowgroup">${LEDGER.map((r, i) => `<li class="lrow is-fixed" role="row"><span class="mono lrow__id" role="cell">F-${pad(i + 1)}</span><span class="mono lrow__tag" role="cell">${esc(r.tag)}</span><span class="lrow__txt" role="cell"><s class="lrow__open">${esc(r.open)}</s><span class="lrow__fix">${esc(r.fix)}</span></span><span class="lrow__st" role="cell"><svg class="lrow__chk" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3 8.5 6.5 12 13 4.5"/></svg><span class="mono lrow__chip"><span class="lrow__chip-o">Open</span><span class="lrow__chip-v">Verified</span></span></span></li>`).join('')}</ol>
         <div class="ledger__foot mono"><span>Typical findings from cloud and pipeline reviews, not client data</span><span class="ledger__done-msg">Re-tested. Evidence filed.</span></div>
       </div>
     </div>
@@ -410,11 +473,11 @@ const emit = (p, html) => out.push([p, html]);
   <div class="g12 std__row"><div class="std__label"><p class="mono eyebrow" style="margin:0"><b>06</b> / Standards</p><h3>Frameworks we work with</h3><p>We align controls and evidence to these. Independent auditors and assessors issue the reports and certificates.</p></div>
     <div class="std__badges">${arr(company.frameworks).map((f) => `<span class="badge">${esc(f)}</span>`).join('')}</div></div>
   <div class="std__row"><div class="g12"><div class="std__label"><h3>Platforms we engineer on</h3></div></div>
-    <div class="marquee" aria-label="Platforms and tools"><div class="marquee__track">${[0, 1].map((k) => ['AWS', 'Microsoft Azure', 'Google Cloud', 'Kubernetes', 'Terraform', 'GitHub Actions', 'GitLab CI', 'Argo CD', 'HashiCorp Vault', 'Prometheus', 'OpenTelemetry', 'Datadog'].map((t) => `<span${k ? ' aria-hidden="true"' : ''}>${esc(t)}</span>`).join('')).join('')}</div></div></div>
+    <div class="marquee" role="list" aria-label="Platforms and tools"><div class="marquee__track">${[0, 1].map((k) => ['AWS', 'Microsoft Azure', 'Google Cloud', 'Kubernetes', 'Terraform', 'GitHub Actions', 'GitLab CI', 'Argo CD', 'HashiCorp Vault', 'Prometheus', 'OpenTelemetry', 'Datadog'].map((t) => `<span${k ? ' aria-hidden="true"' : ' role="listitem"'}>${esc(t)}</span>`).join('')).join('')}</div></div></div>
 </div></section>
 
 <section class="sec light" id="field-notes"><div class="wrap">
-  <div class="g12 fn__head"><div style="grid-column:1/span 8"><p class="mono eyebrow"><b>07</b> / Avero Field Notes</p><h2 class="h2" data-split>Written by the people <em>who fix it.</em></h2></div><div class="right"><a class="link" href="insights/index.html">All ${posts.length} field notes ${ARROW}</a></div></div>
+  <div class="g12 fn__head"><div style="grid-column:1/span 8"><p class="mono eyebrow"><b>07</b> / Avero Field Notes</p><h2 class="h2" data-split>Written by the people <em>who fix it.</em></h2></div><div class="right"><a class="link" href="insights/index.html">All ${posts.length} Field Notes ${ARROW}</a></div></div>
   <div class="g12">
     <a class="fn__feat" href="insights/${featuredPost.slug}.html" data-reveal><div class="fn__cover"><div class="fn__cover-top"><span class="mono">Featured &middot; ${esc(featuredPost.category)}</span>${glyph((CATS.find((c) => (POSTMAP[c.name] || []).includes(featuredPost.category)) || CATS[0]).glyph, 'draw fn__cover-glyph')}</div><div class="fn__cover-body"><p class="mono">In this note</p><ol>${featuredPost.headings.filter((h) => h.level === 2).slice(0, 5).map((h, k) => `<li><span class="mono">${pad(k + 1)}</span>${esc(h.text)}</li>`).join('')}</ol></div><div class="fn__cover-foot mono"><span>${esc(featuredPost.readingTime)}</span><span>Avero Field Notes</span></div></div><h3>${esc(featuredPost.title)}</h3><p>${esc(featuredPost.excerpt)}</p><span class="fn__meta mono"><span>${fmtDate(featuredPost.date)}</span><span>${esc(featuredPost.readingTime)}</span></span></a>
     <div class="fn__list">${recent.map((p, i) => `<a class="fn__item" href="insights/${p.slug}.html" data-reveal style="--d:${i}"><span class="fn__meta mono"><span>${esc(p.category)}</span><span>${fmtDate(p.date)}</span></span><h4>${esc(p.title)}</h4><span class="mono muted">${esc(p.readingTime)}</span></a>`).join('')}</div>
@@ -459,7 +522,7 @@ const emit = (p, html) => out.push([p, html]);
   <div class="formmsg formfail" role="alert"><p><b><span data-reason></span> Nothing was sent.</b> Your message is ready to send by email instead.</p><div class="row"><a class="btn btn--sm" data-mailto href="mailto:${EMAIL}">Open in your email app ${ARROW}</a><button class="btn btn--sm btn--ghost" type="button" data-copymsg>Copy message</button></div></div>
   <div class="qform__note mono"><span>Prefer email? <a class="accent" href="mailto:${EMAIL}">${esc(EMAIL)}</a></span><a href="contact.html">Full contact form and 30 minute call request &rarr;</a></div>
 </div></section>`;
-  emit('index.html', page({ rel, body, hero: true, cls: 'home', description: company.positioning }));
+  emit('index.html', page({ rel, body: fieldA11y(body), hero: true, cls: 'home', description: company.positioning, ld: [ORG, { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Avero Technologies', publisher: { '@id': `${SITE}/#organization` } }] }));
 }
 
 /* ---------------- SERVICES HUB ---------------- */
@@ -473,7 +536,7 @@ const emit = (p, html) => out.push([p, html]);
 </div></section>
 <section class="blk paper"><div class="wrap">
   ${CATS.map((c) => `<div class="hub-cat" id="${c.slug}">
-    <div class="hub-cat__head"><span>${glyph(c.glyph, 'draw')}</span><div><p class="mono eyebrow" style="margin-bottom:14px">${pad(c.i + 1)} / Practice</p><h2>${esc(c.label)}</h2><p>${esc(c.blurb)}</p></div><span class="mono muted right">${c.services.length} services</span></div>
+    <div class="hub-cat__head"><span>${glyph(c.glyph, 'draw')}</span><div><p class="mono eyebrow" style="margin-bottom:14px">${pad(c.i + 1)} / Practice</p><h2 data-split>${esc(c.label)}</h2><p>${esc(c.blurb)}</p></div><span class="mono muted right">${c.services.length} services</span></div>
     <div>${c.services.map((s, k) => `<a class="srow" href="${s.slug}.html"><span class="mono muted n">${pad(c.i + 1)}.${pad(k + 1)}</span><b>${esc(s.name)}</b><span class="tg">${esc(s.tagline)}</span><span class="mono dur">${esc(s.engagement.typicalDuration || '')}</span>${ARROW_UR}</a>`).join('')}</div>
   </div>`).join('')}
 </div></section>
@@ -514,19 +577,19 @@ for (const s of services) {
     <ul class="problems">${arr(s.problems).map((p, i) => `<li data-reveal style="--d:${i}"><span class="mono muted">${pad(i + 1)}</span><span>${esc(p)}</span></li>`).join('')}</ul></div>
 </div></section>
 <section class="blk dark grain">${cols()}<div class="wrap g12">
-  <div class="blk__label"><p class="mono eyebrow">02 / What you get</p><h2 class="h3" style="margin-top:18px">Deliverables</h2></div>
+  <div class="blk__label"><p class="mono eyebrow">02 / What you get</p><h2 class="h3" style="margin-top:18px" data-split>Deliverables</h2></div>
   <div class="blk__body"><ol class="caps">${arr(s.deliverables).map((x, i) => `<li data-reveal style="--d:${i}"><span class="mono accent">${pad(i + 1)}</span><span class="t">${esc(x)}</span></li>`).join('')}</ol></div>
 </div></section>
 <section class="blk light"><div class="wrap g12">
-  <div class="blk__label"><p class="mono eyebrow">03 / Approach</p><h2 class="h3" style="margin-top:18px">How it runs</h2></div>
+  <div class="blk__label"><p class="mono eyebrow">03 / Approach</p><h2 class="h3" style="margin-top:18px" data-split>How it runs</h2></div>
   <div class="blk__body"><ol class="tl"><span class="tl__line" aria-hidden="true"></span>${arr(s.approach).map((a, i) => `<li data-reveal><span class="mono muted">Step ${pad(i + 1)}</span><h3>${esc(a.title)}</h3><p>${esc(a.body)}</p></li>`).join('')}</ol></div>
 </div></section>
 <section class="blk dark">${cols()}<div class="wrap g12">
-  <div class="blk__label"><p class="mono eyebrow">04 / In practice</p><h2 class="h3" style="margin-top:18px">The shape of the work</h2></div>
+  <div class="blk__label"><p class="mono eyebrow">04 / In practice</p><h2 class="h3" style="margin-top:18px" data-split>The shape of the work</h2></div>
   <div class="blk__body">${diagram(s.category)}</div>
 </div></section>
 <section class="blk dark grain" style="padding-top:0">${cols()}<div class="wrap g12">
-  <div class="blk__label"><p class="mono eyebrow">05 / Outcomes</p><h2 class="h3" style="margin-top:18px">What changes</h2></div>
+  <div class="blk__label"><p class="mono eyebrow">05 / Outcomes</p><h2 class="h3" style="margin-top:18px" data-split>What changes</h2></div>
   <div class="blk__body"><div class="outs">${arr(s.outcomes).map((o, i) => `<div data-reveal style="--d:${i}"><span class="mono accent">${pad(i + 1)}</span><b>${esc(o)}</b></div>`).join('')}</div></div>
 </div></section>
 <section class="blk paper"><div class="wrap g12">
@@ -546,7 +609,7 @@ for (const s of services) {
   </div></div>
 </div></section>
 ${ctaBand(rel)}`;
-  emit(`services/${s.slug}.html`, page({ title: s.name, rel, active: 'services', body, description: s.summary }));
+  emit(`services/${s.slug}.html`, page({ title: s.name, rel, active: 'services', body, description: s.summary, ld: [{ '@type': 'Service', name: s.name, description: metaDesc(s.summary), serviceType: c.label, url: canonOf(`services/${s.slug}.html`), areaServed: 'Worldwide', provider: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Avero Technologies', url: `${SITE}/` } }] }));
 }
 
 /* ---------------- SOLUTIONS ---------------- */
@@ -562,7 +625,7 @@ ${ctaBand(rel)}`;
   ${solutions.map((s, i) => `<a class="solrow" href="${s.slug}.html"><span class="mono muted">${pad(i + 1)}</span><h2>${esc(s.name)}</h2><p>${esc(s.tagline)}<small class="mono">${arr(s.timeline).length} phases &middot; ${arr(s.services).length} services</small></p>${ARROW_UR}</a>`).join('')}
 </div></section>
 ${ctaBand(rel)}`;
-  emit('solutions/index.html', page({ title: 'Solutions', rel, active: 'solutions', body, description: 'Packaged programs from Avero Technologies with phases and defined timelines.' }));
+  emit('solutions/index.html', page({ title: 'Solutions', rel, active: 'solutions', body, description: 'Packaged security, compliance and platform programs from Avero Technologies, each with phases, a defined timeline and a clear finish line.' }));
 }
 for (const s of solutions) {
   const rel = '../';
@@ -619,7 +682,7 @@ ${ctaBand(rel)}`;
   ${industries.map((ind, i) => `<a class="solrow" href="${ind.slug}.html"><span class="mono muted">${pad(i + 1)}</span><h2>${esc(ind.name)}</h2><p>${esc(firstSentence(ind.summary))}<small class="mono">${arr(ind.regulations).slice(0, 4).map(esc).join(' &middot; ')}</small></p>${ARROW_UR}</a>`).join('')}
 </div></section>
 ${ctaBand(rel)}`;
-  emit('industries/index.html', page({ title: 'Industries', rel, active: 'industries', body, description: 'Industries Avero Technologies works with and the regulations that shape the work.' }));
+  emit('industries/index.html', page({ title: 'Industries', rel, active: 'industries', body, description: 'The industries Avero Technologies works with, from fintech and healthcare to SaaS and AI, and the regulations that shape the security work.' }));
 }
 for (const ind of industries) {
   const rel = '../';
@@ -639,7 +702,7 @@ for (const ind of industries) {
   <div class="blk__body"><ul class="problems">${arr(ind.challenges).map((p, i) => `<li data-reveal style="--d:${i}"><span class="mono muted">${pad(i + 1)}</span><span>${esc(p)}</span></li>`).join('')}</ul></div>
 </div></section>
 <section class="blk dark grain">${cols()}<div class="wrap g12">
-  <div class="blk__label"><p class="mono eyebrow">02 / Regulations</p><h2 class="h3" style="margin-top:18px">What you answer to</h2></div>
+  <div class="blk__label"><p class="mono eyebrow">02 / Regulations</p><h2 class="h3" style="margin-top:18px" data-split>What you answer to</h2></div>
   <div class="blk__body"><ul class="typelist">${arr(ind.regulations).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
 </div></section>
 <section class="blk light"><div class="wrap g12">
@@ -665,9 +728,9 @@ ${ctaBand(rel)}`;
   <a class="ins__feat" href="${featuredPost.slug}.html"><div class="art">${art(featuredPost.slug, { w: 1200, h: 750, cols: 90, levels: 28, intensity: 1.4 })}</div><div class="txt"><p class="mono eyebrow" style="margin:0"><span class="dotsig"></span>Featured &middot; ${esc(featuredPost.category)}</p><h2>${esc(featuredPost.title)}</h2><p>${esc(featuredPost.excerpt)}</p><span class="fn__meta mono"><span>${fmtDate(featuredPost.date)}</span><span>${esc(featuredPost.readingTime)}</span><span>${esc(featuredPost.author)}</span></span></div></a>
   <div class="ins__bar"><div class="pills" role="group" aria-label="Filter by category"><button class="pill mono" type="button" data-filter="all" aria-pressed="true">All</button>${postCats.map((c) => `<button class="pill mono" type="button" data-filter="${slugify(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}</div>
     <label class="search"><span class="sr-only">Search field notes</span>${SEARCH}<input id="q" type="search" placeholder="Search field notes" autocomplete="off"></label></div>
-  <p class="mono muted" style="margin:18px 0 0"><span data-count-out>${rest.length}</span> notes</p>
+  <p class="mono muted" style="margin:18px 0 0" aria-live="polite"><span data-count-out>${rest.length}</span> notes</p>
   <div data-posts>${rest.map((p) => `<a class="prow2" href="${p.slug}.html" data-cat="${slugify(p.category)}" data-search="${esc([p.title, p.excerpt, p.category, ...p.tags].join(' ').toLowerCase())}"><span class="mono">${fmtDate(p.date)}</span><span class="mono">${esc(p.category)}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p></div><span class="mono rt">${esc(p.readingTime)}</span></a>`).join('')}</div>
-  <p class="ins__empty">No field notes match that search. Try a broader term.</p>
+  <p class="ins__empty" role="status">No Field Notes match that search. Try a broader term or another category.</p>
 </div></section>
 ${ctaBand(rel, 'Have a problem we have not <em>written about?</em>', 'Tell us about it. If it is useful to others, it may become the next field note, with your details removed.')}`;
   emit('insights/index.html', page({ title: 'Field Notes', rel, active: 'insights', body, cls: 'paper-page', description: 'Avero Field Notes: practical writing on cloud security, compliance, platforms and reliability.' }));
@@ -687,7 +750,7 @@ for (const p of posts) {
 </div></section>
 <div class="art-banner" aria-hidden="true">${art(p.slug, { eager: true, w: 1600, h: 600, cols: 130, levels: 30, intensity: 1.35 })}</div>
 <section class="art-body paper"><div class="wrap g12">
-  <aside class="toc"><nav aria-label="On this page"><p class="mono muted" style="margin:0">On this page</p><ol>${toc.map((h) => `<li><a href="#${h.id}">${esc(h.text)}</a></li>`).join('')}</ol></nav></aside>
+  <aside class="toc"><nav aria-label="On this page"><p class="mono muted" style="margin:0">On this page</p><span class="toc__mark" aria-hidden="true"></span><ol>${toc.map((h) => `<li><a href="#${h.id}">${esc(h.text)}</a></li>`).join('')}</ol></nav></aside>
   <article class="prose">${p.html}
     <ul class="tags mono">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
     <div class="author"><div class="author__av">${esc(initials(p.author))}</div><div><b>${esc(p.author)}</b><p>${esc(role)}</p><a class="btn btn--ink btn--sm" href="../contact.html">Talk to the author ${ARROW}</a></div></div>
@@ -698,7 +761,7 @@ for (const p of posts) {
   <div class="blk__label"><p class="mono eyebrow">Keep reading</p></div>
   <div class="blk__body"><ul class="links">${more.map((x) => `<li><a href="${x.slug}.html"><span>${esc(x.title)}<small>${esc(x.category)} &middot; ${esc(x.readingTime)}</small></span>${ARROW}</a></li>`).join('')}</ul></div>
 </div></section>`;
-  emit(`insights/${p.slug}.html`, page({ title: p.title, rel, active: 'insights', body, cls: 'paper-page', description: p.excerpt }));
+  emit(`insights/${p.slug}.html`, page({ title: p.title, rel, active: 'insights', body, cls: 'paper-page', description: p.excerpt, ogType: 'article', published: p.date, ld: [{ '@type': 'BlogPosting', headline: p.title.slice(0, 110), description: metaDesc(p.excerpt), datePublished: p.date, dateModified: p.date, url: canonOf(`insights/${p.slug}.html`), mainEntityOfPage: canonOf(`insights/${p.slug}.html`), image: OG_IMAGE, articleSection: p.category, keywords: p.tags.join(', '), wordCount: p.words, inLanguage: 'en', author: { '@type': 'Organization', name: p.author, url: `${SITE}/about.html` }, publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Avero Technologies', logo: { '@type': 'ImageObject', url: LOGO } } }] }));
 }
 
 /* ---------------- ABOUT ---------------- */
@@ -716,7 +779,7 @@ for (const p of posts) {
   <div class="blk__body"><p class="h4" style="max-width:32ch" data-reveal>${esc(company.positioning)}</p></div>
 </div></section>
 <section class="blk dark grain">${cols()}<div class="wrap">
-  <p class="mono eyebrow">02 / What we do</p>
+  <h2 class="mono eyebrow">02 / What we do</h2>
   <div class="pillars" style="margin-top:40px">${arr(company.pillars).map((p, i) => `<div data-reveal style="--d:${i}"><span class="mono accent">${pad(i + 1)}</span><h3>${esc(p.title)}<span class="accent">.</span></h3><p>${esc(p.body)}</p></div>`).join('')}</div>
 </div></section>
 <section class="blk dark raised">${cols()}<div class="wrap">
@@ -726,17 +789,18 @@ for (const p of posts) {
     <div class="founder__txt"><h2 class="h2" data-split>${esc(f.name)}</h2><p class="mono accent" style="margin:20px 0 32px">${esc(f.title)}</p><p data-reveal>${esc(f.bio)}</p>
       <p class="mono muted" style="margin-top:40px">Based in Islamabad, Pakistan &middot; <span class="tnum" data-clock>--:--</span> PKT</p></div>
   </div>
+  <div class="statrow">${arr(company.capabilityFacts).filter((x) => +x.value < 1900).slice(0, 4).map((x) => `<div data-reveal><b class="tnum" data-count="${esc(x.value)}">${esc(x.value)}</b><p>${esc(x.label.charAt(0).toUpperCase() + x.label.slice(1))}</p></div>`).join('')}</div>
 </div></section>
 <section class="blk paper"><div class="wrap">
   <div class="g12" style="margin-bottom:56px"><div style="grid-column:1/span 9"><p class="mono eyebrow">04 / Principles</p><h2 class="h2" data-split>How we hold <em>ourselves</em> to account.</h2></div></div>
   <div class="princ">${arr(company.principles).map((p, i) => `<div data-reveal><span class="mono accent">${pad(i + 1)}</span><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></div>`).join('')}</div>
 </div></section>
 <section class="blk dark grain">${cols()}<div class="wrap g12">
-  <div class="blk__label"><p class="mono eyebrow">05 / Process</p><h2 class="h3" style="margin-top:18px">Every engagement</h2></div>
+  <div class="blk__label"><p class="mono eyebrow">05 / Process</p><h2 class="h3" style="margin-top:18px" data-split>Every engagement</h2></div>
   <div class="blk__body"><ol class="tl"><span class="tl__line" aria-hidden="true"></span>${arr(company.process).map((p) => `<li data-reveal><span class="mono muted">Step ${esc(p.step)}</span><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></li>`).join('')}</ol></div>
 </div></section>
 <section class="blk light"><div class="wrap g12">
-  <div class="blk__label"><p class="mono eyebrow">06 / Standards</p><h2 class="h3" style="margin-top:18px">Frameworks we align work to</h2></div>
+  <div class="blk__label"><p class="mono eyebrow">06 / Standards</p><h2 class="h3" style="margin-top:18px" data-split>Frameworks we align work to</h2></div>
   <div class="blk__body"><ul class="taglist">${arr(company.frameworks).map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p class="muted" style="margin-top:28px;max-width:60ch">We prepare clients for audits. Licensed CPA firms, accredited certification bodies and Qualified Security Assessors issue the reports and certificates.</p></div>
 </div></section>
 <section class="blk paper"><div class="wrap g12">
@@ -744,7 +808,7 @@ for (const p of posts) {
   <div class="blk__body">${faqHTML(company.faqs)}</div>
 </div></section>
 ${ctaBand(rel)}`;
-  emit('about.html', page({ title: 'About', rel, body, description: company.missionStatement }));
+  emit('about.html', page({ title: 'About', rel, body, description: company.missionStatement, ld: [{ '@type': 'AboutPage', url: canonOf('about.html'), about: ORG }] }));
 }
 
 /* ---------------- CAREERS ---------------- */
@@ -758,7 +822,7 @@ ${ctaBand(rel)}`;
   <div class="phero__lede"><p class="lede">${esc(ct.body)}</p></div>
 </div></section>
 <section class="blk light"><div class="wrap g12">
-  <div class="blk__label"><p class="mono eyebrow">01 / Disciplines</p><h2 class="h3" style="margin-top:18px">Who we are building toward</h2></div>
+  <div class="blk__label"><p class="mono eyebrow">01 / Disciplines</p><h2 class="h3" style="margin-top:18px" data-split>Who we are building toward</h2></div>
   <div class="blk__body"><ul class="links">${[['Security engineers', 'Cloud security, identity, detection and incident readiness.'], ['Platform engineers', 'Kubernetes, CI/CD and infrastructure as code.'], ['Reliability engineers', 'Observability, capacity, load testing and recovery.']].map(([a, b]) => `<li><a href="mailto:${EMAIL}?subject=${encodeURIComponent('Careers: ' + a)}"><span>${a}<small>${b}</small></span>${ARROW}</a></li>`).join('')}</ul>
   <p class="muted" style="margin-top:28px">No open roles are listed right now. We still read every introduction.</p></div>
 </div></section>
@@ -808,7 +872,7 @@ ${ctaBand(rel)}`;
   </div>
 </div></section>
 <section class="blk paper"><div class="wrap">
-  <p class="mono eyebrow">What happens next</p>
+  <h2 class="mono eyebrow">What happens next</h2>
   <div class="steps3" style="margin-top:32px">
     <div data-reveal><span class="mono accent">01</span><h3>A scoping call</h3><p>We talk with your technical lead about the system, the deadline and what success looks like.</p></div>
     <div data-reveal style="--d:1"><span class="mono accent">02</span><h3>A written scope</h3><p>Scope, access and exclusions are agreed in writing, with a fixed price or a monthly retainer.</p></div>
@@ -816,7 +880,7 @@ ${ctaBand(rel)}`;
   </div>
 </div></section>
 <section class="incident" id="incident"><div class="wrap"><div><h2>Incident in progress?</h2><p>Email us with INCIDENT in the subject line and a phone number. Include what you are seeing, when it started and what has changed.</p></div><a class="btn" href="mailto:${EMAIL}?subject=${encodeURIComponent('INCIDENT')}">Email ${esc(EMAIL)} ${ARROW}</a></div></section>`;
-  emit('contact.html', page({ title: 'Contact', rel, body, description: `Contact Avero Technologies at ${EMAIL}.` }));
+  emit('contact.html', page({ title: 'Contact', rel, body: fieldA11y(body), description: `Talk to an engineer about cloud security, compliance, DevOps or reliability work. Email ${EMAIL} or use the form. We reply within one business day.`, ld: [{ '@type': 'ContactPage', url: canonOf('contact.html'), about: { '@id': `${SITE}/#organization` } }] }));
 }
 
 /* ---------------- SECURITY + PRIVACY ---------------- */
@@ -856,27 +920,32 @@ ${ctaBand(rel)}`;
   <h2>Email</h2>
   <p>When you email <a href="mailto:${EMAIL}">${esc(EMAIL)}</a>, we use your message only to reply and to carry out any work you ask for. We do not sell or share it. Ask us at any time to delete your correspondence.</p>
 </div></div></section>`;
-  emit('privacy.html', page({ title: 'Privacy', rel, body: pbody, description: 'What the Avero Technologies website collects.' }));
+  emit('privacy.html', page({ title: 'Privacy', rel, body: pbody, description: 'What the Avero Technologies website collects: no cookies, no analytics and no trackers, plus how contact form messages and emails are handled.' }));
 }
 
 /* ---------------- 404 ---------------- */
-emit('404.html', page({ title: 'Page not found', rel: '', body: `
+emit('404.html', page({ title: 'Page not found', rel: '/', description: 'This page does not exist or has moved. Go back to the Avero Technologies homepage or browse our security, compliance and cloud services.', body: `
 <section class="nf dark grain">${cols()}<div class="nf__globe" aria-hidden="true"><canvas data-globe="big"></canvas></div>
 <div class="wrap"><p class="mono eyebrow"><span class="dotsig"></span>404</p><h1 class="display" data-split>This route is outside our <em>perimeter.</em></h1>
 <p class="lede muted" style="margin:32px 0 40px">The page you asked for does not exist or has moved.</p>
-<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:center"><a class="btn" href="index.html">Back to the homepage ${ARROW}</a><a class="link" href="services/index.html">Browse services ${ARROW}</a></div></div></section>` }));
+<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:center"><a class="btn" href="/index.html">Back to the homepage ${ARROW}</a><a class="link" href="/services/index.html">Browse services ${ARROW}</a></div></div></section>` }));
 
 /* ============================================================ write */
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
 for (const [p, html] of out) { const f = path.join(DIST, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); }
-for (const f of ['site.css', 'main.js', 'globe2d.js']) fs.copyFileSync(path.join(HERE, 'assets', f), path.join(DIST, 'assets', f));
+for (const f of ['site.css', 'main.js', 'globe2d.js', 'motion-numbers.css', 'motion-numbers.js', 'motion-text.css', 'motion-text.js', 'motion-micro.css', 'motion-micro.js']) fs.copyFileSync(path.join(HERE, 'assets', f), path.join(DIST, 'assets', f));
 const mask = packMask(landMask(path.join(HERE, 'data', 'land-110m.json'), 720, 360));
 fs.mkdirSync(path.join(DIST, 'assets', 'art'), { recursive: true });
 for (const [n, svg] of ART) fs.writeFileSync(path.join(DIST, 'assets', 'art', n), svg);
 fs.writeFileSync(path.join(DIST, 'assets', 'land.js'), `/* Land mask 720x360, equirectangular, from world-atlas@2.0.2 land-110m (Natural Earth, public domain). */\nwindow.AVERO_LAND=${JSON.stringify(mask)};\n`);
 fs.mkdirSync(path.join(DIST, '.well-known'), { recursive: true });
 fs.writeFileSync(path.join(DIST, '.well-known', 'security.txt'), `Contact: mailto:${EMAIL}\nExpires: 2027-12-17T00:00:00.000Z\nPreferred-Languages: en\nPolicy: https://averotechnologies.com/security.html\n`);
+
+const postDate = new Map(posts.map((p) => [`insights/${p.slug}.html`, p.date]));
+const smap = out.filter(([p]) => p !== '404.html').map(([p]) => [p, postDate.get(p)]).sort((a, b) => (a[0] === 'index.html' ? -1 : b[0] === 'index.html' ? 1 : a[0].localeCompare(b[0])));
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${smap.map(([p, d]) => `  <url><loc>${canonOf(p)}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
+for (const f of ['og.png', 'logo.png']) if (fs.existsSync(path.join(HERE, 'assets', f))) fs.copyFileSync(path.join(HERE, 'assets', f), path.join(DIST, 'assets', f));
 
 // guard: no em or en dashes in generated output
 let bad = 0;

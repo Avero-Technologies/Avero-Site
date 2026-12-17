@@ -1,0 +1,128 @@
+/* Avero Technologies: micro-interaction layer. Load after site.css.
+   Only transform/opacity animate (plus one tiny SVG stroke). Anything that hides content first waits for html.mm,
+   which motion-micro.js adds, so the page is whole if the script never runs. Hover-only effects need a fine pointer. */
+:root {
+  --mm-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --mm-over: cubic-bezier(.34, 1.56, .64, 1);
+  --mm-out: cubic-bezier(.16, 1, .3, 1);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    /* soft spring: one small overshoot, settles quickly */
+    --mm-spring: linear(0, .21 6%, .55 13%, .86 21%, 1.03 30%, 1.07 37%, 1.06 44%, 1.02 55%, .995 70%, 1);
+    --mm-over: linear(0, .3 8%, .7 18%, .96 28%, 1.06 38%, 1.07 46%, 1.03 60%, .998 78%, 1);
+  }
+}
+
+/* ======================= 1. cursor (fine pointer, motion allowed) ======================= */
+html.mm-cur .ring { transform: none !important; width: 0; height: 0; margin: 0; border: 0; border-radius: 0; opacity: 0; transition: opacity .35s ease; will-change: translate; contain: layout style; }
+html.mm-cur .ring.mm-vis { opacity: 1; }
+.mm-c { position: absolute; left: 0; top: 0; display: block; transition: scale .5s var(--mm-spring); }
+.ring.mm-press .mm-c { scale: .82; transition: scale .14s var(--mm-out); }
+.mm-c > i { position: absolute; left: 0; top: 0; display: block; border-radius: 50%; pointer-events: none; }
+.mm-c__dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; border: 1.5px solid var(--signal); transition: scale .45s var(--mm-out), opacity .3s ease; }
+.mm-c__ring { width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 1px solid rgba(255, 90, 31, .75); opacity: 0; scale: .3; transition: scale .55s var(--mm-out), opacity .3s ease; }
+.mm-c__disc { width: 74px; height: 74px; margin: -37px 0 0 -37px; background: var(--signal); color: var(--obsidian); display: grid !important; place-items: center; opacity: 0; scale: .2; transition: scale .6s var(--mm-out), opacity .28s ease; }
+.mm-c__lbl { font: 500 10.5px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; }
+.ring[data-mm="link"] .mm-c__dot { scale: .35; opacity: .9; }
+.ring[data-mm="link"] .mm-c__ring { opacity: 1; scale: 1; }
+.ring[data-mm="soft"] .mm-c__ring { opacity: .55; scale: .62; }
+.ring[data-mm="card"] .mm-c__dot { scale: 0; opacity: 0; }
+.ring[data-mm="card"] .mm-c__disc { opacity: 1; scale: 1; }
+
+/* ======================= 2. card tilt + light spot ======================= */
+.mm-tilt { isolation: isolate; }
+.mm-spot { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; opacity: 0; z-index: -1; contain: strict; }
+.mm-spot--over { z-index: 1; }
+.mm-spot > i { position: absolute; left: 0; top: 0; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle closest-side, rgba(194, 65, 12, .075), rgba(194, 65, 12, .03) 45%, rgba(194, 65, 12, 0)); will-change: transform; }
+.mm-spot--dk > i { background: radial-gradient(circle closest-side, rgba(255, 238, 222, .075), rgba(255, 238, 222, .028) 45%, rgba(255, 238, 222, 0)); }
+.pcard .mm-spot > i { background: radial-gradient(circle closest-side, rgba(255, 150, 100, .085), rgba(255, 238, 222, .03) 50%, rgba(255, 238, 222, 0)); }
+
+/* ======================= 3. buttons, links, arrows ======================= */
+/* press: quick dip to .97, spring back on release (scale composes with the magnetic translate) */
+.btn { transition: color .3s var(--ease-snap), transform .7s var(--ease-out), scale .6s var(--mm-spring); }
+.btn.is-mag { transition: color .3s var(--ease-snap), transform .25s ease-out, scale .6s var(--mm-spring); }
+.btn:active:not(:disabled) { scale: .97; transition: color .3s var(--ease-snap), transform .25s ease-out, scale .12s var(--mm-out); }
+.pill { transition: background .18s, color .18s, border-color .18s, scale .55s var(--mm-spring); }
+.codeblock__copy { position: relative; transition: border-color .2s ease, color .2s ease, scale .55s var(--mm-spring); }
+.burger { transition: scale .55s var(--mm-spring); }
+.nav__links > li > a, .nav__links > li > button { transition: color .18s, scale .55s var(--mm-spring); }
+.pill:active, .codeblock__copy:active, .burger:active, .nav__links > li > button:active { scale: .96; transition-duration: .12s; transition-timing-function: var(--mm-out); }
+
+@media (hover: hover) and (pointer: fine) {
+  /* arrows: slide in with a soft overshoot, ease home without one */
+  .btn:hover svg, .link:hover svg, .srow:hover svg, .solrow:hover svg, .links li a:hover svg, .car__disc li a:hover svg,
+  .pcard__count:hover svg, .prow:hover .prow__arrow { transition-duration: .75s; transition-timing-function: var(--mm-over); }
+
+  /* plain text links: underline draws in from the left, leaves to the right */
+  .foot__nav li a, .crumbs a, .direct li a { position: relative; }
+  .foot__nav li a { width: fit-content; }
+  .foot__nav li a::after, .crumbs a::after, .direct li a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 1px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right center; transition: transform .5s var(--ease-out); pointer-events: none; }
+  .crumbs a::after { bottom: -1px; }
+  .direct li a::after { bottom: -2px; }
+  .foot__nav li a:hover::after, .crumbs a:hover::after, .direct li a:hover::after { transform: scaleX(1); transform-origin: left center; }
+}
+.foot__nav li a:focus-visible::after, .crumbs a:focus-visible::after, .direct li a:focus-visible::after { transform: scaleX(1); transform-origin: left center; }
+
+/* ======================= 4. forms ======================= */
+.mm-fl { position: absolute; left: 0; top: 0; width: 0; height: 2px; background: var(--signal); transform: scaleX(0); transform-origin: right center; transition: transform .55s var(--ease-out); pointer-events: none; z-index: 1; }
+.f:focus-within > .mm-fl { transform: scaleX(1); transform-origin: left center; }
+.form label, .qform label { transition: translate .5s var(--ease-out), color .3s ease; }
+.form .f:focus-within > label { translate: 0 -3px; color: var(--bone); }
+.qform .f:focus-within > label { translate: 0 -2px; color: #c9c5bc; }
+.mm-shake { animation: mmShake .46s cubic-bezier(.36, .07, .19, .97) both; }
+@keyframes mmShake { 0%, 100% { translate: 0 0; } 18% { translate: -4px 0; } 36% { translate: 3.5px 0; } 54% { translate: -2.5px 0; } 72% { translate: 1.5px 0; } 86% { translate: -.5px 0; } }
+html.mm .formok.on { animation: mmRise .7s var(--ease-out) both; }
+.formok .mm-ok { float: left; width: 30px; height: 30px; margin: -2px 14px 4px 0; fill: none; stroke: var(--signal); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.formok .mm-ok circle, .formok .mm-ok path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.formok.mm-ok-play .mm-ok circle { animation: mmDraw .7s var(--ease-out) .05s forwards; }
+.formok.mm-ok-play .mm-ok path { animation: mmDraw .45s var(--ease-out) .48s forwards; }
+.formok.mm-ok-play .mm-ok { animation: mmPop .9s var(--mm-spring) .4s both; }
+@keyframes mmDraw { to { stroke-dashoffset: 0; } }
+@keyframes mmPop { 0% { scale: .86; } 100% { scale: 1; } }
+@keyframes mmRise { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: none; } }
+
+/* ======================= 5. navigation ======================= */
+.nav__links { position: relative; }
+.nav__links > li.mm-navind { position: absolute; left: 0; top: 0; width: 100px; height: 1.5px; padding: 0; background: var(--signal); transform-origin: 0 50%; opacity: 0; pointer-events: none; transition: transform .5s var(--ease-out), opacity .3s ease; }
+.nav__links > li.mm-navind.is-on { opacity: 1; }
+.nav__links > li.mm-navind.mm-snap { transition: opacity .3s ease; }
+/* mega menu: items rise in one after another when it opens; close is a quick shared fade */
+html.mm .mega .mega__item, html.mm .mega .mega__side { opacity: 0; translate: 0 10px; transition: opacity .2s ease, translate .3s ease; }
+html.mm .mega .mega__feature { opacity: 0; translate: 0 10px; transition: opacity .2s ease, translate .3s ease, border-color .5s ease, transform .6s var(--ease-out); }
+html.mm .mega.is-open .mega__item, html.mm .mega.is-open .mega__side { opacity: 1; translate: none; transition: opacity .45s ease calc(var(--mm-i, 0) * 26ms + 40ms), translate .7s var(--ease-out) calc(var(--mm-i, 0) * 26ms + 40ms); }
+html.mm .mega.is-open .mega__feature { opacity: 1; translate: none; transition: opacity .45s ease calc(var(--mm-i, 0) * 26ms + 40ms), translate .7s var(--ease-out) calc(var(--mm-i, 0) * 26ms + 40ms), border-color .5s ease, transform .6s var(--ease-out); }
+/* mobile menu: rows cascade in on open */
+html.mm .mnav > ul > li, html.mm .mnav__foot { opacity: 0; translate: 0 18px; transition: opacity .25s ease, translate .3s ease; }
+html.mm.menu-open .mnav > ul > li, html.mm.menu-open .mnav__foot { opacity: 1; translate: none; transition: opacity .55s ease calc(var(--mm-i, 0) * 55ms + 110ms), translate .8s var(--ease-out) calc(var(--mm-i, 0) * 55ms + 110ms); }
+html.mm .mnav details[open] > ul > li { animation: mmRise .55s var(--ease-out) both; animation-delay: calc(var(--mm-j, 0) * 32ms); }
+
+/* ======================= 6. back to top ======================= */
+.mm-top { position: fixed; right: 24px; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 70; width: 48px; height: 48px; padding: 2px; border: 0; border-radius: 50%; background: rgba(19, 19, 21, .86); color: var(--warm); cursor: pointer; box-shadow: 0 0 0 1px rgba(233, 229, 220, .1), 0 10px 30px -12px rgba(0, 0, 0, .6); opacity: 0; visibility: hidden; translate: 0 14px; transition: opacity .35s ease, translate .6s var(--ease-out), visibility 0s linear .6s, scale .55s var(--mm-spring); -webkit-tap-highlight-color: transparent; }
+.mm-top.is-on { opacity: 1; visibility: visible; translate: none; transition: opacity .45s ease, translate .7s var(--ease-out), visibility 0s, scale .55s var(--mm-spring); }
+.mm-top:active { scale: .92; transition-duration: .45s, .7s, 0s, .12s; }
+.mm-top:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+.mm-top svg { width: 100%; height: 100%; overflow: visible; }
+.mm-top circle { fill: none; stroke-width: 1.5; }
+.mm-top__trk { stroke: rgba(233, 229, 220, .16); }
+.mm-top__bar { stroke: var(--signal); stroke-dasharray: 100; stroke-dashoffset: 100; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 22px 22px; }
+.mm-top__arr { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .5s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .mm-top:hover .mm-top__arr { transform: translateY(-2.5px); transition: transform .7s var(--mm-over); } }
+@media (max-width: 767px) { .mm-top { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); width: 44px; height: 44px; } }
+
+/* ======================= 7. code copy check ======================= */
+.codeblock__copy.mm-copied { border-color: var(--signal); color: var(--warm); padding-left: 24px; transition: border-color .2s ease, color .2s ease, padding .35s var(--ease-out), scale .55s var(--mm-spring); }
+.codeblock__copy::before { content: ''; position: absolute; left: 10px; top: 50%; width: 8px; height: 4px; margin-top: -3.5px; border-left: 1.5px solid var(--signal); border-bottom: 1.5px solid var(--signal); transform: rotate(-45deg) scale(0); transform-origin: 30% 70%; opacity: 0; transition: transform .2s ease, opacity .2s ease; }
+.codeblock__copy.mm-copied::before { opacity: 1; transform: rotate(-45deg) scale(1); transition: transform .6s var(--mm-spring) .05s, opacity .2s ease; }
+
+/* ======================= reduced motion ======================= */
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .pill:active, .codeblock__copy:active, .burger:active, .nav__links > li > button:active, .mm-top:active { scale: none; }
+  .mm-shake, html.mm .formok.on, html.mm .mnav details[open] > ul > li { animation: none; }
+  html.mm .mega .mega__item, html.mm .mega .mega__side, html.mm .mega .mega__feature, html.mm .mnav > ul > li, html.mm .mnav__foot { translate: none; transition-delay: 0s !important; }
+  .mm-top, .mm-top.is-on { translate: none; }
+  .formok.mm-ok-play .mm-ok { animation: none; }
+  .formok.mm-ok-play .mm-ok circle, .formok.mm-ok-play .mm-ok path { animation-duration: .01s; animation-delay: 0s; }
+}
+html.mm-rm .btn:active, html.mm-rm .pill:active, html.mm-rm .mm-top:active { scale: none; }
+html.mm-rm .mega .mega__item, html.mm-rm .mega .mega__side, html.mm-rm .mega .mega__feature, html.mm-rm .mnav > ul > li, html.mm-rm .mnav__foot { translate: none !important; transition-delay: 0s !important; }

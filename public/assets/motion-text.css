@@ -1,0 +1,59 @@
+/* Avero Technologies: soft text + section-transition motion layer (pairs with motion-text.js).
+   Scroll-driven hidden states only exist under html.mtx, which motion-text.js sets, so content stays
+   visible if the script never runs. The inner-hero entrance is pure CSS keyed on .js (set inline in
+   <head>), so it starts with the first paint instead of flashing once scripts arrive. */
+
+/* ---------- headings (line mask, same mask padding as main.js splits) ---------- */
+.mtx .mt-pre:not(.mt-split) { visibility: hidden; }
+
+/* ---------- eyebrow characters (temporary; original markup is restored after the settle) ---------- */
+.mt-run { display: inline; }
+.mt-wd { display: inline-block; white-space: nowrap; }
+.mt-c { display: inline-block; }
+
+/* ---------- mission word fallback ---------- */
+.mt-word { display: inline; }
+
+/* ---------- list rows: batched soft rise ---------- */
+.mtx .mt-row:not(.mt-in) { opacity: 0; transform: translate3d(0, 26px, 0); transition: none !important; }
+.mtx .mt-row.mt-in { transition: opacity .8s cubic-bezier(.33, 1, .68, 1) var(--mt-d, 0ms), transform 1s var(--ease-out, cubic-bezier(.16, 1, .3, 1)) var(--mt-d, 0ms) !important; }
+
+/* ---------- section drift: a layer only while the section is on screen ---------- */
+.mt-live { will-change: transform; }
+
+/* ---------- light/dark edge wipe: a viewport-tall strip whose rounded hole is scaled, never repainted ---------- */
+.mt-wipe { position: absolute; left: 0; right: 0; height: 100vh; max-height: 100%; overflow: hidden; pointer-events: none; z-index: 3; }
+.mt-wipe--top { top: 0; }
+.mt-wipe--bot { bottom: 0; }
+.mt-wipe > i { position: absolute; top: 0; bottom: 0; will-change: transform; }
+.mt-wipe--top > i { bottom: -40px; }
+.mt-wipe--bot > i { top: -40px; }
+.reduce .mt-wipe { display: none; }
+@media (prefers-reduced-motion: reduce) { .mt-wipe { display: none; } }
+
+/* ---------- inner page heroes: entrance + parallax headroom ---------- */
+@keyframes mt-rise { from { opacity: 0; translate: 0 18px; } }
+@keyframes mt-fade { from { opacity: 0; } }
+@keyframes mt-art { from { opacity: 0; scale: 1.16; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .phero__art { scale: 1.08; transform-origin: 50% 100%; animation: mt-art 1.8s var(--ease-out) backwards; }
+  .js .art-banner .art-img { scale: 1.12; animation: mt-art 1.6s var(--ease-out) .3s backwards; }
+  .js .phero .crumbs, .js .art-hero .crumbs { animation: mt-rise .9s var(--ease-out) .05s backwards; }
+  .js .phero__h > .eyebrow, .js .art-hero > .wrap > .eyebrow { animation: mt-rise .9s var(--ease-out) .14s backwards; }
+  .js .phero__lede, .js .art-hero .lede { animation: mt-rise 1s var(--ease-out) .42s backwards; }
+  .js .phero__meta, .js .art-meta { animation: mt-fade .8s ease .5s backwards; }
+  .js .phero__meta > div, .js .art-meta > div { animation: mt-rise .9s var(--ease-out) .55s backwards; }
+  .js .phero__meta > div:nth-child(2), .js .art-meta > div:nth-child(2) { animation-delay: .62s; }
+  .js .phero__meta > div:nth-child(3), .js .art-meta > div:nth-child(3) { animation-delay: .69s; }
+  .js .phero__meta > div:nth-child(n+4), .js .art-meta > div:nth-child(n+4) { animation-delay: .76s; }
+}
+
+/* ---------- off switches ---------- */
+.reduce .mt-c, .reduce .mt-row, .reduce .mt-word { opacity: 1 !important; transform: none !important; }
+.reduce .mt-pre { visibility: visible !important; }
+.reduce :is(.phero__art, .art-banner .art-img, .phero .crumbs, .art-hero .crumbs, .phero__h > .eyebrow, .phero__lede, .art-hero .lede, .phero__meta, .art-meta, .phero__meta > div, .art-meta > div),
+.shot :is(.phero__art, .art-banner .art-img, .phero .crumbs, .art-hero .crumbs, .phero__h > .eyebrow, .phero__lede, .art-hero .lede, .phero__meta, .art-meta, .phero__meta > div, .art-meta > div) { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .mt-c, .mt-row, .mt-word { opacity: 1 !important; transform: none !important; }
+  .mt-pre { visibility: visible !important; }
+}
