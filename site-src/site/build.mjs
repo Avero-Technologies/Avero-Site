@@ -304,7 +304,6 @@ const emit = (p, html) => out.push([p, html]);
       <div class="hero__s hero__alt" data-s="2" aria-hidden="true"><p class="hero__alt-h">${lines(['Secure. Comply.', 'Scale. <em>Operate.</em>'])}</p><p class="hero__alt-sub">${esc(firstSentence(company.missionStatement))}</p></div>
     </div>
   </div>
-  <div class="hero__ticker"><div class="wrap mono"><span>Islamabad 33.68&deg;N 73.04&deg;E</span><span class="sep"></span><span>Local time <span class="live tnum" data-clock>--:--</span> PKT</span><span class="sep"></span><span>Serving clients worldwide</span><span class="hero__steps" aria-hidden="true"><span>01 Perimeter</span><span>02 Defense</span><span>03 Standard</span></span></div></div>
 </section>
 <section class="hero-steps-m" aria-label="What we do, in short"><div class="wrap"><ol>
   ${pill.map((p, i) => `<li><span class="mono accent">${pad(i + 1)}</span><div><b>${esc(p.title)}</b><p>${esc(p.body)}</p></div></li>`).join('')}
@@ -322,7 +321,7 @@ const emit = (p, html) => out.push([p, html]);
 </div></section>
 
 <section class="strata" id="practices" data-h="0">
-  <div class="strata__pin"><div class="wrap"><div class="g12 strata__grid">
+  <div class="strata__pin"><div class="strata__dawn" aria-hidden="true"></div><div class="wrap"><div class="g12 strata__grid">
     <div class="strata__left">
       <p class="mono eyebrow"><b>03</b> / What we do</p>
       <h2 class="h3 strata__title">Seven practices. <em>One standard.</em></h2>

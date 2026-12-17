@@ -108,7 +108,7 @@
   }
 
   /* ---------------- reveal on enter ---------------- */
-  var revealEls = $$('[data-reveal], .glyph.draw, .fact');
+  var revealEls = $$('[data-reveal], .glyph.draw, .fact, .foot__word');
   if (SHOT || !('IntersectionObserver' in w)) revealEls.forEach(function (el) { el.classList.add('is-in'); });
   else {
     var io = new IntersectionObserver(function (es) {
@@ -190,16 +190,52 @@
   var hero = $('#hero');
   var HS = (w.AVERO_HERO = w.AVERO_HERO || { p: 0 });
   if (hero) {
-    var setState = function (p) {
-      var s = p < 0.3 ? 0 : p < 0.62 ? 1 : 2;
-      if (hero.getAttribute('data-state') !== String(s)) hero.setAttribute('data-state', String(s));
+    var steps = $$('.hero__s', hero), soft = hasGsap && !reduced && desktop();
+    var cur = 0;
+    if (soft) {
+      // GSAP owns step visibility: alt steps start hidden and offset; s0 visible
+      steps.forEach(function (el) {
+        var alt = el.classList.contains('hero__alt');
+        G.set(el, alt ? { yPercent: -50, y: 18, autoAlpha: 0, filter: 'blur(6px)' } : { autoAlpha: 1 });
+      });
+    }
+    var show = function (s) {
+      if (s === cur) return; cur = s;
+      hero.setAttribute('data-state', String(s));
+      if (!soft) return;
+      steps.forEach(function (el) {
+        var k = +el.getAttribute('data-s');
+        G.killTweensOf(el);
+        if (k === s) {
+          // incoming waits until the outgoing step is nearly gone, then a long soft rise and unblur
+          G.fromTo(el, { autoAlpha: 0, y: 18, filter: 'blur(6px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.85, delay: 0.34, ease: 'expo.out', overwrite: true });
+        } else if (parseFloat(G.getProperty(el, 'opacity')) > 0) {
+          // outgoing: quick soft lift away (power2.out is about 98% gone when the incoming starts)
+          G.to(el, { autoAlpha: 0, y: -14, filter: 'blur(6px)', duration: 0.4, ease: 'power2.out', overwrite: true });
+        }
+      });
     };
+    var setState = function (p) { show(p < 0.3 ? 0 : p < 0.62 ? 1 : 2); };
     hero.setAttribute('data-state', '0');
     var heroIn = function () { hero.classList.add('is-in'); };
-    if (SHOT) heroIn(); else if (d.fonts && d.fonts.ready) { d.fonts.ready.then(function () { setTimeout(heroIn, 120); }); setTimeout(heroIn, 1600); } else heroIn();
+    if (SHOT) heroIn(); else if (d.fonts && d.fonts.ready) { d.fonts.ready.then(function () { setTimeout(heroIn, 80); }); setTimeout(heroIn, 1400); } else heroIn();
     if (hasGsap && desktop() && !reduced) {
-      G.to(HS, { p: 1, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '+=200%', pin: true, scrub: 0.6, anticipatePin: 1, onUpdate: function (self) { setState(self.progress); } } });
+      G.to(HS, { p: 1, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '+=200%', pin: true, scrub: 0.8, anticipatePin: 1, onUpdate: function (self) { setState(self.progress); hero.style.setProperty('--hp', self.progress.toFixed(3)); } } });
     }
+    // pointer parallax: copy drifts gently against the globe
+    if (!reduced && !touch && desktop()) {
+      var pr = 0;
+      hero.addEventListener('pointermove', function (e) {
+        if (pr) return; pr = requestAnimationFrame(function () { pr = 0;
+          var r = hero.getBoundingClientRect();
+          hero.style.setProperty('--px', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+          hero.style.setProperty('--py', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+        });
+      });
+      hero.addEventListener('pointerleave', function () { hero.style.setProperty('--px', 0); hero.style.setProperty('--py', 0); });
+    }
+    // ambient glow only runs while the hero is on screen
+    if ('IntersectionObserver' in w) new IntersectionObserver(function (es) { hero.classList.toggle('is-onscreen', es[0].isIntersecting); }).observe(hero);
   }
 
   /* ---------------- manifesto scrub ---------------- */
@@ -227,17 +263,25 @@
       items.forEach(function (li, i) { li.classList.toggle('on', i === k); });
       dets.forEach(function (x, i) { x.classList.toggle('on', i === k); });
     };
+    var sm = function (a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    var lastK = -2;
     var sp = function (p) {
-      var e = Math.min(1, p / 0.12), c = Math.max(0, (p - 0.9) / 0.1);
-      var ee = 1 - Math.pow(1 - e, 3), cc = c * c * (3 - 2 * c);
+      // softer separation: smoothstep in and out, no hard snaps
+      var ee = sm(0, 0.14, p), cc = sm(0.86, 0.97, p);
       layout(compact + (exploded - compact) * ee * (1 - cc), ee * (1 - cc));
-      var k = Math.min(n - 1, Math.floor(Math.max(0, (p - 0.12) / 0.78) * n));
-      setActive(p >= 0.12 && p < 0.92 ? k : (p >= 0.92 ? -1 : 0));
-      strata.classList.toggle('is-dawn', p >= 0.93);
+      var k = Math.min(n - 1, Math.floor(Math.max(0, (p - 0.12) / 0.74) * n));
+      var kk = p >= 0.12 && p < 0.86 ? k : (p >= 0.86 ? -1 : 0);
+      if (kk !== lastK) { setActive(kk); lastK = kk; }
+      // dark to light: a bone gradient layer crossfades in (scrubbed); content dips out,
+      // flips colour while invisible, then fades back in, so text never sits on mid grey
+      strata.style.setProperty('--dawn', sm(0.84, 0.95, p).toFixed(3));
+      var out = sm(0.84, 0.89, p), back = sm(0.91, 0.97, p);
+      strata.style.setProperty('--cf', (p < 0.9 ? 1 - out : back).toFixed(3));
+      strata.classList.toggle('is-dawn', p >= 0.9);
     };
-    var spq = parseFloat(q.get('p'));
     if (hasGsap && desktop() && !reduced && w.innerHeight >= 600) {
-      ST.create({ trigger: $('.strata__pin', strata), start: 'top top', end: '+=240%', pin: true, scrub: true, onUpdate: function (self) { sp(self.progress); } });
+      var proxy = { p: 0 };
+      G.to(proxy, { p: 1, ease: 'none', onUpdate: function () { sp(proxy.p); }, scrollTrigger: { trigger: $('.strata__pin', strata), start: 'top top', end: '+=240%', pin: true, scrub: 1 } });
       sp(0);
     } else { layout(exploded * 0.8, 1); setActive(0); }
   }
@@ -263,9 +307,39 @@
   /* ---------------- how we work: horizontal ---------------- */
   var how = $('.how');
   if (how && hasGsap && desktop() && !reduced) {
-    var track = $('.how__track', how), barI = $('.how__bar i', how);
+    var track = $('.how__track', how), barI = $('.how__bar i', how), panels = $$('.how__panel', how);
     var dist = function () { return Math.max(0, track.scrollWidth - w.innerWidth + 64); };
-    G.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: $('.how__pin', how), start: 'top top', end: function () { return '+=' + Math.round(dist() * 0.9); }, pin: true, scrub: 0.4, invalidateOnRefresh: true, onUpdate: function (self) { if (barI) barI.style.transform = 'scaleX(' + self.progress + ')'; } } });
+    // panels that start off screen wait, then fade and lift in as they slide into view
+    panels.forEach(function (pn) { if (pn.offsetLeft > w.innerWidth * 0.82) pn.classList.add('is-wait'); });
+    var updPanels = function () {
+      panels.forEach(function (pn) { if (pn.classList.contains('is-wait') && pn.getBoundingClientRect().left < w.innerWidth * 0.86) pn.classList.remove('is-wait'); });
+    };
+    G.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: $('.how__pin', how), start: 'top top', end: function () { return '+=' + Math.round(dist() * 0.95); }, pin: true, scrub: 1, invalidateOnRefresh: true, onUpdate: function (self) { if (barI) barI.style.transform = 'scaleX(' + self.progress.toFixed(4) + ')'; updPanels(); } } });
+    G.ticker.add(function () { if (panels.some(function (pn) { return pn.classList.contains('is-wait'); })) updPanels(); });
+  }
+
+  /* ---------------- ambient contour drift (only while on screen) ---------------- */
+  if (!reduced && 'IntersectionObserver' in w) {
+    var drifters = $$('.art, .phero__art, .art-banner').filter(function (el) { return el.querySelector('svg') && !el.closest('.mega'); });
+    var dio = new IntersectionObserver(function (es) { es.forEach(function (en) { en.target.classList.toggle('drift-on', en.isIntersecting); }); }, { rootMargin: '80px' });
+    drifters.forEach(function (el) { el.classList.add('drift'); dio.observe(el); });
+  }
+
+  /* ---------------- magnetic primary buttons ---------------- */
+  if (!reduced && !touch) {
+    $$('.btn').forEach(function (b) {
+      if (b.closest('form') || b.closest('.mnav')) return;
+      var raf2 = 0;
+      b.addEventListener('pointermove', function (e) {
+        if (raf2) return; raf2 = requestAnimationFrame(function () { raf2 = 0;
+          var r = b.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+          b.classList.add('is-mag');
+          b.style.setProperty('--mx', Math.max(-8, Math.min(8, dx * 0.18)).toFixed(1) + 'px');
+          b.style.setProperty('--my', Math.max(-6, Math.min(6, dy * 0.3)).toFixed(1) + 'px');
+        });
+      });
+      b.addEventListener('pointerleave', function () { b.classList.remove('is-mag'); b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
+    });
   }
 
   /* ---------------- timeline draw ---------------- */
