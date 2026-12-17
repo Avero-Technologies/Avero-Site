@@ -1,0 +1,2909 @@
+[
+  {
+    "slug": "cloud-security-posture-assessment",
+    "name": "Cloud Security Posture Assessment",
+    "category": "Cloud Security",
+    "icon": "shield",
+    "tagline": "See your cloud the way an attacker would, then close the gaps.",
+    "summary": "A hands-on review of your AWS, Azure or Google Cloud accounts against CIS Benchmarks and real attack paths. You get a ranked list of findings, each with the exact fix, and a remediation plan your team can start on the next day.",
+    "problems": [
+      "Nobody can say with confidence which S3 buckets, storage accounts or snapshots are public.",
+      "Accounts were set up fast by different engineers, and every one is configured differently.",
+      "A security scanner produces 2,000 findings and no one knows which ten actually matter.",
+      "An enterprise prospect sent a security questionnaire and the honest answer to half of it is \"we think so\".",
+      "Old access keys, open security groups and unused admin roles have built up for years."
+    ],
+    "deliverables": [
+      "Findings register ranked by exploitability and business impact, not scanner severity",
+      "Attack-path notes showing how individual findings chain together",
+      "CIS Benchmark scorecard per account or subscription",
+      "Fix instructions per finding: console steps, CLI commands or Terraform changes",
+      "30/60/90-day remediation plan with owners",
+      "Executive summary written for the CTO and board, two pages maximum",
+      "Re-test of fixed critical and high findings"
+    ],
+    "approach": [
+      {
+        "title": "Scope and read-only access",
+        "body": "We agree on accounts, regions and exclusions, then work through a read-only audit role you create and can revoke at any time."
+      },
+      {
+        "title": "Automated sweep",
+        "body": "Tools like Prowler and ScoutSuite give us full coverage of configuration. This is the starting point, not the report."
+      },
+      {
+        "title": "Manual review",
+        "body": "Engineers trace identity, network and data paths by hand to find what scanners miss: trust relationships, cross-account access, exposed services and weak guardrails."
+      },
+      {
+        "title": "Report, walkthrough, re-test",
+        "body": "We walk your team through every critical finding live, answer questions, and re-test once fixes land."
+      }
+    ],
+    "outcomes": [
+      "A clear, shared picture of where your cloud is exposed",
+      "A short list of fixes that remove the most risk first",
+      "Honest answers for customer security questionnaires",
+      "A baseline you can measure later reviews against"
+    ],
+    "tools": [
+      "Prowler",
+      "ScoutSuite",
+      "AWS Security Hub",
+      "Microsoft Defender for Cloud",
+      "Google Security Command Center",
+      "Steampipe",
+      "Trivy",
+      "Checkov"
+    ],
+    "frameworks": [
+      "CIS Benchmarks",
+      "AWS Well-Architected Security Pillar",
+      "NIST CSF 2.0",
+      "MITRE ATT&CK Cloud Matrix"
+    ],
+    "engagement": {
+      "typicalDuration": "2 to 3 weeks",
+      "format": "Fixed-scope assessment"
+    },
+    "faqs": [
+      {
+        "q": "Do you need write access to our accounts?",
+        "a": "No. The assessment runs on a read-only role. We never change anything in your environment during an assessment unless you ask us to help with fixes afterward."
+      },
+      {
+        "q": "Is this a penetration test?",
+        "a": "It is a configuration and architecture review with attack-path analysis. If you also need application penetration testing, we scope that separately under Application Security Testing."
+      },
+      {
+        "q": "Can you cover more than one cloud?",
+        "a": "Yes. We assess AWS, Azure and Google Cloud, and multi-cloud estates in the same engagement with one consistent findings register."
+      }
+    ]
+  },
+  {
+    "slug": "iam-least-privilege-review",
+    "name": "IAM & Least-Privilege Review",
+    "category": "Cloud Security",
+    "icon": "key",
+    "tagline": "Every identity gets the access it needs, and nothing more.",
+    "summary": "Identity is where most cloud breaches start. We map every human and machine identity across your cloud, cut permissions down to what is actually used, and set up the guardrails that stop access from creeping back.",
+    "problems": [
+      "Half the engineering team has AdministratorAccess because it was quicker at the time.",
+      "Long-lived access keys sit in CI variables, laptops and old scripts.",
+      "Former staff and contractors may still have working credentials.",
+      "Service accounts and roles are named \"temp\" or \"test\" and nobody dares delete them.",
+      "There is no single sign-on, so offboarding means clicking through five consoles."
+    ],
+    "deliverables": [
+      "Identity inventory: users, roles, service accounts, keys and federation trusts",
+      "Least-privilege policy set built from real access logs (IAM Access Analyzer, CloudTrail, Entra ID sign-in logs)",
+      "SSO and MFA design using your identity provider",
+      "Break-glass account procedure, documented and tested",
+      "Service control policies or Azure Policy guardrails as code",
+      "Access review runbook for quarterly reviews",
+      "Removal plan for unused identities and long-lived keys"
+    ],
+    "approach": [
+      {
+        "title": "Inventory",
+        "body": "We pull every identity and policy across accounts and map who can reach what, including cross-account and federated trust."
+      },
+      {
+        "title": "Measure real usage",
+        "body": "We compare granted permissions against 90 days of access activity to see what is actually used."
+      },
+      {
+        "title": "Right-size in stages",
+        "body": "New policies roll out in a staged order with rollback steps, so no production workload breaks on a Friday."
+      },
+      {
+        "title": "Lock it in",
+        "body": "Guardrails, SSO and a review routine keep permissions tight after we leave."
+      }
+    ],
+    "outcomes": [
+      "A much smaller blast radius if any single credential leaks",
+      "Fast, complete offboarding through one identity provider",
+      "Clear evidence of access control for SOC 2, ISO 27001 and PCI DSS",
+      "Engineers who still have the access they need to ship"
+    ],
+    "tools": [
+      "AWS IAM Access Analyzer",
+      "AWS IAM Identity Center",
+      "Microsoft Entra ID",
+      "Google Cloud IAM Recommender",
+      "Okta",
+      "Terraform",
+      "Steampipe",
+      "CloudTrail Lake"
+    ],
+    "frameworks": [
+      "CIS Benchmarks",
+      "ISO/IEC 27001:2022",
+      "SOC 2",
+      "PCI DSS v4.0.1"
+    ],
+    "engagement": {
+      "typicalDuration": "3 to 5 weeks",
+      "format": "Assessment plus implementation"
+    },
+    "faqs": [
+      {
+        "q": "Will tightening permissions break our deployments?",
+        "a": "Not if it is done in stages. We base policies on observed usage, test them in lower environments first, and keep a rollback path for every change."
+      },
+      {
+        "q": "Do you work with Okta, Google Workspace or Entra ID?",
+        "a": "Yes. We design SSO around the identity provider you already use rather than asking you to switch."
+      },
+      {
+        "q": "What about machine identities like CI runners?",
+        "a": "They are part of the scope. We move CI and workloads to short-lived credentials using OIDC federation and workload identity wherever the platform supports it."
+      }
+    ]
+  },
+  {
+    "slug": "kubernetes-security",
+    "name": "Kubernetes Security Hardening",
+    "category": "Cloud Security",
+    "icon": "layers",
+    "tagline": "Clusters that hold up when a pod is compromised.",
+    "summary": "We review and harden EKS, AKS, GKE and self-managed clusters: control plane settings, RBAC, workload isolation, network policy, admission control and runtime detection. Findings come with the manifests and policies to fix them.",
+    "problems": [
+      "Workloads run as root with host mounts and nobody is sure why.",
+      "Every developer has cluster-admin through a shared kubeconfig.",
+      "There are no network policies, so any pod can talk to any other pod, including the database.",
+      "Secrets are stored as plain Kubernetes Secrets and copied between namespaces by hand.",
+      "You would not know if someone opened a shell inside a production container."
+    ],
+    "deliverables": [
+      "Cluster security assessment against the CIS Kubernetes Benchmark and the NSA/CISA Kubernetes Hardening Guidance",
+      "RBAC redesign with namespaced roles and SSO-backed access",
+      "Pod Security Standards (baseline or restricted) enforced per namespace",
+      "Default-deny network policies with documented allow rules",
+      "Admission policies in Kyverno or OPA Gatekeeper, stored in Git",
+      "Runtime detection rules with Falco, routed to your alerting",
+      "External secrets integration with Vault or your cloud secret manager"
+    ],
+    "approach": [
+      {
+        "title": "Assess",
+        "body": "kube-bench, Kubescape and manual review of RBAC, workloads and network paths give us a full picture of each cluster."
+      },
+      {
+        "title": "Prioritize",
+        "body": "We rank findings by what an attacker could do from a single compromised pod, then plan fixes in that order."
+      },
+      {
+        "title": "Harden in audit mode first",
+        "body": "Admission and pod security policies start in audit mode so you can see what would break before anything is blocked."
+      },
+      {
+        "title": "Enforce and monitor",
+        "body": "Policies move to enforce, runtime detection goes live, and your team gets a runbook for handling alerts."
+      }
+    ],
+    "outcomes": [
+      "A compromised container stays contained",
+      "Cluster access tied to named people and removed when they leave",
+      "Security policy that lives in Git and is reviewed like code",
+      "Visibility into suspicious activity inside running workloads"
+    ],
+    "tools": [
+      "kube-bench",
+      "Kubescape",
+      "Kyverno",
+      "OPA Gatekeeper",
+      "Falco",
+      "Cilium",
+      "Trivy Operator",
+      "External Secrets Operator",
+      "HashiCorp Vault"
+    ],
+    "frameworks": [
+      "CIS Kubernetes Benchmark",
+      "NSA/CISA Kubernetes Hardening Guidance",
+      "Kubernetes Pod Security Standards",
+      "MITRE ATT&CK Containers Matrix"
+    ],
+    "engagement": {
+      "typicalDuration": "3 to 6 weeks",
+      "format": "Assessment plus hardening"
+    },
+    "faqs": [
+      {
+        "q": "Do you support managed Kubernetes?",
+        "a": "Yes. Most of our Kubernetes work is on EKS, AKS and GKE. The control plane checks differ by provider and we adjust the benchmark accordingly."
+      },
+      {
+        "q": "Will enforcing policies stop our teams from deploying?",
+        "a": "We run every policy in audit mode first, fix or exempt existing workloads, and only then switch to enforce. Teams see violations in CI before they reach the cluster."
+      },
+      {
+        "q": "Do we need a service mesh for security?",
+        "a": "Not always. Network policies and workload identity cover most needs. We recommend a mesh only when you need mutual TLS between services or fine-grained traffic control."
+      }
+    ]
+  },
+  {
+    "slug": "cloud-threat-detection",
+    "name": "Cloud Threat Detection & Logging",
+    "category": "Cloud Security",
+    "icon": "radar",
+    "tagline": "Know about an intrusion in minutes, not from a customer.",
+    "summary": "We turn on the right logs, keep them where an attacker cannot delete them, and write detections for the things that actually signal an attack in cloud environments. Every alert comes with a triage runbook.",
+    "problems": [
+      "CloudTrail or activity logs are enabled in some accounts, but not all regions and not centrally stored.",
+      "GuardDuty or Defender is on, but alerts go to an inbox nobody reads.",
+      "The SIEM costs a fortune and mostly stores noise.",
+      "You could not answer \"what did this access key do last Tuesday?\" within an hour.",
+      "Alert fatigue means real signals get ignored."
+    ],
+    "deliverables": [
+      "Logging architecture: organization-wide audit trails, VPC flow logs, DNS and load balancer logs",
+      "Central, tamper-resistant log archive with retention matched to your compliance needs",
+      "Detection rule set mapped to MITRE ATT&CK techniques for cloud",
+      "Alert routing to Slack, PagerDuty or Opsgenie with severity rules",
+      "Triage runbook for each high-severity detection",
+      "Saved investigation queries for common incident questions",
+      "Log cost review with filtering and tiering recommendations"
+    ],
+    "approach": [
+      {
+        "title": "Coverage review",
+        "body": "We check which logs exist, where they go, how long they live and who can delete them."
+      },
+      {
+        "title": "Centralize and protect",
+        "body": "Logs flow into a dedicated security account or workspace with object lock or immutable storage."
+      },
+      {
+        "title": "Detect what matters",
+        "body": "We tune native services like GuardDuty and Defender, then add custom detections for your environment: unusual role assumption, key creation, logging changes, data exfiltration patterns."
+      },
+      {
+        "title": "Test the alerts",
+        "body": "We simulate attacker behavior in a safe way to confirm alerts fire, reach the right person and come with clear next steps."
+      }
+    ],
+    "outcomes": [
+      "A complete, trustworthy audit trail across every account",
+      "Fewer alerts, and each one worth reading",
+      "Faster investigations with ready-made queries",
+      "Logging evidence that satisfies auditors"
+    ],
+    "tools": [
+      "AWS CloudTrail",
+      "Amazon GuardDuty",
+      "Microsoft Sentinel",
+      "Microsoft Defender for Cloud",
+      "Google Security Command Center",
+      "Elastic Security",
+      "Wazuh",
+      "Grafana Loki",
+      "Stratus Red Team"
+    ],
+    "frameworks": [
+      "MITRE ATT&CK",
+      "NIST CSF 2.0",
+      "PCI DSS v4.0.1",
+      "ISO/IEC 27001:2022"
+    ],
+    "engagement": {
+      "typicalDuration": "3 to 5 weeks",
+      "format": "Design and implementation"
+    },
+    "faqs": [
+      {
+        "q": "Do we need to buy a SIEM?",
+        "a": "Not necessarily. Many teams get strong coverage from native cloud services plus a log store they already pay for. We recommend a SIEM only when your volume or compliance needs justify it."
+      },
+      {
+        "q": "Do you provide 24/7 monitoring?",
+        "a": "We build and tune detection and response. We are not a managed SOC. If you need round-the-clock monitoring, we help you set up routing to an on-call rotation or a SOC provider."
+      },
+      {
+        "q": "How do you test detections without real attacks?",
+        "a": "We use controlled attack simulation tools such as Stratus Red Team in a non-production account, agreed with you in advance."
+      }
+    ]
+  },
+  {
+    "slug": "incident-response-readiness",
+    "name": "Incident Response Readiness",
+    "category": "Cloud Security",
+    "icon": "bolt",
+    "tagline": "A tested plan, ready long before the 3 a.m. call.",
+    "summary": "We prepare your team to handle a security incident in the cloud: who does what, which logs to pull, how to contain a compromised account, and when to notify customers or regulators. Then we test it with a realistic tabletop exercise.",
+    "problems": [
+      "The incident response plan is a template from three years ago that nobody has read.",
+      "If an access key leaked today, no one knows the first five steps.",
+      "There is no forensic access set up, so evidence would be lost while people ask for permissions.",
+      "Breach notification deadlines under GDPR or contracts are not mapped to anyone's job.",
+      "Engineering and leadership have never practiced a security incident together."
+    ],
+    "deliverables": [
+      "Incident response plan with roles, severity levels and escalation paths",
+      "Cloud-specific playbooks: leaked credentials, public data exposure, compromised workload, ransomware, insider access",
+      "Pre-built forensic role and isolated investigation account",
+      "Communication templates for customers, regulators and internal updates",
+      "Notification obligations matrix (contractual and regulatory deadlines)",
+      "Tabletop exercise with a written after-action report",
+      "Post-incident review template"
+    ],
+    "approach": [
+      {
+        "title": "Review what exists",
+        "body": "We read your current plan, contracts and logging, and interview the people who would actually respond."
+      },
+      {
+        "title": "Write playbooks for your stack",
+        "body": "Each playbook lists exact commands and console steps for your cloud and tools, not generic advice."
+      },
+      {
+        "title": "Prepare access and tooling",
+        "body": "Forensic roles, snapshot procedures and evidence storage are set up and tested in advance."
+      },
+      {
+        "title": "Run the tabletop",
+        "body": "A two to three hour scenario with engineering and leadership, followed by a report on gaps and fixes."
+      }
+    ],
+    "outcomes": [
+      "A team that knows its first moves during an incident",
+      "Evidence preserved instead of destroyed in the rush",
+      "Notification decisions made on time and on record",
+      "A documented, tested process that auditors and customers ask for"
+    ],
+    "tools": [
+      "AWS Systems Manager",
+      "Amazon Detective",
+      "Microsoft Sentinel",
+      "Velociraptor",
+      "PagerDuty",
+      "Opsgenie",
+      "Jira Service Management",
+      "Confluence"
+    ],
+    "frameworks": [
+      "NIST SP 800-61",
+      "NIST CSF 2.0",
+      "ISO/IEC 27001:2022",
+      "GDPR",
+      "SOC 2"
+    ],
+    "engagement": {
+      "typicalDuration": "3 to 4 weeks",
+      "format": "Fixed-scope readiness program"
+    },
+    "faqs": [
+      {
+        "q": "Can you help during a live incident?",
+        "a": "If you are a current client, yes, we will join the response. For new organizations in the middle of a breach, we can advise on containment, but a specialist digital forensics firm may also be needed for legal-grade evidence."
+      },
+      {
+        "q": "Who should attend the tabletop?",
+        "a": "The engineers who would respond, an engineering lead, and at least one executive who can make decisions about customer and legal communication."
+      },
+      {
+        "q": "Does this cover legal advice on notification?",
+        "a": "No. We map the deadlines and prepare the technical facts and templates. Your legal counsel makes the final notification decisions."
+      }
+    ]
+  },
+  {
+    "slug": "secure-ci-cd-pipelines",
+    "name": "Secure CI/CD Pipelines",
+    "category": "DevSecOps",
+    "icon": "pipeline",
+    "tagline": "Security checks in every pull request, without slowing merges.",
+    "summary": "We add code, dependency, secret, container and IaC scanning to your existing pipelines, tuned so developers see a handful of real issues instead of hundreds of false alarms. We also harden the pipeline itself, because attackers now go after CI systems directly.",
+    "problems": [
+      "Security only happens in a yearly pentest, long after code is in production.",
+      "A previous scanner rollout produced so much noise that developers learned to ignore it.",
+      "CI runners hold powerful cloud credentials and anyone with repo access can read them.",
+      "Third-party GitHub Actions are pinned to tags that could change under you.",
+      "No one can prove which commit and which build produced what is running in production."
+    ],
+    "deliverables": [
+      "Pipeline threat model and hardening report (runners, tokens, permissions, third-party actions)",
+      "SAST, SCA, secret scanning, container and IaC scanning integrated into pull requests",
+      "Tuned rule sets with documented suppressions and a triage process",
+      "OIDC-based short-lived cloud credentials replacing static keys in CI",
+      "Branch protection and required review rules as code",
+      "Security gates policy: what blocks a merge, what only warns",
+      "Developer guide explaining each check and how to fix common findings"
+    ],
+    "approach": [
+      {
+        "title": "Map the pipeline",
+        "body": "We trace how code moves from a developer laptop to production and list every credential and trust boundary on the way."
+      },
+      {
+        "title": "Harden the pipeline itself",
+        "body": "Least-privilege tokens, pinned actions by commit SHA, isolated runners and OIDC federation come first."
+      },
+      {
+        "title": "Add checks gradually",
+        "body": "Scanners start in report-only mode. We tune them on your real code before any check can block a merge."
+      },
+      {
+        "title": "Hand over the process",
+        "body": "Your team gets a triage routine, ownership rules and a dashboard of open findings by repository."
+      }
+    ],
+    "outcomes": [
+      "Vulnerabilities caught before merge, when they are cheapest to fix",
+      "Developers who trust the checks because the findings are real",
+      "No long-lived cloud keys stored in CI",
+      "A pipeline you can describe confidently to auditors and customers"
+    ],
+    "tools": [
+      "GitHub Actions",
+      "GitLab CI",
+      "Semgrep",
+      "CodeQL",
+      "Gitleaks",
+      "Trivy",
+      "Checkov",
+      "OSV-Scanner",
+      "Dependabot",
+      "Renovate"
+    ],
+    "frameworks": [
+      "OWASP Top 10",
+      "OWASP CI/CD Security Top 10",
+      "SLSA",
+      "SOC 2",
+      "PCI DSS v4.0.1"
+    ],
+    "engagement": {
+      "typicalDuration": "3 to 6 weeks",
+      "format": "Implementation project"
+    },
+    "faqs": [
+      {
+        "q": "Will this slow down our builds?",
+        "a": "We design for fast feedback. Quick checks run on every pull request; heavier scans run on a schedule or on the main branch. Most teams see a small increase in pull request time."
+      },
+      {
+        "q": "Do we need to buy commercial scanners?",
+        "a": "No. Open-source tools cover most needs. If you already own a commercial platform, we integrate and tune it instead."
+      },
+      {
+        "q": "Which CI systems do you support?",
+        "a": "GitHub Actions, GitLab CI, Azure DevOps, Bitbucket Pipelines and Jenkins."
+      }
+    ]
+  },
+  {
+    "slug": "application-security-testing",
+    "name": "Application & API Security Testing",
+    "category": "DevSecOps",
+    "icon": "search",
+    "tagline": "Manual testing for the flaws scanners cannot see.",
+    "summary": "Engineers test your web application and APIs by hand against the OWASP Top 10, the OWASP API Security Top 10 and your own business logic. Broken authorization, tenant data leaks and abuse of business flows are the focus, because those are what scanners miss.",
+    "problems": [
+      "An enterprise customer requires a recent penetration test report before signing.",
+      "You are a multi-tenant SaaS and have never proven that one tenant cannot read another's data.",
+      "The API grew fast and authorization checks were added endpoint by endpoint.",
+      "The last test was an automated scan with a logo on it.",
+      "Developers get a PDF of findings with no guidance on how to fix them."
+    ],
+    "deliverables": [
+      "Test plan agreed in advance: scope, accounts, rules of engagement",
+      "Manual and tool-assisted testing of web app and APIs",
+      "Findings report with severity, proof of concept and fix guidance per issue",
+      "Tenant isolation and authorization test matrix",
+      "Developer walkthrough session for every high and critical finding",
+      "Re-test of fixed issues with an updated report",
+      "Attestation letter summarizing scope and dates for customers"
+    ],
+    "approach": [
+      {
+        "title": "Understand the application",
+        "body": "We read your API specs and walk through the product with your team to learn roles, tenants and sensitive flows."
+      },
+      {
+        "title": "Test",
+        "body": "Burp Suite and ZAP support manual work on authentication, authorization, injection, business logic and data exposure."
+      },
+      {
+        "title": "Report with fixes",
+        "body": "Every finding includes reproduction steps and a practical fix in your language and framework."
+      },
+      {
+        "title": "Re-test",
+        "body": "Once fixes ship, we verify them and issue an updated report you can share with customers."
+      }
+    ],
+    "outcomes": [
+      "Real, exploitable issues found and fixed before an attacker finds them",
+      "Confidence that tenant data stays separated",
+      "A report that answers enterprise security reviews",
+      "Developers who understand the root cause, not just the symptom"
+    ],
+    "tools": [
+      "Burp Suite Professional",
+      "ZAP",
+      "Postman",
+      "ffuf",
+      "Nuclei",
+      "sqlmap",
+      "Semgrep",
+      "jwt_tool"
+    ],
+    "frameworks": [
+      "OWASP Top 10",
+      "OWASP API Security Top 10",
+      "OWASP ASVS",
+      "PCI DSS v4.0.1"
+    ],
+    "engagement": {
+      "typicalDuration": "1 to 3 weeks",
+      "format": "Fixed-scope test with re-test"
+    },
+    "faqs": [
+      {
+        "q": "Do you test in production?",
+        "a": "We prefer a staging environment that mirrors production. If testing must happen in production, we agree on safe limits, timing and test accounts in writing first."
+      },
+      {
+        "q": "Is the report suitable for customers and auditors?",
+        "a": "Yes. You get a full technical report for your team and a short attestation letter describing scope, dates and status, which is what most customers ask for."
+      },
+      {
+        "q": "Can you test mobile apps?",
+        "a": "We test the APIs that mobile apps call, which is where most serious issues live. Deep mobile binary analysis is outside our standard scope."
+      }
+    ]
+  },
+  {
+    "slug": "software-supply-chain-security",
+    "name": "Software Supply Chain Security",
+    "category": "DevSecOps",
+    "icon": "check",
+    "tagline": "Know what is in your software and prove where it came from.",
+    "summary": "We generate SBOMs for every build, sign your container images and artifacts, and verify signatures at deploy time. You get a supply chain that can answer \"are we affected?\" within minutes when the next major vulnerability lands.",
+    "problems": [
+      "When a widely used library vulnerability was announced, it took days to find every affected service.",
+      "Customers and government buyers are asking for SBOMs and you have none.",
+      "Anyone with registry access could push an image that production would run.",
+      "Base images are years old and pulled from unknown sources.",
+      "Dependency updates pile up because no one trusts them not to break things."
+    ],
+    "deliverables": [
+      "SBOM generation in CycloneDX or SPDX format for every build",
+      "Image and artifact signing with Sigstore Cosign",
+      "Admission policy that only runs signed images from approved registries",
+      "Build provenance attestations aligned to SLSA build levels",
+      "Curated, minimal base images with an update schedule",
+      "Automated dependency update workflow with test gates",
+      "Vulnerability lookup process across all SBOMs"
+    ],
+    "approach": [
+      {
+        "title": "Inventory",
+        "body": "We list every registry, base image, package source and build system your software depends on."
+      },
+      {
+        "title": "Generate and store SBOMs",
+        "body": "SBOMs are created in CI and stored alongside each artifact so they can be searched later."
+      },
+      {
+        "title": "Sign and verify",
+        "body": "Images are signed at build time and checked by an admission controller before they run."
+      },
+      {
+        "title": "Keep it current",
+        "body": "Renovate or Dependabot keeps dependencies and base images fresh, with tests deciding what merges."
+      }
+    ],
+    "outcomes": [
+      "Fast, accurate answers when a new vulnerability is announced",
+      "Production that only runs software you built and approved",
+      "SBOMs ready for customers who require them",
+      "Smaller, cleaner images with fewer known vulnerabilities"
+    ],
+    "tools": [
+      "Syft",
+      "Grype",
+      "Sigstore Cosign",
+      "Kyverno",
+      "Dependency-Track",
+      "Renovate",
+      "Chainguard Images",
+      "Harbor",
+      "Trivy"
+    ],
+    "frameworks": [
+      "SLSA",
+      "NIST SSDF (SP 800-218)",
+      "CycloneDX",
+      "SPDX"
+    ],
+    "engagement": {
+      "typicalDuration": "3 to 5 weeks",
+      "format": "Implementation project"
+    },
+    "faqs": [
+      {
+        "q": "What SLSA level should we aim for?",
+        "a": "Most teams can reach SLSA Build Level 2 quickly with hosted CI and signed provenance. Level 3 needs hardened, isolated builders, and we help you decide whether it is worth it for your risk."
+      },
+      {
+        "q": "Do we have to use Kubernetes for signature checks?",
+        "a": "Kubernetes admission control is the most common place, but we can also verify signatures in deployment pipelines for ECS, Cloud Run or virtual machines."
+      },
+      {
+        "q": "Which SBOM format should we use?",
+        "a": "CycloneDX and SPDX are both widely accepted. We pick based on what your customers ask for and what your tooling supports, and can produce both."
+      }
+    ]
+  },
+  {
+    "slug": "threat-modeling",
+    "name": "Threat Modeling & Secure Design Review",
+    "category": "DevSecOps",
+    "icon": "doc",
+    "tagline": "Fix security flaws on the whiteboard, not in production.",
+    "summary": "Before a major feature or new system is built, we sit down with your architects and work out how it could be attacked. You leave with a threat model, a short list of design changes and security requirements your developers can build against.",
+    "problems": [
+      "Security review happens after launch, when design flaws are expensive to change.",
+      "A new payments, auth or AI feature is coming and the risks are unclear.",
+      "Architecture decisions live in people's heads, not on paper.",
+      "Auditors ask for evidence of secure design and there is nothing to show.",
+      "Teams want to do threat modeling but do not know where to start."
+    ],
+    "deliverables": [
+      "Data flow diagram with trust boundaries",
+      "Threat model using STRIDE, with each threat rated and assigned",
+      "Security requirements written as user-story acceptance criteria",
+      "Design change recommendations ranked by risk reduced",
+      "Architecture decision records for key security choices",
+      "A lightweight threat modeling template and session guide for your teams"
+    ],
+    "approach": [
+      {
+        "title": "Learn the system",
+        "body": "We read design docs and talk to the engineers building it to understand data, users and integrations."
+      },
+      {
+        "title": "Draw it",
+        "body": "We map data flows and trust boundaries together, in a session rather than alone."
+      },
+      {
+        "title": "Break it",
+        "body": "We walk through each component asking what can go wrong, using STRIDE and known attack patterns for your stack."
+      },
+      {
+        "title": "Turn threats into work",
+        "body": "Threats become tickets, requirements and tests, so they are tracked like any other engineering work."
+      }
+    ],
+    "outcomes": [
+      "Design flaws caught while they are cheap to fix",
+      "Security requirements developers can actually test against",
+      "Written evidence of secure design for audits",
+      "Teams that can run their own threat models next time"
+    ],
+    "tools": [
+      "OWASP Threat Dragon",
+      "Microsoft Threat Modeling Tool",
+      "draw.io",
+      "Miro",
+      "Jira",
+      "Confluence"
+    ],
+    "frameworks": [
+      "STRIDE",
+      "OWASP ASVS",
+      "MITRE ATT&CK",
+      "ISO/IEC 27001:2022",
+      "NIST SSDF (SP 800-218)"
+    ],
+    "engagement": {
+      "typicalDuration": "1 to 2 weeks per system",
+      "format": "Workshop-based review"
+    },
+    "faqs": [
+      {
+        "q": "How much of our team's time does this take?",
+        "a": "Usually two or three working sessions of about two hours each with the lead engineers, plus a short review of the final document."
+      },
+      {
+        "q": "Can you threat model an existing system?",
+        "a": "Yes. It is often the best first step before a penetration test, because it shows testers where to look."
+      },
+      {
+        "q": "Do you cover AI and LLM features?",
+        "a": "Yes. For AI features we add threats from the OWASP Top 10 for LLM Applications, such as prompt injection and sensitive data disclosure."
+      }
+    ]
+  },
+  {
+    "slug": "secrets-management",
+    "name": "Secrets Management",
+    "category": "DevSecOps",
+    "icon": "lock",
+    "tagline": "Get passwords and keys out of code, chat and CI.",
+    "summary": "We find secrets that are already exposed, rotate them, and move your applications to a proper secrets manager with short-lived credentials where possible. Then we add the checks that stop new secrets from being committed.",
+    "problems": [
+      "Database passwords are in .env files, wiki pages and old Slack messages.",
+      "The same API key is shared by five services and has never been rotated.",
+      "Git history contains credentials that were \"deleted\" years ago.",
+      "Rotating a secret means a coordinated outage across teams.",
+      "No one can list every secret the company relies on."
+    ],
+    "deliverables": [
+      "Secret exposure scan across repositories, history and CI logs",
+      "Rotation plan and runbook for every exposed secret",
+      "Secrets manager design (Vault, AWS Secrets Manager, Azure Key Vault or Google Secret Manager)",
+      "Application integration patterns for Kubernetes, serverless and virtual machines",
+      "Dynamic or short-lived credentials for databases and cloud access where supported",
+      "Pre-commit and CI secret scanning",
+      "Key management policy covering KMS keys, rotation and access"
+    ],
+    "approach": [
+      {
+        "title": "Find what is exposed",
+        "body": "We scan current code, full Git history and build logs, and verify which secrets are still live."
+      },
+      {
+        "title": "Rotate the urgent ones",
+        "body": "Live exposed credentials are rotated first, in a planned order to avoid outages."
+      },
+      {
+        "title": "Move to a manager",
+        "body": "Applications read secrets from a central manager at runtime, with access tied to workload identity."
+      },
+      {
+        "title": "Prevent new leaks",
+        "body": "Secret scanning runs before commit and in CI, with a clear process when something slips through."
+      }
+    ],
+    "outcomes": [
+      "No known live secrets in code or chat",
+      "Rotation that is routine instead of risky",
+      "Clear ownership of every credential",
+      "Strong evidence for key management controls in audits"
+    ],
+    "tools": [
+      "HashiCorp Vault",
+      "AWS Secrets Manager",
+      "AWS KMS",
+      "Azure Key Vault",
+      "Google Secret Manager",
+      "External Secrets Operator",
+      "Gitleaks",
+      "TruffleHog",
+      "SOPS"
+    ],
+    "frameworks": [
+      "OWASP Secrets Management Cheat Sheet",
+      "PCI DSS v4.0.1",
+      "ISO/IEC 27001:2022",
+      "SOC 2"
+    ],
+    "engagement": {
+      "typicalDuration": "2 to 4 weeks",
+      "format": "Implementation project"
+    },
+    "faqs": [
+      {
+        "q": "Should we run Vault or use our cloud's secret manager?",
+        "a": "If you are on one cloud, its native manager is usually simpler and cheaper to run. Vault makes sense for multi-cloud, on-premises or dynamic database credentials at scale."
+      },
+      {
+        "q": "Is rewriting Git history enough?",
+        "a": "No. Once a secret is pushed, assume it is compromised. Rotation is the fix; history cleanup is optional tidying."
+      },
+      {
+        "q": "Can you do this without downtime?",
+        "a": "In most cases, yes. We use dual-credential rotation where the old and new secrets both work during the switch."
+      }
+    ]
+  },
+  {
+    "slug": "ci-cd-engineering",
+    "name": "CI/CD & Release Engineering",
+    "category": "DevOps & Platform",
+    "icon": "pipeline",
+    "tagline": "Ship on a Tuesday afternoon without holding your breath.",
+    "summary": "We rebuild slow, fragile pipelines into fast, repeatable ones: cached builds, parallel tests, GitOps deployments and progressive rollouts with automatic rollback. Releases become routine instead of events.",
+    "problems": [
+      "A pipeline run takes 40 minutes, so developers batch changes and releases get risky.",
+      "Deployments need one specific engineer who knows the manual steps.",
+      "Staging and production drift apart, so tests pass and production still breaks.",
+      "Rolling back means a hotfix, a rebuild and a long night.",
+      "Each team has its own copy-pasted pipeline that nobody wants to maintain."
+    ],
+    "deliverables": [
+      "Pipeline audit with build time breakdown and bottlenecks",
+      "Reusable pipeline templates shared across repositories",
+      "Build caching, test parallelization and artifact promotion between environments",
+      "GitOps deployment with Argo CD or Flux",
+      "Canary or blue-green rollouts with automatic rollback on failed health checks",
+      "Release runbook and rollback runbook",
+      "DORA metrics dashboard: deployment frequency, lead time, change failure rate, time to restore"
+    ],
+    "approach": [
+      {
+        "title": "Measure the current flow",
+        "body": "We time every stage from commit to production and find where the minutes and the manual steps go."
+      },
+      {
+        "title": "Standardize",
+        "body": "Shared templates replace copy-pasted pipelines, so a fix in one place reaches every team."
+      },
+      {
+        "title": "Automate deployment",
+        "body": "Git becomes the source of truth for what runs in each environment, and promotion is a pull request."
+      },
+      {
+        "title": "Make rollback boring",
+        "body": "Progressive delivery checks health metrics during rollout and reverts on its own when something looks wrong."
+      }
+    ],
+    "outcomes": [
+      "Faster feedback for developers on every change",
+      "Smaller, safer releases more often",
+      "Any engineer can deploy and roll back",
+      "Delivery performance you can measure and discuss with data"
+    ],
+    "tools": [
+      "GitHub Actions",
+      "GitLab CI",
+      "Azure DevOps",
+      "Jenkins",
+      "Argo CD",
+      "Flux",
+      "Argo Rollouts",
+      "Flagger",
+      "Helm",
+      "Kustomize"
+    ],
+    "frameworks": [
+      "DORA metrics",
+      "SLSA"
+    ],
+    "engagement": {
+      "typicalDuration": "4 to 8 weeks",
+      "format": "Implementation project"
+    },
+    "faqs": [
+      {
+        "q": "Do we have to move to Kubernetes for this?",
+        "a": "No. We build pipelines for ECS, Cloud Run, App Service, Lambda and virtual machines too. GitOps tooling is Kubernetes-focused, but the same principles apply elsewhere."
+      },
+      {
+        "q": "Can you migrate us from Jenkins?",
+        "a": "Yes. We migrate in stages, running old and new pipelines side by side until each service is proven on the new system."
+      },
+      {
+        "q": "Who maintains the pipelines afterward?",
+        "a": "Your team. Templates are documented and we run a handover session. Ongoing support is available if you want it."
+      }
+    ]
+  },
+  {
+    "slug": "platform-engineering",
+    "name": "Internal Developer Platform",
+    "category": "DevOps & Platform",
+    "icon": "layers",
+    "tagline": "Paved roads that make the secure way the easy way.",
+    "summary": "We build the internal platform your developers use to create, deploy and run services without filing tickets: service templates, self-service environments and built-in security and observability. Product teams move faster and the platform team stops being a queue.",
+    "problems": [
+      "Starting a new service takes two weeks of tickets and copy-paste.",
+      "The DevOps team is a bottleneck for every environment and every DNS record.",
+      "Every service is set up differently, so on-call is a guessing game.",
+      "Security and logging standards exist on paper but are not applied by default.",
+      "Developers spend more time on YAML than on product code."
+    ],
+    "deliverables": [
+      "Platform design: golden paths, ownership model and boundaries",
+      "Service templates with CI/CD, logging, metrics, alerts and security checks built in",
+      "Self-service infrastructure through Terraform modules or Crossplane compositions",
+      "Developer portal with service catalog (Backstage or a lighter alternative)",
+      "Ephemeral preview environments per pull request",
+      "Platform documentation and onboarding guide",
+      "Platform roadmap based on developer interviews"
+    ],
+    "approach": [
+      {
+        "title": "Talk to developers",
+        "body": "We interview product engineers to find the slowest, most frustrating paths from idea to production."
+      },
+      {
+        "title": "Build one golden path",
+        "body": "We start with the most common service type and make it fully self-service, end to end."
+      },
+      {
+        "title": "Bake in the standards",
+        "body": "Security scanning, observability and cost tags come with every template, so teams get them for free."
+      },
+      {
+        "title": "Grow from usage",
+        "body": "New capabilities are added based on what teams actually ask for, not a feature wishlist."
+      }
+    ],
+    "outcomes": [
+      "New services running in production in days, not weeks",
+      "Consistent services that are easier to operate and secure",
+      "A platform team focused on improvements instead of tickets",
+      "Standards applied by default rather than by policing"
+    ],
+    "tools": [
+      "Backstage",
+      "Terraform",
+      "Crossplane",
+      "Argo CD",
+      "Helm",
+      "Kubernetes",
+      "GitHub Actions",
+      "OpenTelemetry",
+      "Cookiecutter"
+    ],
+    "engagement": {
+      "typicalDuration": "8 to 16 weeks",
+      "format": "Phased build with embedded engineers"
+    },
+    "faqs": [
+      {
+        "q": "Do we need Backstage?",
+        "a": "Not always. For smaller organizations, well-documented templates and a simple catalog are enough. We recommend Backstage when you have many teams and services."
+      },
+      {
+        "q": "How big does a company need to be for this?",
+        "a": "Platform work starts paying off when you have several product teams shipping independently. Below that, solid CI/CD and IaC usually give more value."
+      },
+      {
+        "q": "Will this lock us into your tooling?",
+        "a": "No. Everything is built on open-source and your cloud's native services, stored in your repositories."
+      }
+    ]
+  },
+  {
+    "slug": "kubernetes-platform-engineering",
+    "name": "Kubernetes Platform Build & Operations",
+    "category": "DevOps & Platform",
+    "icon": "server",
+    "tagline": "Production clusters built right the first time.",
+    "summary": "We design, build and upgrade Kubernetes platforms on EKS, AKS and GKE: cluster layout, networking, ingress, autoscaling, add-ons and upgrade process, all defined in code. Your team gets a cluster they can run, not one they are afraid of.",
+    "problems": [
+      "The cluster was built by hand two years ago and is now three minor versions behind.",
+      "Upgrades are scary because nobody knows what will break.",
+      "Add-ons like ingress, cert-manager and DNS were installed with kubectl and are not tracked.",
+      "Node costs keep climbing because nodes are oversized and rarely scaled down.",
+      "Only one engineer understands how the cluster works."
+    ],
+    "deliverables": [
+      "Cluster architecture: account and cluster layout, networking, node groups",
+      "Clusters and add-ons fully defined in Terraform and GitOps",
+      "Ingress, TLS certificates and DNS automation",
+      "Node autoscaling with Karpenter or Cluster Autoscaler",
+      "Upgrade runbook and tested upgrade path",
+      "Resource requests and limits review for workloads",
+      "Operations handbook and team training"
+    ],
+    "approach": [
+      {
+        "title": "Design",
+        "body": "We agree on cluster boundaries, tenancy, networking and add-ons based on your workloads and team size."
+      },
+      {
+        "title": "Build as code",
+        "body": "Every cluster and add-on is created from Terraform and Git, so a new cluster is a pull request away."
+      },
+      {
+        "title": "Migrate workloads",
+        "body": "Services move over one at a time with traffic shifting and rollback options."
+      },
+      {
+        "title": "Hand over",
+        "body": "Your engineers run an upgrade with us before the engagement ends."
+      }
+    ],
+    "outcomes": [
+      "Clusters you can rebuild from code",
+      "Upgrades that are planned and routine",
+      "Node spend matched to real demand",
+      "Knowledge spread across your team, not held by one person"
+    ],
+    "tools": [
+      "Amazon EKS",
+      "Azure AKS",
+      "Google GKE",
+      "Terraform",
+      "Argo CD",
+      "Karpenter",
+      "cert-manager",
+      "ExternalDNS",
+      "ingress-nginx",
+      "Cilium"
+    ],
+    "frameworks": [
+      "CIS Kubernetes Benchmark"
+    ],
+    "engagement": {
+      "typicalDuration": "4 to 10 weeks",
+      "format": "Build project or upgrade sprint"
+    },
+    "faqs": [
+      {
+        "q": "Should we be on Kubernetes at all?",
+        "a": "Maybe not. For a handful of services, ECS, Cloud Run or App Service can be simpler and cheaper. We will tell you honestly if Kubernetes is more than you need."
+      },
+      {
+        "q": "Can you upgrade a cluster that is several versions behind?",
+        "a": "Yes. We check deprecated APIs, test the path in a copy of the environment and upgrade one minor version at a time, which Kubernetes requires for the control plane."
+      },
+      {
+        "q": "Do you offer ongoing cluster operations?",
+        "a": "Yes, through a monthly retainer for upgrades, add-on updates and on-call support for platform issues."
+      }
+    ]
+  },
+  {
+    "slug": "infrastructure-as-code",
+    "name": "Infrastructure as Code",
+    "category": "DevOps & Platform",
+    "icon": "cpu",
+    "tagline": "If it is not in Git, it does not exist.",
+    "summary": "We move your infrastructure from console clicks into Terraform or OpenTofu: reusable modules, remote state, plan reviews in pull requests and drift detection. Every change is reviewed, repeatable and reversible.",
+    "problems": [
+      "Production was built by clicking in the console and nobody can recreate it.",
+      "Terraform exists but state files are local, out of date or shared over chat.",
+      "Each environment is a slightly different copy and drift is everywhere.",
+      "Changes go straight to production without anyone reviewing the plan.",
+      "Modules are huge and only one person understands them."
+    ],
+    "deliverables": [
+      "Import of existing resources into Terraform or OpenTofu",
+      "Reusable, versioned module library with documentation",
+      "Remote state with locking and per-environment separation",
+      "Pull request workflow with plan output, policy checks and approvals",
+      "Policy-as-code checks with Checkov, OPA or Sentinel",
+      "Scheduled drift detection and alerts",
+      "Repository structure guide and contribution rules"
+    ],
+    "approach": [
+      {
+        "title": "Inventory",
+        "body": "We list what exists in each account and decide what to import, rebuild or retire."
+      },
+      {
+        "title": "Import and modularize",
+        "body": "Existing resources are imported without recreation, then refactored into clean modules."
+      },
+      {
+        "title": "Add the workflow",
+        "body": "Every change goes through a pull request with a visible plan, security checks and a reviewer."
+      },
+      {
+        "title": "Watch for drift",
+        "body": "Scheduled plans catch manual changes so the code stays the truth."
+      }
+    ],
+    "outcomes": [
+      "Environments you can rebuild from code",
+      "Every change reviewed and traceable to a person and a reason",
+      "Security rules enforced before resources are created",
+      "New environments created in hours, not weeks"
+    ],
+    "tools": [
+      "Terraform",
+      "OpenTofu",
+      "Terragrunt",
+      "Atlantis",
+      "HCP Terraform",
+      "Spacelift",
+      "Checkov",
+      "OPA",
+      "Pulumi",
+      "AWS CloudFormation"
+    ],
+    "frameworks": [
+      "CIS Benchmarks",
+      "SOC 2"
+    ],
+    "engagement": {
+      "typicalDuration": "3 to 8 weeks",
+      "format": "Implementation project"
+    },
+    "faqs": [
+      {
+        "q": "Terraform or OpenTofu?",
+        "a": "Both work. OpenTofu is the open-source fork under the Linux Foundation; Terraform is maintained by HashiCorp under the Business Source License. We help you choose based on licensing and the tools you already use."
+      },
+      {
+        "q": "Will importing resources cause downtime?",
+        "a": "No. Import only records existing resources in state. We review every plan to make sure nothing is replaced."
+      },
+      {
+        "q": "Do you work with Pulumi or CloudFormation?",
+        "a": "Yes. If your team already uses them well, we improve what you have rather than rewrite it."
+      }
+    ]
+  },
+  {
+    "slug": "cloud-architecture-review",
+    "name": "Cloud Architecture & Well-Architected Review",
+    "category": "Cloud & Infrastructure",
+    "icon": "cloud",
+    "tagline": "A senior second opinion before the expensive decisions.",
+    "summary": "We review your cloud architecture against the AWS Well-Architected Framework, the Azure Well-Architected Framework or Google Cloud's Architecture Framework, and against what your business needs over the next two years. You get a clear target architecture and the steps to reach it.",
+    "problems": [
+      "The architecture grew one feature at a time and nobody has looked at the whole picture.",
+      "You are about to sign a large cloud commitment and want to know it is the right design.",
+      "A single region or database is a single point of failure for the whole product.",
+      "Investors or a new enterprise customer are asking hard questions about scale and resilience.",
+      "The team is debating microservices, serverless and Kubernetes without a clear basis."
+    ],
+    "deliverables": [
+      "Current-state architecture diagrams",
+      "Findings across the six Well-Architected pillars: operational excellence, security, reliability, performance efficiency, cost optimization and sustainability",
+      "Risk register with severity and effort",
+      "Target architecture with diagrams and decision records",
+      "Phased roadmap with dependencies",
+      "Readout session with engineering leadership"
+    ],
+    "approach": [
+      {
+        "title": "Discover",
+        "body": "Interviews with engineering leads plus a read-only review of your accounts, diagrams and incident history."
+      },
+      {
+        "title": "Assess",
+        "body": "We score each workload against the framework pillars and your own priorities, such as cost, speed or compliance."
+      },
+      {
+        "title": "Design the target",
+        "body": "A realistic target architecture, with trade-offs written down so the team understands why."
+      },
+      {
+        "title": "Plan the path",
+        "body": "We break the change into phases your team can deliver alongside product work."
+      }
+    ],
+    "outcomes": [
+      "Shared understanding of the architecture and its weak points",
+      "Big decisions made with clear reasoning on record",
+      "A roadmap that balances risk, cost and delivery",
+      "Clear answers for investor and customer due diligence"
+    ],
+    "tools": [
+      "AWS Well-Architected Tool",
+      "Azure Advisor",
+      "Google Cloud Recommender",
+      "Cloudcraft",
+      "draw.io",
+      "Structurizr",
+      "Infracost"
+    ],
+    "frameworks": [
+      "AWS Well-Architected Framework",
+      "Azure Well-Architected Framework",
+      "Google Cloud Architecture Framework"
+    ],
+    "engagement": {
+      "typicalDuration": "2 to 4 weeks",
+      "format": "Fixed-scope review"
+    },
+    "faqs": [
+      {
+        "q": "Is this only for AWS?",
+        "a": "No. We review AWS, Azure and Google Cloud, using each provider's own framework so the findings line up with their tooling and guidance."
+      },
+      {
+        "q": "Do you also implement the changes?",
+        "a": "If you want us to. Many clients use the roadmap with their own team; others bring us in for specific phases."
+      },
+      {
+        "q": "How much access do you need?",
+        "a": "Read-only access to the relevant accounts, plus time with two or three engineers who know the system well."
+      }
+    ]
+  },
+  {
+    "slug": "cloud-landing-zone",
+    "name": "Secure Landing Zone",
+    "category": "Cloud & Infrastructure",
+    "icon": "network",
+    "tagline": "A multi-account foundation you will not have to redo.",
+    "summary": "We build the foundation your cloud should have started with: separate accounts or subscriptions per environment, central identity, central logging, network design and guardrails, all in code. Teams get new accounts that are secure from minute one.",
+    "problems": [
+      "Production, staging and experiments all live in one AWS account.",
+      "Networking was designed for one app and now everything shares one VPC.",
+      "There is no central place where audit logs and security findings land.",
+      "New projects get set up by hand and each is different.",
+      "Your compliance scope is your entire cloud because nothing is separated."
+    ],
+    "deliverables": [
+      "Account or subscription structure with organizational units and management groups",
+      "Central identity with SSO and permission sets",
+      "Organization-wide audit logging into a dedicated log archive account",
+      "Hub-and-spoke or Transit Gateway network design with egress controls",
+      "Preventive guardrails (SCPs, Azure Policy, Organization Policies) as code",
+      "Account vending process for new teams and projects",
+      "Landing zone documentation and operating guide"
+    ],
+    "approach": [
+      {
+        "title": "Design",
+        "body": "We agree on account structure, network layout and guardrails based on your teams, environments and compliance scope."
+      },
+      {
+        "title": "Build in code",
+        "body": "We use Control Tower, Azure Landing Zones or Terraform modules, depending on your cloud and preferences."
+      },
+      {
+        "title": "Move workloads",
+        "body": "Existing workloads are migrated into the new structure in planned waves."
+      },
+      {
+        "title": "Hand over vending",
+        "body": "Your team can create a new, compliant account with a single pull request."
+      }
+    ],
+    "outcomes": [
+      "Clear separation between production and everything else",
+      "Smaller compliance scope and simpler audits",
+      "Guardrails that prevent the worst mistakes before they happen",
+      "A foundation that scales with new teams and products"
+    ],
+    "tools": [
+      "AWS Control Tower",
+      "AWS Organizations",
+      "Azure Landing Zones",
+      "Google Cloud Organization Policy",
+      "Terraform",
+      "AWS Transit Gateway",
+      "AWS IAM Identity Center",
+      "Microsoft Entra ID"
+    ],
+    "frameworks": [
+      "CIS Benchmarks",
+      "AWS Security Reference Architecture",
+      "Azure Cloud Adoption Framework",
+      "PCI DSS v4.0.1"
+    ],
+    "engagement": {
+      "typicalDuration": "4 to 8 weeks",
+      "format": "Build project"
+    },
+    "faqs": [
+      {
+        "q": "We already have workloads running. Is it too late?",
+        "a": "No. Most landing zones we build sit under existing workloads. We create the new structure first, then move workloads into it in waves."
+      },
+      {
+        "q": "Should we use Control Tower or plain Terraform?",
+        "a": "Control Tower is quick to start and well supported. Pure Terraform gives more control. Many clients use Control Tower with Terraform customizations; we will recommend based on your team."
+      },
+      {
+        "q": "How does this help with PCI DSS?",
+        "a": "Separating cardholder data systems into their own accounts and networks can reduce what falls in scope, which shrinks the assessment and the controls you have to maintain."
+      }
+    ]
+  },
+  {
+    "slug": "cloud-migration",
+    "name": "Cloud Migration",
+    "category": "Cloud & Infrastructure",
+    "icon": "cloud",
+    "tagline": "Move to the cloud without the 2 a.m. surprises.",
+    "summary": "We plan and run migrations from on-premises, colocation or another cloud: discovery, wave planning, data migration and cutover with a tested rollback. Security and cost controls are part of the move, not an afterthought.",
+    "problems": [
+      "A data center contract is ending and the deadline is fixed.",
+      "Previous migration attempts stalled after the easy servers moved.",
+      "The database is large and the business will not accept long downtime.",
+      "Lifting everything as-is would cost more in the cloud than on-premises.",
+      "Nobody has a full map of what talks to what."
+    ],
+    "deliverables": [
+      "Discovery report: servers, applications, data stores and dependencies",
+      "Migration strategy per workload (rehost, replatform, refactor, retire)",
+      "Wave plan with owners, dates and rollback criteria",
+      "Target landing zone and network connectivity",
+      "Data migration and replication plan with tested cutover",
+      "Cutover runbooks and go/no-go checklists",
+      "Post-migration cost and performance review"
+    ],
+    "approach": [
+      {
+        "title": "Discover",
+        "body": "Agent-based and network discovery plus interviews to map applications and their dependencies."
+      },
+      {
+        "title": "Plan waves",
+        "body": "Workloads are grouped by dependency and risk, with low-risk waves first to build confidence."
+      },
+      {
+        "title": "Rehearse",
+        "body": "Every cutover is rehearsed in advance, including the rollback."
+      },
+      {
+        "title": "Cut over and tune",
+        "body": "We run the cutover with your team, then right-size and tune once real traffic is flowing."
+      }
+    ],
+    "outcomes": [
+      "Migrations that finish, not ones that stall halfway",
+      "Short, planned downtime windows with rollback ready",
+      "Security controls in place from the first day in the cloud",
+      "A cloud bill that reflects right-sized resources"
+    ],
+    "tools": [
+      "AWS Application Migration Service",
+      "AWS Database Migration Service",
+      "Azure Migrate",
+      "Google Migrate to Virtual Machines",
+      "Terraform",
+      "pg_dump",
+      "Debezium",
+      "rclone"
+    ],
+    "frameworks": [
+      "AWS Cloud Adoption Framework",
+      "Azure Cloud Adoption Framework"
+    ],
+    "engagement": {
+      "typicalDuration": "6 to 20 weeks",
+      "format": "Phased migration program"
+    },
+    "faqs": [
+      {
+        "q": "Can you migrate between clouds?",
+        "a": "Yes. We handle Azure to AWS, AWS to Google Cloud and other combinations, including the data and identity parts that usually cause the most trouble."
+      },
+      {
+        "q": "How do you keep downtime short for large databases?",
+        "a": "We use continuous replication so the target stays in sync, then cut over during a short window once lag is near zero."
+      },
+      {
+        "q": "Do we have to refactor everything?",
+        "a": "No. Most workloads should be rehosted or replatformed first. We refactor only where it clearly pays off."
+      }
+    ]
+  },
+  {
+    "slug": "finops-cost-optimization",
+    "name": "FinOps & Cloud Cost Optimization",
+    "category": "Cloud & Infrastructure",
+    "icon": "gauge",
+    "tagline": "Pay for what you use, and know who is using it.",
+    "summary": "We find where your cloud money goes, cut waste without hurting reliability, and set up tagging, budgets and reporting so costs stay under control. Engineering and finance finally look at the same numbers.",
+    "problems": [
+      "The cloud bill grows every month and no one can explain why.",
+      "Costs cannot be split by team, product or customer.",
+      "Development environments run all weekend at full size.",
+      "Savings Plans or reservations were bought once and never reviewed.",
+      "Data transfer and logging costs appear out of nowhere."
+    ],
+    "deliverables": [
+      "Cost breakdown by service, account, team and environment",
+      "Waste report: idle resources, oversized instances, unattached storage, old snapshots",
+      "Right-sizing recommendations with risk notes",
+      "Commitment plan for Savings Plans, Reserved Instances or committed use discounts",
+      "Tagging standard enforced in IaC and policy",
+      "Budgets, anomaly alerts and a monthly cost report",
+      "Scheduling for non-production environments"
+    ],
+    "approach": [
+      {
+        "title": "Get visibility",
+        "body": "We set up cost reports and tags so spend is grouped by owner and purpose."
+      },
+      {
+        "title": "Remove waste",
+        "body": "Idle and forgotten resources are removed first, with owner sign-off."
+      },
+      {
+        "title": "Right-size and commit",
+        "body": "Resources are resized using real utilization data, then a commitment plan covers the steady base."
+      },
+      {
+        "title": "Keep it in check",
+        "body": "Budgets, anomaly detection and cost checks in pull requests stop waste from coming back."
+      }
+    ],
+    "outcomes": [
+      "A cloud bill everyone can understand",
+      "Waste removed without risking production",
+      "Costs tied to teams who can act on them",
+      "Early warning when spending changes"
+    ],
+    "tools": [
+      "AWS Cost Explorer",
+      "AWS Compute Optimizer",
+      "Azure Cost Management",
+      "Google Cloud Billing",
+      "Infracost",
+      "Kubecost",
+      "OpenCost",
+      "Cloud Custodian"
+    ],
+    "frameworks": [
+      "FinOps Framework (FinOps Foundation)",
+      "AWS Well-Architected Cost Optimization Pillar"
+    ],
+    "engagement": {
+      "typicalDuration": "3 to 6 weeks",
+      "format": "Assessment plus implementation"
+    },
+    "faqs": [
+      {
+        "q": "Do you charge a percentage of savings?",
+        "a": "No. We charge a fixed fee for the engagement, so our advice is not tied to how much we cut."
+      },
+      {
+        "q": "Will cost cutting hurt performance?",
+        "a": "Every right-sizing recommendation comes with utilization data and a risk note. We change production only with your approval and with monitoring in place."
+      },
+      {
+        "q": "Can you allocate Kubernetes costs?",
+        "a": "Yes. Kubecost or OpenCost split cluster costs by namespace, team or label."
+      }
+    ]
+  },
+  {
+    "slug": "soc-2-readiness",
+    "name": "SOC 2 Readiness",
+    "category": "Compliance & Audit",
+    "icon": "check",
+    "tagline": "Walk into your SOC 2 audit with the evidence already there.",
+    "summary": "We get your company ready for a SOC 2 Type I or Type II audit against the AICPA Trust Services Criteria. That means a gap assessment, the technical controls built in your cloud, policies people actually follow, and an evidence register your auditor can work through. We prepare you for the audit; a licensed CPA firm performs it and issues the report.",
+    "problems": [
+      "A large deal is blocked until you can show a SOC 2 report.",
+      "You bought a compliance platform, but its integrations show red everywhere and nobody owns the fixes.",
+      "Policies were downloaded from a template and do not match how you really work.",
+      "Engineers see SOC 2 as paperwork that slows them down.",
+      "You do not know whether to start with Type I or go straight to Type II."
+    ],
+    "deliverables": [
+      "Scope decision: systems, Trust Services Criteria categories, Type I vs Type II",
+      "Gap assessment against the Security (Common Criteria) category and any optional categories in scope",
+      "Control matrix mapping each criterion to a control, owner and evidence source",
+      "Technical controls implemented: SSO and MFA, logging, encryption, backups, vulnerability management, change management",
+      "Policy set written for your company (information security, access, change, incident, vendor, risk)",
+      "Evidence register with collection frequency and location for every control",
+      "Mock audit walkthrough and auditor selection support"
+    ],
+    "approach": [
+      {
+        "title": "Scope",
+        "body": "We decide which systems and which Trust Services Criteria categories belong in scope. Security is required; Availability, Confidentiality, Processing Integrity and Privacy are added only if customers need them."
+      },
+      {
+        "title": "Find the gaps",
+        "body": "We test your current state against each criterion, looking at real configurations, not just documents."
+      },
+      {
+        "title": "Close them",
+        "body": "Our engineers implement the technical controls directly in your cloud, code and tooling, and help you write policies that match practice."
+      },
+      {
+        "title": "Rehearse the audit",
+        "body": "A mock audit checks that evidence is complete and that control owners can explain their controls."
+      }
+    ],
+    "outcomes": [
+      "An audit that runs on schedule because evidence is ready",
+      "Controls that improve security, not just pass a test",
+      "Engineers who understand which controls they own and why",
+      "A clear path from Type I to Type II"
+    ],
+    "tools": [
+      "Vanta",
+      "Drata",
+      "Secureframe",
+      "AWS Security Hub",
+      "AWS Config",
+      "Jira",
+      "Google Workspace",
+      "Okta",
+      "GitHub"
+    ],
+    "frameworks": [
+      "SOC 2",
+      "AICPA Trust Services Criteria",
+      "COSO Internal Control Framework"
+    ],
+    "engagement": {
+      "typicalDuration": "6 to 12 weeks to audit readiness",
+      "format": "Readiness program"
+    },
+    "faqs": [
+      {
+        "q": "Do you issue SOC 2 reports?",
+        "a": "No. Only a licensed CPA firm can perform a SOC 2 examination and issue the report. We prepare you for it, and we can help you choose and work with an audit firm."
+      },
+      {
+        "q": "What is the difference between Type I and Type II?",
+        "a": "Type I reports on whether controls are designed properly at a single point in time. Type II reports on whether they operated effectively over a period, often three to twelve months. Many companies start with Type I and move to Type II."
+      },
+      {
+        "q": "Do we need a compliance automation platform?",
+        "a": "It is not required, but it helps with evidence collection. If you already use Vanta, Drata or Secureframe, we work inside it and fix the failing checks."
+      }
+    ]
+  },
+  {
+    "slug": "iso-27001-readiness",
+    "name": "ISO/IEC 27001:2022 Implementation & Readiness",
+    "category": "Compliance & Audit",
+    "icon": "doc",
+    "tagline": "An ISMS that runs your security, not a binder on a shelf.",
+    "summary": "We help you build an information security management system (ISMS) that meets ISO/IEC 27001:2022: scope, risk assessment, Statement of Applicability against the 93 Annex A controls, and an internal audit before your certification body arrives. Certification itself is issued by an accredited certification body, not by us.",
+    "problems": [
+      "European and enterprise buyers want ISO 27001 certification, not just a SOC 2 report.",
+      "You hold an ISO/IEC 27001:2013 certificate and the transition to the 2022 version was rushed or is incomplete.",
+      "The risk register was filled in once and never touched again.",
+      "The Statement of Applicability excludes controls without real justification.",
+      "No one has run an internal audit or management review that would hold up to a certification body."
+    ],
+    "deliverables": [
+      "ISMS scope statement and context analysis (clauses 4 to 10)",
+      "Risk assessment methodology, risk register and risk treatment plan",
+      "Statement of Applicability covering all 93 Annex A controls across the 4 themes: organizational, people, physical and technological",
+      "Policy and procedure set aligned to your actual operations",
+      "Technical control implementation for the technological theme (logging, configuration management, secure development, data leakage prevention, web filtering and others)",
+      "Internal audit report with nonconformities and corrective actions",
+      "Management review pack and Stage 1 and Stage 2 audit preparation"
+    ],
+    "approach": [
+      {
+        "title": "Set scope and context",
+        "body": "We define what the ISMS covers, the interested parties and the requirements that matter to them."
+      },
+      {
+        "title": "Assess risk",
+        "body": "A practical risk assessment drives which Annex A controls apply and how strong they need to be."
+      },
+      {
+        "title": "Implement",
+        "body": "We build the technical controls in your environment and help write the procedures that make the ISMS run."
+      },
+      {
+        "title": "Audit internally",
+        "body": "An internal audit and management review close the loop and show the certification body a working system."
+      }
+    ],
+    "outcomes": [
+      "A management system your team can maintain between audits",
+      "Controls chosen by real risk, not by a checklist",
+      "Readiness for Stage 1 and Stage 2 certification audits",
+      "One control set that also supports SOC 2 and customer questionnaires"
+    ],
+    "tools": [
+      "Confluence",
+      "Jira",
+      "Vanta",
+      "Drata",
+      "AWS Config",
+      "Microsoft Purview",
+      "Google Workspace",
+      "Notion"
+    ],
+    "frameworks": [
+      "ISO/IEC 27001:2022",
+      "ISO/IEC 27002:2022",
+      "ISO/IEC 27005",
+      "ISO/IEC 27017"
+    ],
+    "engagement": {
+      "typicalDuration": "10 to 20 weeks to certification readiness",
+      "format": "Implementation program"
+    },
+    "faqs": [
+      {
+        "q": "Can you certify us?",
+        "a": "No. Certification is issued by an accredited certification body after Stage 1 and Stage 2 audits. We prepare you, perform an internal audit, and support you during the external audits."
+      },
+      {
+        "q": "What changed in the 2022 version?",
+        "a": "Annex A was restructured from 114 controls in 14 domains to 93 controls in 4 themes, with 11 new controls such as threat intelligence, cloud services security, data masking and secure coding. Clause wording also changed, including new requirements around planning changes to the ISMS."
+      },
+      {
+        "q": "Can we combine ISO 27001 and SOC 2 work?",
+        "a": "Yes. Most controls overlap. We build one control set and map it to both, so evidence is collected once."
+      }
+    ]
+  },
+  {
+    "slug": "pci-dss-readiness",
+    "name": "PCI DSS v4.0.1 Readiness",
+    "category": "Compliance & Audit",
+    "icon": "lock",
+    "tagline": "Shrink your cardholder data scope, then secure what remains.",
+    "summary": "We prepare cloud-hosted merchants and service providers for PCI DSS v4.0.1: scope reduction, segmentation, a gap assessment across all 12 requirements and the technical controls to close the gaps. We work alongside your Qualified Security Assessor (QSA); we do not issue Reports on Compliance.",
+    "problems": [
+      "Your whole cloud environment is in PCI scope because nothing is segmented.",
+      "You are not sure which Self-Assessment Questionnaire applies or whether you need a full assessment.",
+      "The requirements that became mandatory on 31 March 2025 are still not in place.",
+      "Payment page scripts are not inventoried or monitored for tampering.",
+      "Your QSA keeps finding the same issues every year."
+    ],
+    "deliverables": [
+      "Cardholder data flow diagrams and scope definition",
+      "Scope reduction plan using tokenization, hosted payment pages and network segmentation",
+      "Gap assessment across all 12 PCI DSS requirements",
+      "Segmentation design and segmentation test plan",
+      "Payment page script inventory and change detection for requirements 6.4.3 and 11.6.1",
+      "Targeted risk analyses for requirements that allow flexible frequency",
+      "Evidence pack organized by requirement for your QSA or SAQ"
+    ],
+    "approach": [
+      {
+        "title": "Map card data",
+        "body": "We trace where cardholder data enters, moves and is stored, and which systems can affect its security."
+      },
+      {
+        "title": "Reduce scope",
+        "body": "Before building controls, we remove as many systems from scope as possible. Fewer systems in scope means fewer controls to run."
+      },
+      {
+        "title": "Close gaps",
+        "body": "We implement controls in your cloud: segmentation, logging, authentication, vulnerability management and script integrity."
+      },
+      {
+        "title": "Prepare evidence",
+        "body": "Evidence is organized requirement by requirement, ready for your QSA or self-assessment."
+      }
+    ],
+    "outcomes": [
+      "A smaller, clearly defined cardholder data environment",
+      "Readiness for the full set of v4.0.1 requirements, including the ones that were future-dated",
+      "Fewer surprises during the QSA assessment",
+      "Payment pages protected against script-based skimming"
+    ],
+    "tools": [
+      "AWS Network Firewall",
+      "AWS Security Hub",
+      "Azure Firewall",
+      "Wazuh",
+      "Tenable Nessus",
+      "Cloudflare",
+      "Terraform",
+      "AWS Config"
+    ],
+    "frameworks": [
+      "PCI DSS v4.0.1",
+      "PCI SSC Information Supplement: Guidance for PCI DSS Scoping and Network Segmentation"
+    ],
+    "engagement": {
+      "typicalDuration": "6 to 14 weeks",
+      "format": "Readiness program"
+    },
+    "faqs": [
+      {
+        "q": "Are you a QSA?",
+        "a": "No. Avero is not a Qualified Security Assessor and does not issue Reports on Compliance or Attestations of Compliance. We do the engineering and preparation, and work with your QSA."
+      },
+      {
+        "q": "Which SAQ do we need?",
+        "a": "It depends on how you accept payments. For example, fully outsourced e-commerce payments may qualify for SAQ A, while handling card data on your own servers usually means SAQ D or a full assessment. Your acquiring bank makes the final call, and we help you prepare the facts."
+      },
+      {
+        "q": "What changed between v4.0 and v4.0.1?",
+        "a": "Version 4.0.1 is a limited revision that clarifies wording and corrects errors. It did not add new requirements. The major change was v4.0 itself, whose future-dated requirements became mandatory on 31 March 2025."
+      }
+    ]
+  },
+  {
+    "slug": "hipaa-security-readiness",
+    "name": "HIPAA Security Rule Readiness",
+    "category": "Compliance & Audit",
+    "icon": "shield",
+    "tagline": "Protect patient data in the cloud, and prove it.",
+    "summary": "We help healthcare providers, health tech companies and their vendors meet the HIPAA Security Rule in cloud environments. That starts with the required security risk analysis and ends with administrative, physical and technical safeguards that are documented and working.",
+    "problems": [
+      "A hospital or payer customer requires a HIPAA security risk analysis before signing.",
+      "You are a business associate and are not sure what your BAA commits you to.",
+      "Electronic protected health information (ePHI) has spread into logs, analytics and backups.",
+      "Audit controls are missing: you cannot show who accessed which patient records.",
+      "You were told to \"get HIPAA certified\" and are not sure what that means."
+    ],
+    "deliverables": [
+      "Security risk analysis as required by 45 CFR 164.308(a)(1)",
+      "ePHI data flow map covering applications, logs, backups and vendors",
+      "Safeguard gap assessment across administrative, physical and technical safeguards",
+      "Technical controls: access control, audit logging, integrity controls, transmission security, encryption",
+      "Policies and procedures for the required and addressable implementation specifications",
+      "Vendor and BAA inventory, including cloud services used for ePHI",
+      "Breach response procedure aligned to the HIPAA Breach Notification Rule"
+    ],
+    "approach": [
+      {
+        "title": "Find the ePHI",
+        "body": "We map where patient data is created, stored, processed and sent, including places it should not be."
+      },
+      {
+        "title": "Analyze risk",
+        "body": "We document threats, vulnerabilities, likelihood and impact for each system holding ePHI."
+      },
+      {
+        "title": "Implement safeguards",
+        "body": "Our engineers build the technical safeguards in your cloud and help write the administrative ones."
+      },
+      {
+        "title": "Document and review",
+        "body": "Policies, decisions on addressable specifications and evidence are recorded for regulators and customers."
+      }
+    ],
+    "outcomes": [
+      "A clear, documented picture of where patient data lives",
+      "A risk analysis that answers customer and regulator requests",
+      "Audit trails for access to ePHI",
+      "Controls that hold up if a breach investigation happens"
+    ],
+    "tools": [
+      "AWS CloudTrail",
+      "AWS KMS",
+      "Amazon Macie",
+      "Microsoft Purview",
+      "Google Cloud DLP",
+      "Wazuh",
+      "HashiCorp Vault",
+      "Terraform"
+    ],
+    "frameworks": [
+      "HIPAA Security Rule (45 CFR Part 164, Subpart C)",
+      "HIPAA Breach Notification Rule",
+      "HITECH Act",
+      "NIST SP 800-66 Rev. 2"
+    ],
+    "engagement": {
+      "typicalDuration": "6 to 12 weeks",
+      "format": "Readiness program"
+    },
+    "faqs": [
+      {
+        "q": "Is there such a thing as HIPAA certification?",
+        "a": "No. The US Department of Health and Human Services does not certify organizations. Compliance is shown through risk analysis, safeguards and documentation. Some companies add a third-party attestation, such as a SOC 2 report that maps to HIPAA."
+      },
+      {
+        "q": "Is our cloud provider HIPAA compliant?",
+        "a": "AWS, Azure and Google Cloud will sign a BAA and offer HIPAA-eligible services. You are still responsible for configuring and using those services correctly. That shared responsibility is where most gaps are."
+      },
+      {
+        "q": "Do you give legal advice on HIPAA?",
+        "a": "No. We handle the technical and operational side. Questions about legal interpretation should go to your healthcare counsel."
+      }
+    ]
+  },
+  {
+    "slug": "gdpr-technical-readiness",
+    "name": "GDPR Technical Readiness",
+    "category": "Compliance & Audit",
+    "icon": "search",
+    "tagline": "The engineering side of GDPR, done properly.",
+    "summary": "Lawyers write the privacy policy. Engineers have to make it true. We map personal data across your systems and build the technical measures GDPR expects: security of processing (Article 32), data protection by design (Article 25), retention, deletion and the ability to answer data subject requests.",
+    "problems": [
+      "You cannot say with confidence where all customer personal data is stored.",
+      "A deletion request means an engineer searching databases by hand.",
+      "Personal data is copied into logs, analytics tools and staging environments.",
+      "Data is transferred outside the EU and the safeguards are not clear.",
+      "If a breach happened, the 72-hour notification clock would start before anyone knew the facts."
+    ],
+    "deliverables": [
+      "Personal data inventory across databases, logs, analytics, backups and vendors",
+      "Technical input to your records of processing activities (Article 30)",
+      "Article 32 security measures review: encryption, pseudonymization, access control, resilience and testing",
+      "Retention and deletion jobs enforced in code",
+      "Data subject request workflow for access, export and erasure",
+      "Data residency and transfer map for cloud regions and vendors",
+      "Technical input for data protection impact assessments (Article 35)"
+    ],
+    "approach": [
+      {
+        "title": "Discover personal data",
+        "body": "Schema reviews, data discovery tools and interviews find personal data, including the copies nobody planned."
+      },
+      {
+        "title": "Reduce it",
+        "body": "We remove personal data from places it does not need to be, like logs and non-production environments."
+      },
+      {
+        "title": "Protect what stays",
+        "body": "Encryption, access control, pseudonymization and monitoring are applied based on risk."
+      },
+      {
+        "title": "Automate rights and retention",
+        "body": "Deletion, export and retention run as code, so requests and policies are handled consistently."
+      }
+    ],
+    "outcomes": [
+      "A reliable map of personal data across your systems",
+      "Data subject requests handled in a repeatable way",
+      "Less personal data stored, so less to protect",
+      "Technical facts ready for your DPO and legal counsel"
+    ],
+    "tools": [
+      "Amazon Macie",
+      "Microsoft Purview",
+      "Google Cloud Sensitive Data Protection",
+      "PostgreSQL",
+      "dbt",
+      "Airflow",
+      "Terraform",
+      "OpenTelemetry"
+    ],
+    "frameworks": [
+      "GDPR",
+      "UK GDPR",
+      "ISO/IEC 27701"
+    ],
+    "engagement": {
+      "typicalDuration": "4 to 10 weeks",
+      "format": "Assessment plus implementation"
+    },
+    "faqs": [
+      {
+        "q": "Are you a law firm or DPO service?",
+        "a": "No. We do the technical work and give your legal counsel or DPO accurate facts about how data is stored and processed. Legal interpretation stays with them."
+      },
+      {
+        "q": "Does GDPR apply to us if we are outside the EU?",
+        "a": "It can. GDPR applies to organizations that offer goods or services to people in the EU or monitor their behavior. Your counsel should confirm, and we can help with the technical side either way."
+      },
+      {
+        "q": "Do we need to keep all data in the EU?",
+        "a": "Not always. Transfers outside the EU are allowed with proper safeguards, such as adequacy decisions or standard contractual clauses. We map where data flows so counsel can confirm the right mechanism."
+      }
+    ]
+  },
+  {
+    "slug": "cis-benchmark-hardening",
+    "name": "CIS Benchmark Hardening",
+    "category": "Compliance & Audit",
+    "icon": "server",
+    "tagline": "Hardened baselines for cloud, OS and containers, enforced in code.",
+    "summary": "We apply CIS Benchmarks to your cloud accounts, operating systems, Kubernetes clusters and databases, then keep them applied with automation. You get hardened images, policy checks and a compliance score you can track over time.",
+    "problems": [
+      "Every server is configured a little differently and nobody knows which settings are safe.",
+      "A customer or auditor asked for CIS compliance and you have no baseline to show.",
+      "Hardening was done once by hand and has drifted since.",
+      "Applying every Level 2 recommendation broke an application last time.",
+      "Golden images exist but are months out of date."
+    ],
+    "deliverables": [
+      "Benchmark selection: which CIS Benchmarks and profile levels (Level 1 or Level 2) apply to each system",
+      "Baseline scan and gap report per system type",
+      "Documented exceptions with business justification",
+      "Hardened golden images built with Packer and Ansible",
+      "Continuous configuration checks in AWS Config, Azure Policy or Google Security Command Center",
+      "Compliance dashboard tracking benchmark scores over time",
+      "Mapping to CIS Controls v8.1 safeguards"
+    ],
+    "approach": [
+      {
+        "title": "Choose the baseline",
+        "body": "We pick the right benchmarks and profile levels for each system based on its role and risk."
+      },
+      {
+        "title": "Test before enforcing",
+        "body": "Hardening is applied in non-production first so we can spot what breaks and record exceptions."
+      },
+      {
+        "title": "Automate",
+        "body": "Images, Ansible roles and cloud policies apply the baseline so new systems are hardened from the start."
+      },
+      {
+        "title": "Monitor drift",
+        "body": "Continuous checks flag systems that fall out of compliance, with the fix attached."
+      }
+    ],
+    "outcomes": [
+      "Consistent, hardened systems across environments",
+      "A documented baseline that auditors and customers recognize",
+      "Hardening that stays in place instead of drifting",
+      "Exceptions that are recorded and justified"
+    ],
+    "tools": [
+      "CIS-CAT Pro",
+      "Ansible",
+      "Packer",
+      "OpenSCAP",
+      "AWS Config",
+      "Azure Policy",
+      "kube-bench",
+      "Prowler",
+      "Lynis"
+    ],
+    "frameworks": [
+      "CIS Benchmarks",
+      "CIS Controls v8.1",
+      "ISO/IEC 27001:2022",
+      "PCI DSS v4.0.1"
+    ],
+    "engagement": {
+      "typicalDuration": "3 to 6 weeks",
+      "format": "Assessment plus automation"
+    },
+    "faqs": [
+      {
+        "q": "Level 1 or Level 2?",
+        "a": "Level 1 recommendations are practical and rarely break things; they suit most systems. Level 2 adds stricter settings for high-security environments and needs more testing. We usually start with Level 1 everywhere and apply Level 2 where risk justifies it."
+      },
+      {
+        "q": "Can we use CIS Hardened Images instead?",
+        "a": "Yes. CIS Hardened Images on cloud marketplaces are a good starting point. We still add your own configuration and keep them updated."
+      },
+      {
+        "q": "What is the difference between CIS Benchmarks and CIS Controls?",
+        "a": "CIS Benchmarks are detailed configuration guides for specific products. CIS Controls are a prioritized set of 18 security practices for the whole organization, grouped into Implementation Groups IG1 to IG3."
+      }
+    ]
+  },
+  {
+    "slug": "nist-csf-assessment",
+    "name": "NIST CSF 2.0 Assessment",
+    "category": "Compliance & Audit",
+    "icon": "radar",
+    "tagline": "One honest picture of your security program.",
+    "summary": "We assess your organization against the NIST Cybersecurity Framework 2.0 across its six functions: Govern, Identify, Protect, Detect, Respond and Recover. You get a Current Profile, a Target Profile agreed with leadership, and a prioritized roadmap to close the gap.",
+    "problems": [
+      "The board asks how secure the company is and there is no clear way to answer.",
+      "Security spending is driven by the last incident or the loudest vendor.",
+      "You have pieces of several frameworks but no overall picture.",
+      "Security responsibilities are not clearly owned at leadership level.",
+      "Insurers and enterprise customers ask about your security program maturity."
+    ],
+    "deliverables": [
+      "Current Profile scored across all six CSF 2.0 functions and their categories",
+      "Target Profile agreed with leadership based on risk and business goals",
+      "Gap analysis with priority, effort and owner for each gap",
+      "Governance findings: roles, risk management strategy, policy and supply chain risk",
+      "12-month security roadmap with budget ranges",
+      "Board-level summary in plain language",
+      "Mapping to ISO/IEC 27001:2022 and SOC 2 where relevant"
+    ],
+    "approach": [
+      {
+        "title": "Interview and review",
+        "body": "We speak with leadership, engineering and operations, and review documents and technical controls."
+      },
+      {
+        "title": "Build the Current Profile",
+        "body": "Each CSF category is scored on evidence, not on self-assessment alone."
+      },
+      {
+        "title": "Agree on the Target",
+        "body": "With leadership, we decide where the company needs to be and in what order, based on risk appetite."
+      },
+      {
+        "title": "Plan the roadmap",
+        "body": "Gaps become a sequenced plan with owners, budget ranges and quick wins first."
+      }
+    ],
+    "outcomes": [
+      "A clear, shared view of security maturity",
+      "Security investment tied to real risk and business goals",
+      "Leadership ownership of cybersecurity through the Govern function",
+      "A roadmap that also moves you toward ISO 27001 or SOC 2"
+    ],
+    "tools": [
+      "NIST CSF 2.0 Reference Tool",
+      "Excel",
+      "Confluence",
+      "Jira",
+      "Prowler",
+      "Microsoft Secure Score"
+    ],
+    "frameworks": [
+      "NIST CSF 2.0",
+      "NIST SP 800-53 Rev. 5",
+      "CIS Controls v8.1",
+      "ISO/IEC 27001:2022"
+    ],
+    "engagement": {
+      "typicalDuration": "3 to 5 weeks",
+      "format": "Fixed-scope assessment"
+    },
+    "faqs": [
+      {
+        "q": "What is new in CSF 2.0?",
+        "a": "CSF 2.0, published by NIST in February 2024, added the Govern function, broadened the scope beyond critical infrastructure to all organizations, and gave more guidance on supply chain risk and on using Profiles."
+      },
+      {
+        "q": "Is NIST CSF a certification?",
+        "a": "No. It is a voluntary framework. There is no CSF certificate. It is used to measure and plan a security program, and it maps well to certifiable standards like ISO/IEC 27001."
+      },
+      {
+        "q": "Do you use the CSF Tiers?",
+        "a": "Yes, if useful. Tiers 1 to 4 (Partial, Risk Informed, Repeatable, Adaptive) describe how rigorous your risk governance and management practices are. Many clients find category-level scores more practical for planning."
+      }
+    ]
+  },
+  {
+    "slug": "internal-audit-continuous-compliance",
+    "name": "Internal Audit & Continuous Compliance",
+    "category": "Compliance & Audit",
+    "icon": "check",
+    "tagline": "Stay audit-ready all year, not only in audit season.",
+    "summary": "We run independent internal audits of your security controls and automate evidence collection so compliance does not fall apart between audits. Controls are tested on a schedule, evidence is gathered from systems automatically, and failures reach the owner the same day.",
+    "problems": [
+      "Every audit season turns into a month of screenshots and spreadsheets.",
+      "Controls that passed last year quietly stopped working.",
+      "ISO 27001 requires an internal audit and nobody independent is available to do it.",
+      "Multiple frameworks mean the same evidence is collected three times.",
+      "Control owners only hear about failures from the auditor."
+    ],
+    "deliverables": [
+      "Internal audit plan and program covering your in-scope frameworks",
+      "Internal audit report with findings, nonconformities and corrective actions",
+      "Unified control framework mapped across SOC 2, ISO/IEC 27001:2022, PCI DSS and others in scope",
+      "Automated evidence collection from cloud, identity, code and ticketing systems",
+      "Control testing calendar with owners and reminders",
+      "Compliance dashboard showing control status by framework",
+      "Corrective action tracker"
+    ],
+    "approach": [
+      {
+        "title": "Unify controls",
+        "body": "We merge your framework requirements into one control set so each control is tested once and mapped to many."
+      },
+      {
+        "title": "Automate evidence",
+        "body": "Scripts and platform integrations pull evidence directly from AWS, Azure, Google Cloud, GitHub, your identity provider and ticketing tools."
+      },
+      {
+        "title": "Audit independently",
+        "body": "An Avero engineer who did not build your controls tests samples and interview owners to the standard your external auditor will use."
+      },
+      {
+        "title": "Track and close",
+        "body": "Findings become tracked corrective actions with due dates and re-testing."
+      }
+    ],
+    "outcomes": [
+      "Evidence ready on demand instead of gathered in a rush",
+      "Control failures found and fixed early",
+      "One effort supporting several frameworks",
+      "An internal audit function without hiring a full team"
+    ],
+    "tools": [
+      "Vanta",
+      "Drata",
+      "AWS Audit Manager",
+      "AWS Config",
+      "Steampipe",
+      "Python",
+      "GitHub API",
+      "Jira"
+    ],
+    "frameworks": [
+      "ISO/IEC 27001:2022",
+      "SOC 2",
+      "PCI DSS v4.0.1",
+      "NIST CSF 2.0",
+      "ISO 19011"
+    ],
+    "engagement": {
+      "typicalDuration": "Ongoing, with quarterly or annual audit cycles",
+      "format": "Retainer or annual internal audit"
+    },
+    "faqs": [
+      {
+        "q": "Can you be our ISO 27001 internal auditor if you also helped build the ISMS?",
+        "a": "ISO/IEC 27001 requires auditors to be objective and impartial. If we implemented your controls, a different Avero engineer who was not involved performs the audit, and we document that separation. Some clients prefer a fully separate firm, and we respect that."
+      },
+      {
+        "q": "Is this the same as an external audit?",
+        "a": "No. An internal audit prepares you and is required by some standards, such as ISO 27001. The external audit or certification is still performed by an independent CPA firm, certification body or QSA."
+      },
+      {
+        "q": "Do we need a compliance platform for automation?",
+        "a": "No. Platforms help, but we can collect evidence with scripts and cloud-native services and store it where your auditors can reach it."
+      }
+    ]
+  },
+  {
+    "slug": "site-reliability-engineering",
+    "name": "Site Reliability Engineering",
+    "category": "Reliability & Scaling",
+    "icon": "gauge",
+    "tagline": "Set the reliability your customers need, then engineer for it.",
+    "summary": "We introduce SRE practice that fits your size: service level objectives your customers would recognize, error budgets that settle the speed versus stability debate, alerts on symptoms instead of noise, and an on-call process people can live with.",
+    "problems": [
+      "Customers notice outages before your monitoring does.",
+      "On-call gets paged dozens of times a week and most pages need no action.",
+      "Every outage turns into a debate about whether to freeze releases.",
+      "Nobody can say what \"reliable enough\" means for each service.",
+      "The same incident happens again because post-mortems never lead to fixes."
+    ],
+    "deliverables": [
+      "Service level indicators and objectives for your critical user journeys",
+      "Error budget policy agreed by engineering and product",
+      "SLO-based alerting (multi-window burn-rate alerts) replacing threshold noise",
+      "On-call rotation design, escalation policy and handover routine",
+      "Incident management process with roles: incident commander, communications, operations",
+      "Blameless post-incident review template and action tracking",
+      "Reliability dashboard per service"
+    ],
+    "approach": [
+      {
+        "title": "Start with the user flows that matter",
+        "body": "We start from what users do, such as sign in, check out or call the API, and measure those first."
+      },
+      {
+        "title": "Set SLOs and budgets",
+        "body": "Targets are based on real historical data and what the business can afford, not on a wish for 100 percent."
+      },
+      {
+        "title": "Fix alerting",
+        "body": "Pages fire when the error budget is burning fast, so on-call wakes up only for real user impact."
+      },
+      {
+        "title": "Close the loop",
+        "body": "Incident reviews produce tracked actions, and error budget status guides release decisions."
+      }
+    ],
+    "outcomes": [
+      "Problems detected before customers report them",
+      "Fewer, more meaningful pages for on-call engineers",
+      "A shared, data-based way to balance features and stability",
+      "Incidents that lead to lasting fixes"
+    ],
+    "tools": [
+      "Prometheus",
+      "Grafana",
+      "Sloth",
+      "Pyrra",
+      "Datadog",
+      "PagerDuty",
+      "Opsgenie",
+      "incident.io",
+      "OpenTelemetry"
+    ],
+    "frameworks": [
+      "Google SRE practices",
+      "DORA metrics"
+    ],
+    "engagement": {
+      "typicalDuration": "4 to 8 weeks, then optional retainer",
+      "format": "Embedded engagement"
+    },
+    "faqs": [
+      {
+        "q": "Do we need a dedicated SRE team?",
+        "a": "Not at first. Most companies get value from SRE practices run by existing engineers. A dedicated team makes sense once you have many services and a heavy on-call load."
+      },
+      {
+        "q": "What should our SLO be?",
+        "a": "One your users would notice if you missed it, and one your history shows you can meet. We set it from data, then review it after a few weeks."
+      },
+      {
+        "q": "Can you join our on-call rotation?",
+        "a": "Yes, as part of a retainer we can provide second-line support for platform and infrastructure issues while your team builds confidence."
+      }
+    ]
+  },
+  {
+    "slug": "load-performance-testing",
+    "name": "Load & Performance Testing",
+    "category": "Reliability & Scaling",
+    "icon": "bolt",
+    "tagline": "Find your breaking point before your customers do.",
+    "summary": "We model realistic traffic for your product, push it against a production-like environment, and find exactly where and why it breaks. You get a k6 load test report with the bottlenecks, the fixes, and test scripts your team can run before every big launch.",
+    "problems": [
+      "A marketing campaign, product launch or seasonal peak is coming and nobody knows if the system will hold.",
+      "The last spike took the site down and the root cause is still a guess.",
+      "Response times creep up as data grows and no one tracks it.",
+      "Autoscaling is configured but has never been tested under real load.",
+      "Performance testing happens once, by hand, and the scripts are lost."
+    ],
+    "deliverables": [
+      "Workload model based on production traffic patterns and business forecasts",
+      "Load test scripts in k6 (or Locust or JMeter if you already use them), stored in your repository",
+      "Test plan covering baseline, load, stress, spike and soak tests",
+      "k6 load test report: throughput, latency percentiles, error rates and saturation points",
+      "Bottleneck analysis across application, database, cache and infrastructure",
+      "Prioritized fix list with expected effect",
+      "Performance tests wired into CI for critical endpoints"
+    ],
+    "approach": [
+      {
+        "title": "Model real traffic",
+        "body": "We study logs and analytics to build user journeys and arrival rates that look like your real peak, not a single URL hammered in a loop."
+      },
+      {
+        "title": "Test in stages",
+        "body": "Baseline first, then rising load, stress to failure, sudden spikes and long soak runs to expose leaks."
+      },
+      {
+        "title": "Find the bottleneck",
+        "body": "Traces, database metrics and profiling show where time goes: slow queries, connection pools, locks or scaling lag."
+      },
+      {
+        "title": "Fix and re-test",
+        "body": "We help apply the fixes and run the same tests again to confirm the gain."
+      }
+    ],
+    "outcomes": [
+      "A known capacity limit, backed by test data",
+      "Confidence going into launches and peak seasons",
+      "Bottlenecks fixed in order of impact",
+      "Repeatable tests that catch performance regressions early"
+    ],
+    "tools": [
+      "k6",
+      "Grafana k6 Cloud",
+      "Locust",
+      "Apache JMeter",
+      "Gatling",
+      "Grafana",
+      "Prometheus",
+      "OpenTelemetry",
+      "pgBadger"
+    ],
+    "engagement": {
+      "typicalDuration": "2 to 4 weeks",
+      "format": "Fixed-scope test campaign"
+    },
+    "faqs": [
+      {
+        "q": "Can you load test production?",
+        "a": "Usually we test a production-like environment. Testing production is possible with careful planning, off-peak timing and agreement from your cloud provider and third-party services where their terms require it."
+      },
+      {
+        "q": "Will a load test affect our third-party APIs?",
+        "a": "It can. We stub or mock external services such as payment providers, or agree limits with them in advance."
+      },
+      {
+        "q": "Why k6?",
+        "a": "k6 scripts are written in JavaScript, live in your repository, run well in CI and report detailed metrics. If your team already uses Locust, JMeter or Gatling, we use those instead."
+      }
+    ]
+  },
+  {
+    "slug": "autoscaling-capacity-planning",
+    "name": "Autoscaling & Capacity Planning",
+    "category": "Reliability & Scaling",
+    "icon": "scale",
+    "tagline": "Capacity that rises with demand and falls when it passes.",
+    "summary": "We tune autoscaling for your applications, queues and clusters so they react to real demand. For the parts that cannot scale on their own, such as databases, we build a capacity plan. The goal is steady latency at peak and lower spend overnight.",
+    "problems": [
+      "Autoscaling reacts too slowly, so the first minutes of every spike are an outage.",
+      "Instances scale up and never scale down, and the bill shows it.",
+      "Scaling is based on CPU, but the real bottleneck is queue depth or database connections.",
+      "The database is the limit and nobody has planned for next year's growth.",
+      "Cold starts and slow container images make scaling slower than it looks on paper."
+    ],
+    "deliverables": [
+      "Scaling review of every tier: compute, containers, serverless, queues and databases",
+      "Horizontal Pod Autoscaler, KEDA or cloud autoscaling policies tuned to the right signals",
+      "Node autoscaling with Karpenter or Cluster Autoscaler",
+      "Scheduled and predictive scaling for known peaks",
+      "Database capacity plan: read replicas, connection pooling, partitioning, instance sizing",
+      "Capacity forecast based on growth assumptions",
+      "Scaling test results proving the new settings under load"
+    ],
+    "approach": [
+      {
+        "title": "Find the true signal",
+        "body": "We identify what actually limits each service, such as requests in flight, queue lag or connection count, and scale on that."
+      },
+      {
+        "title": "Tune for speed",
+        "body": "Faster image pulls, warm pools, right-sized requests and limits, and sensible cooldowns cut scaling lag."
+      },
+      {
+        "title": "Plan the hard parts",
+        "body": "Stateful systems get a capacity plan with clear trigger points for the next change."
+      },
+      {
+        "title": "Prove it",
+        "body": "We run load tests against the new settings so scaling is verified, not assumed."
+      }
+    ],
+    "outcomes": [
+      "Stable response times during traffic spikes",
+      "Lower spend during quiet hours",
+      "Advance warning before databases hit their limits",
+      "Scaling settings backed by test evidence"
+    ],
+    "tools": [
+      "Kubernetes HPA",
+      "KEDA",
+      "Karpenter",
+      "AWS Auto Scaling",
+      "Azure VM Scale Sets",
+      "PgBouncer",
+      "Amazon RDS Proxy",
+      "k6",
+      "Prometheus"
+    ],
+    "engagement": {
+      "typicalDuration": "2 to 5 weeks",
+      "format": "Tuning engagement"
+    },
+    "faqs": [
+      {
+        "q": "Is autoscaling always cheaper?",
+        "a": "Not always. For steady workloads, right-sized fixed capacity with commitment discounts can cost less. We look at your traffic shape before recommending."
+      },
+      {
+        "q": "Can serverless solve our scaling problems?",
+        "a": "It removes some, but adds others like cold starts, concurrency limits and database connection storms. We look at those limits honestly."
+      },
+      {
+        "q": "How do you scale a database?",
+        "a": "In steps: query and index tuning, connection pooling, read replicas, caching, then larger instances or partitioning. We plan which step is needed when."
+      }
+    ]
+  },
+  {
+    "slug": "disaster-recovery",
+    "name": "Backup & Disaster Recovery",
+    "category": "Reliability & Scaling",
+    "icon": "server",
+    "tagline": "A recovery plan you have actually tested.",
+    "summary": "We design backup and disaster recovery around recovery time and recovery point objectives the business agrees to, build it in code, and prove it with a real recovery exercise. You get a DR runbook with tested RTO and RPO, not an assumption.",
+    "problems": [
+      "Backups run every night, but nobody has restored one in a year.",
+      "If the primary region went down, recovery would take days of improvisation.",
+      "Backups sit in the same account as production, so ransomware or a bad actor could delete both.",
+      "The business has never agreed how much data loss or downtime is acceptable.",
+      "Customers and auditors ask for DR test evidence and there is none."
+    ],
+    "deliverables": [
+      "Business impact analysis with RTO and RPO per system",
+      "DR strategy per tier: backup and restore, pilot light, warm standby or active-active",
+      "Immutable, cross-account and cross-region backups",
+      "Infrastructure recovery in code so environments can be rebuilt",
+      "DR runbook with step-by-step recovery and named roles",
+      "DR exercise report with measured RTO and RPO",
+      "Backup monitoring and restore test schedule"
+    ],
+    "approach": [
+      {
+        "title": "Agree on targets",
+        "body": "With business owners we set how long each system can be down and how much data it can lose."
+      },
+      {
+        "title": "Design per tier",
+        "body": "Critical systems get faster, more expensive recovery; less critical ones get simpler backup and restore."
+      },
+      {
+        "title": "Build and protect",
+        "body": "Backups are made immutable and isolated in a separate account; infrastructure is rebuilt from code."
+      },
+      {
+        "title": "Test for real",
+        "body": "We run a recovery exercise, time it, and fix whatever slowed it down."
+      }
+    ],
+    "outcomes": [
+      "Recovery targets the business agreed to and has seen tested",
+      "Backups protected from deletion and ransomware",
+      "A team that has practiced recovery before an emergency",
+      "DR evidence for customers, insurers and auditors"
+    ],
+    "tools": [
+      "AWS Backup",
+      "Azure Backup",
+      "Google Cloud Backup and DR",
+      "Velero",
+      "AWS Elastic Disaster Recovery",
+      "Terraform",
+      "Amazon S3 Object Lock",
+      "pgBackRest"
+    ],
+    "frameworks": [
+      "ISO/IEC 27001:2022",
+      "SOC 2",
+      "ISO 22301",
+      "NIST CSF 2.0"
+    ],
+    "engagement": {
+      "typicalDuration": "3 to 6 weeks",
+      "format": "Design, build and test"
+    },
+    "faqs": [
+      {
+        "q": "Do we need multi-region?",
+        "a": "Only if your RTO and RPO demand it. Multi-region adds cost and complexity. Many businesses are well served by cross-region backups and a tested rebuild from code."
+      },
+      {
+        "q": "How often should we test DR?",
+        "a": "At least once a year for the full plan, with smaller restore tests every month or quarter. Many standards and customer contracts expect this."
+      },
+      {
+        "q": "Will a DR test cause downtime?",
+        "a": "Not usually. We recover into an isolated environment and measure the result without touching production."
+      }
+    ]
+  },
+  {
+    "slug": "observability",
+    "name": "Observability",
+    "category": "Reliability & Scaling",
+    "icon": "radar",
+    "tagline": "Answer \"what is broken and why\" in minutes.",
+    "summary": "We set up metrics, logs and traces that connect to each other, built on OpenTelemetry so you are not tied to one vendor. Dashboards show user impact first, and engineers can follow a slow request from the browser to the database.",
+    "problems": [
+      "Logs are spread across servers and tools, and searching them takes forever.",
+      "Dashboards exist but nobody trusts or uses them.",
+      "In a microservices system, nobody can tell which service caused a slow request.",
+      "The observability bill is growing faster than traffic.",
+      "Every team instrumented its services differently."
+    ],
+    "deliverables": [
+      "Observability architecture for metrics, logs and traces",
+      "OpenTelemetry instrumentation standard and collector deployment",
+      "Distributed tracing across critical services",
+      "Service dashboards using the RED and USE methods",
+      "Structured logging standard with correlation IDs",
+      "Data retention, sampling and cost controls",
+      "Alert rules tied to SLOs and runbooks"
+    ],
+    "approach": [
+      {
+        "title": "Review what exists",
+        "body": "We look at current tools, data volumes, costs and how engineers actually debug incidents."
+      },
+      {
+        "title": "Standardize collection",
+        "body": "OpenTelemetry collectors and libraries give every service the same telemetry format."
+      },
+      {
+        "title": "Connect signals",
+        "body": "Traces link to logs and metrics, so one click moves from a slow request to its log lines."
+      },
+      {
+        "title": "Control cost",
+        "body": "Sampling, retention tiers and dropping useless data keep spend in line with value."
+      }
+    ],
+    "outcomes": [
+      "Faster diagnosis during incidents",
+      "Dashboards people actually open",
+      "Freedom to switch backends without re-instrumenting",
+      "Observability spend that matches its value"
+    ],
+    "tools": [
+      "OpenTelemetry",
+      "Prometheus",
+      "Grafana",
+      "Grafana Loki",
+      "Grafana Tempo",
+      "Jaeger",
+      "Elastic",
+      "Datadog",
+      "Amazon CloudWatch"
+    ],
+    "engagement": {
+      "typicalDuration": "4 to 8 weeks",
+      "format": "Implementation project"
+    },
+    "faqs": [
+      {
+        "q": "Open-source stack or a vendor like Datadog?",
+        "a": "Both are valid. Vendors are faster to start and cost more at scale; open-source needs more operating effort. With OpenTelemetry, you can change your mind later."
+      },
+      {
+        "q": "Do we need to change application code?",
+        "a": "Some. Auto-instrumentation covers many frameworks, but useful traces usually need a few manual spans and consistent log fields."
+      },
+      {
+        "q": "Can you reduce our current observability bill?",
+        "a": "Usually yes, by removing unused metrics, high-cardinality labels and noisy logs, and by sampling traces. We review before cutting anything."
+      }
+    ]
+  },
+  {
+    "slug": "resilience-testing",
+    "name": "Resilience & Chaos Testing",
+    "category": "Reliability & Scaling",
+    "icon": "network",
+    "tagline": "Break things on purpose, on your schedule.",
+    "summary": "We run controlled failure experiments: killing instances, adding latency, failing a dependency or an availability zone. Each experiment tests a specific belief about how your system behaves, and each failure we find becomes a fix before it becomes an outage.",
+    "problems": [
+      "The architecture diagram says the system is redundant, but nobody has tested it.",
+      "A slow third-party API once caused a full outage through retries and timeouts.",
+      "Failover to a standby database has never happened outside a real incident.",
+      "Teams are afraid of failure testing because they fear causing an outage.",
+      "Runbooks were written but never exercised."
+    ],
+    "deliverables": [
+      "Failure mode analysis of critical services and dependencies",
+      "Experiment plans with hypothesis, blast radius, abort criteria and rollback",
+      "Chaos experiments run in staging, then carefully in production if agreed",
+      "Findings report with failures found and fixes",
+      "Timeout, retry, circuit breaker and bulkhead recommendations",
+      "Game day facilitation with your on-call team",
+      "Repeatable experiment library for regular runs"
+    ],
+    "approach": [
+      {
+        "title": "List failure modes",
+        "body": "We go through each dependency and ask what happens when it is slow, down or returns errors."
+      },
+      {
+        "title": "Design safe experiments",
+        "body": "Every experiment has a clear hypothesis, a small blast radius and a stop button."
+      },
+      {
+        "title": "Run and observe",
+        "body": "We run experiments with your team watching dashboards, starting in staging."
+      },
+      {
+        "title": "Fix and repeat",
+        "body": "Weaknesses become fixes, and experiments move into a regular schedule."
+      }
+    ],
+    "outcomes": [
+      "Redundancy that has been proven, not just drawn",
+      "Fewer cascading failures from slow dependencies",
+      "On-call engineers who have seen failures before they happen for real",
+      "Runbooks that are known to work"
+    ],
+    "tools": [
+      "AWS Fault Injection Service",
+      "Azure Chaos Studio",
+      "Chaos Mesh",
+      "LitmusChaos",
+      "Toxiproxy",
+      "Gremlin",
+      "k6",
+      "Grafana"
+    ],
+    "engagement": {
+      "typicalDuration": "2 to 4 weeks",
+      "format": "Experiment program with game day"
+    },
+    "faqs": [
+      {
+        "q": "Is chaos testing safe?",
+        "a": "Done properly, yes. We start in non-production, keep blast radius small, define abort conditions and always have a rollback ready."
+      },
+      {
+        "q": "Are we mature enough for this?",
+        "a": "You need basic monitoring first so you can see the effect of an experiment. If that is missing, we start with observability."
+      },
+      {
+        "q": "What is a game day?",
+        "a": "A planned session where your team responds to a simulated failure as if it were real. It tests people and runbooks as well as systems."
+      }
+    ]
+  },
+  {
+    "slug": "data-platform-engineering",
+    "name": "Data Platform Engineering",
+    "category": "Data, AI & Automation",
+    "icon": "layers",
+    "tagline": "Pipelines that run on time and data you can trust.",
+    "summary": "We build and fix data platforms: ingestion, transformation, orchestration and warehouse design, with testing, access control and cost management built in. Analysts get reliable data; security teams get a platform that does not leak it.",
+    "problems": [
+      "Dashboards show different numbers depending on who built them.",
+      "Pipelines fail at night and someone finds out in the morning meeting.",
+      "Everyone has admin access to the warehouse, including sensitive customer data.",
+      "Scripts on one engineer's laptop feed the board report.",
+      "Warehouse costs jumped and nobody knows which queries caused it."
+    ],
+    "deliverables": [
+      "Data platform architecture: sources, ingestion, storage, transformation and serving",
+      "Ingestion pipelines with change data capture where needed",
+      "Transformation models in dbt with tests and documentation",
+      "Orchestration with Airflow, Dagster or a managed equivalent",
+      "Role-based access, column masking and audit logging for sensitive data",
+      "Data quality checks and pipeline alerting",
+      "Warehouse cost and performance review"
+    ],
+    "approach": [
+      {
+        "title": "Map data flows",
+        "body": "We trace where data comes from, who uses it and where it is sensitive."
+      },
+      {
+        "title": "Build on standards",
+        "body": "Version-controlled transformations, tested models and orchestration as code replace ad-hoc scripts."
+      },
+      {
+        "title": "Secure the data",
+        "body": "Access is granted by role, sensitive fields are masked, and queries are logged."
+      },
+      {
+        "title": "Operate",
+        "body": "Failures alert the right owner, and data quality checks stop bad data from spreading."
+      }
+    ],
+    "outcomes": [
+      "One trusted set of numbers across the company",
+      "Pipeline failures caught and fixed before people notice",
+      "Sensitive data protected inside the warehouse",
+      "Warehouse costs that are understood and controlled"
+    ],
+    "tools": [
+      "dbt",
+      "Apache Airflow",
+      "Dagster",
+      "Snowflake",
+      "BigQuery",
+      "Amazon Redshift",
+      "PostgreSQL",
+      "Apache Kafka",
+      "Debezium",
+      "Airbyte"
+    ],
+    "engagement": {
+      "typicalDuration": "4 to 12 weeks",
+      "format": "Build project"
+    },
+    "faqs": [
+      {
+        "q": "Which warehouse should we use?",
+        "a": "It depends on your cloud, data volume and team skills. BigQuery suits Google Cloud users, Redshift suits AWS-heavy teams, and Snowflake works across clouds. We compare based on your workload."
+      },
+      {
+        "q": "Can you fix our existing pipelines instead of rebuilding?",
+        "a": "Yes. We often stabilize what exists first, then migrate pieces as needed."
+      },
+      {
+        "q": "How do you handle personal data?",
+        "a": "We classify it, limit who can see it, mask it in non-production and support deletion requests, in line with GDPR and your other obligations."
+      }
+    ]
+  },
+  {
+    "slug": "llm-application-security",
+    "name": "LLM & AI Application Security",
+    "category": "Data, AI & Automation",
+    "icon": "shield",
+    "tagline": "Ship AI features without handing attackers a new door.",
+    "summary": "We review and test applications built on large language models, agents and retrieval systems against the OWASP Top 10 for LLM Applications. Prompt injection, data leakage through retrieval, over-permissioned tools and runaway costs are the main targets.",
+    "problems": [
+      "A chatbot or agent can read internal documents and nobody has tested what it reveals.",
+      "Your AI agent can call tools and APIs with broad permissions.",
+      "Customer data is sent to model providers and the data handling terms are unclear.",
+      "Prompt injection through uploaded files or web content has not been considered.",
+      "An enterprise customer's security team is asking how your AI features are secured."
+    ],
+    "deliverables": [
+      "AI system threat model covering prompts, retrieval, tools, model providers and outputs",
+      "Testing against the OWASP Top 10 for LLM Applications, including prompt injection and sensitive information disclosure",
+      "Retrieval access review: does the assistant respect each user's document permissions?",
+      "Tool and agent permission review with least-privilege recommendations",
+      "Guardrail and output filtering design",
+      "Logging, monitoring and abuse detection for AI features",
+      "Cost and rate limiting controls against resource abuse"
+    ],
+    "approach": [
+      {
+        "title": "Map the AI system",
+        "body": "We document what data the model can see, what tools it can call and who can talk to it."
+      },
+      {
+        "title": "Threat model",
+        "body": "We apply the OWASP LLM risks and classic application threats to your specific design."
+      },
+      {
+        "title": "Test",
+        "body": "Manual and automated adversarial testing, including direct and indirect prompt injection."
+      },
+      {
+        "title": "Harden",
+        "body": "We help implement permission checks, guardrails, monitoring and limits."
+      }
+    ],
+    "outcomes": [
+      "AI features that respect user permissions",
+      "Agents that can only do what they are meant to do",
+      "Clear answers for customer security reviews about AI",
+      "Monitoring that shows how your AI features are being used and abused"
+    ],
+    "tools": [
+      "promptfoo",
+      "garak",
+      "PyRIT",
+      "Burp Suite Professional",
+      "LangSmith",
+      "OpenTelemetry",
+      "Python"
+    ],
+    "frameworks": [
+      "OWASP Top 10 for LLM Applications",
+      "MITRE ATLAS",
+      "NIST AI RMF 1.0",
+      "ISO/IEC 42001"
+    ],
+    "engagement": {
+      "typicalDuration": "2 to 4 weeks",
+      "format": "Fixed-scope assessment"
+    },
+    "faqs": [
+      {
+        "q": "Can prompt injection be fully prevented?",
+        "a": "Not today. No known technique fully prevents it. The practical defense is to limit what a successful injection can do: least-privilege tools, permission checks outside the model and human approval for sensitive actions."
+      },
+      {
+        "q": "Do you test any model provider?",
+        "a": "We test your application, whichever model it uses, including hosted APIs and self-hosted open-weight models."
+      },
+      {
+        "q": "Does this help with the EU AI Act?",
+        "a": "It supports the security and robustness side. Classification of your system under the Act and legal obligations should be confirmed with counsel."
+      }
+    ]
+  },
+  {
+    "slug": "ai-ml-infrastructure",
+    "name": "AI & ML Infrastructure",
+    "category": "Data, AI & Automation",
+    "icon": "cpu",
+    "tagline": "Run models in production without burning the GPU budget.",
+    "summary": "We build the infrastructure behind AI products: model serving, GPU scheduling, retrieval stores, evaluation pipelines and cost controls on Kubernetes or managed cloud services. Your ML and product teams ship models without becoming infrastructure engineers.",
+    "problems": [
+      "GPU instances run around the clock even when nobody is using them.",
+      "A model works in a notebook but nobody knows how to serve it reliably.",
+      "Latency spikes when traffic grows because inference does not scale.",
+      "Model versions, prompts and evaluation results are not tracked.",
+      "LLM API bills are growing with no breakdown by feature or customer."
+    ],
+    "deliverables": [
+      "AI platform architecture for training, serving and retrieval",
+      "Model serving with autoscaling on Kubernetes or managed endpoints",
+      "GPU node pools with scale-to-zero and scheduling rules",
+      "Vector store and retrieval pipeline setup",
+      "Model and prompt versioning with evaluation pipelines in CI",
+      "Inference observability: latency, token usage and errors",
+      "Cost attribution for GPU and LLM API spend"
+    ],
+    "approach": [
+      {
+        "title": "Understand the workload",
+        "body": "We look at model sizes, traffic patterns and latency needs before choosing hosted APIs, managed endpoints or self-hosting."
+      },
+      {
+        "title": "Build the serving path",
+        "body": "Models are packaged, deployed and scaled like any other service, with health checks and rollouts."
+      },
+      {
+        "title": "Control GPU spend",
+        "body": "Scale-to-zero, right-sized instances and batching keep expensive hardware busy or switched off."
+      },
+      {
+        "title": "Measure quality",
+        "body": "Evaluation runs on every change so model or prompt updates do not silently get worse."
+      }
+    ],
+    "outcomes": [
+      "Models in production with the same rigor as other services",
+      "GPU and API spend tied to features and customers",
+      "Stable latency as usage grows",
+      "Safer model and prompt changes through automatic evaluation"
+    ],
+    "tools": [
+      "Kubernetes",
+      "KServe",
+      "vLLM",
+      "NVIDIA GPU Operator",
+      "Amazon SageMaker",
+      "Azure Machine Learning",
+      "Vertex AI",
+      "MLflow",
+      "pgvector",
+      "Karpenter"
+    ],
+    "engagement": {
+      "typicalDuration": "4 to 10 weeks",
+      "format": "Build project"
+    },
+    "faqs": [
+      {
+        "q": "Should we self-host models or use an API?",
+        "a": "Hosted APIs are fastest to start. Self-hosting can make sense for data control, steady high volume or specific open-weight models. We compare cost and effort with your real traffic."
+      },
+      {
+        "q": "Do you train models?",
+        "a": "Our focus is the infrastructure: pipelines, serving, scaling and cost. We work with your data scientists, who own the modeling."
+      },
+      {
+        "q": "Can you secure the AI platform too?",
+        "a": "Yes. We combine this with our LLM and AI Application Security review so the platform and the application are covered."
+      }
+    ]
+  },
+  {
+    "slug": "ops-automation",
+    "name": "Operations & Workflow Automation",
+    "category": "Data, AI & Automation",
+    "icon": "bolt",
+    "tagline": "Turn repetitive operational work into reliable code.",
+    "summary": "We automate the manual work that eats your engineers' week: access requests, environment setup, certificate renewals, patching, user offboarding, report generation and ticket triage. Each automation is logged, tested and owned.",
+    "problems": [
+      "Engineers spend hours each week on the same manual requests.",
+      "Offboarding a user means touching ten systems by hand.",
+      "Certificates and domains expire because renewals depend on someone remembering.",
+      "Patching is done when there is time, which is rarely.",
+      "Scripts exist, but they live on laptops and break silently."
+    ],
+    "deliverables": [
+      "Automation backlog ranked by hours saved and risk reduced",
+      "Automated workflows with logging, error handling and alerts",
+      "ChatOps commands for common requests in Slack or Teams",
+      "Patch automation with maintenance windows and reporting",
+      "Joiner, mover and leaver automation across your SaaS tools",
+      "Runbooks converted into automated or semi-automated procedures",
+      "Ownership and maintenance guide for every automation"
+    ],
+    "approach": [
+      {
+        "title": "Find the toil",
+        "body": "We review tickets, on-call logs and team interviews to find the most frequent manual tasks."
+      },
+      {
+        "title": "Pick the right tool",
+        "body": "Some tasks need a script, some need a workflow engine, some need a ChatOps command. We match the tool to the task."
+      },
+      {
+        "title": "Build safely",
+        "body": "Automations run with least-privilege credentials, log every action and alert on failure."
+      },
+      {
+        "title": "Hand over",
+        "body": "Each automation has an owner, tests and documentation in your repository."
+      }
+    ],
+    "outcomes": [
+      "Engineers spending time on product work instead of repetitive tasks",
+      "Consistent, logged results for routine operations",
+      "Fewer outages from expired certificates and missed patches",
+      "Faster, complete offboarding"
+    ],
+    "tools": [
+      "Python",
+      "Go",
+      "Ansible",
+      "AWS Systems Manager",
+      "AWS Step Functions",
+      "n8n",
+      "Temporal",
+      "GitHub Actions",
+      "Slack API",
+      "Terraform"
+    ],
+    "engagement": {
+      "typicalDuration": "2 to 6 weeks per automation batch",
+      "format": "Sprint-based delivery"
+    },
+    "faqs": [
+      {
+        "q": "Low-code tools or code?",
+        "a": "Both have a place. Low-code tools like n8n are good for business workflows. Infrastructure and security automation is usually better as tested code in Git."
+      },
+      {
+        "q": "Will automation create new security risks?",
+        "a": "Only if done carelessly. Every automation we build uses scoped credentials, logs its actions and has a clear owner."
+      },
+      {
+        "q": "Can you use AI in these workflows?",
+        "a": "Yes, where it helps, for example to summarize alerts or classify tickets. We keep humans in the loop for decisions with real impact."
+      }
+    ]
+  }
+]

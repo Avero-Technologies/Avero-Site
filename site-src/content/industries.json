@@ -1,0 +1,231 @@
+[
+  {
+    "slug": "saas",
+    "name": "SaaS & B2B Software",
+    "summary": "For SaaS companies, security is part of the sales process. Enterprise buyers send questionnaires, ask for SOC 2 or ISO 27001, and want proof that one tenant cannot see another's data. We help you answer yes and mean it, while keeping release speed high.",
+    "challenges": [
+      "Enterprise deals stalled by security reviews and missing audit reports",
+      "Multi-tenant data isolation that has never been tested",
+      "Fast-growing cloud estates with loose access and no guardrails",
+      "Small teams carrying security, compliance and on-call at once"
+    ],
+    "regulations": [
+      "SOC 2",
+      "ISO/IEC 27001:2022",
+      "GDPR",
+      "CCPA/CPRA"
+    ],
+    "services": [
+      "soc-2-readiness",
+      "iso-27001-readiness",
+      "application-security-testing",
+      "secure-ci-cd-pipelines",
+      "cloud-landing-zone",
+      "site-reliability-engineering"
+    ]
+  },
+  {
+    "slug": "fintech",
+    "name": "Fintech & Payments",
+    "summary": "Fintech platforms carry card data, money movement and regulator attention at the same time. We help you shrink PCI DSS scope, harden cloud environments, and build the operational resilience regulators now expect, with evidence ready for your assessors.",
+    "challenges": [
+      "Cardholder data scope that covers far too many systems",
+      "Regulatory expectations for ICT risk management and resilience testing",
+      "High availability needs where downtime means failed transactions",
+      "Strict audit trails for access to financial data"
+    ],
+    "regulations": [
+      "PCI DSS v4.0.1",
+      "DORA (EU Digital Operational Resilience Act)",
+      "SOC 2",
+      "GDPR",
+      "PSD2",
+      "NYDFS 23 NYCRR Part 500"
+    ],
+    "services": [
+      "pci-dss-readiness",
+      "cloud-landing-zone",
+      "disaster-recovery",
+      "resilience-testing",
+      "cloud-threat-detection",
+      "iam-least-privilege-review",
+      "internal-audit-continuous-compliance"
+    ]
+  },
+  {
+    "slug": "healthcare",
+    "name": "Healthcare & Health Tech",
+    "summary": "Patient data is a prime target and a heavily regulated one. We help healthcare providers and health tech companies protect ePHI in the cloud, complete the HIPAA security risk analysis, and keep clinical systems available.",
+    "challenges": [
+      "ePHI spreading into logs, analytics and backups",
+      "Customers requiring a documented security risk analysis before signing",
+      "Audit trails for every access to patient records",
+      "Ransomware risk to systems that cannot afford downtime"
+    ],
+    "regulations": [
+      "HIPAA Security Rule",
+      "HIPAA Breach Notification Rule",
+      "HITECH Act",
+      "GDPR",
+      "ISO/IEC 27001:2022"
+    ],
+    "services": [
+      "hipaa-security-readiness",
+      "disaster-recovery",
+      "cloud-threat-detection",
+      "iam-least-privilege-review",
+      "incident-response-readiness",
+      "gdpr-technical-readiness"
+    ]
+  },
+  {
+    "slug": "ecommerce",
+    "name": "E-commerce & Retail",
+    "summary": "Online retail lives on peak days. Checkout has to stay fast during the biggest sales, and payment pages have to stay clean of skimming scripts. We load test for your peak, tune scaling and help you meet PCI DSS requirements for payment pages.",
+    "challenges": [
+      "Traffic spikes during sales events and campaigns",
+      "Payment page script monitoring under PCI DSS v4.0.1 requirements 6.4.3 and 11.6.1",
+      "Bot traffic, credential stuffing and account takeover",
+      "Cloud costs that rise with seasonal capacity and never come down"
+    ],
+    "regulations": [
+      "PCI DSS v4.0.1",
+      "GDPR",
+      "CCPA/CPRA"
+    ],
+    "services": [
+      "load-performance-testing",
+      "autoscaling-capacity-planning",
+      "pci-dss-readiness",
+      "application-security-testing",
+      "finops-cost-optimization",
+      "observability"
+    ]
+  },
+  {
+    "slug": "ai-companies",
+    "name": "AI & Machine Learning Companies",
+    "summary": "AI products bring new attack surfaces and new infrastructure costs. We secure LLM features and agents, build serving infrastructure that scales without wasting GPU hours, and help you answer customers asking how their data is handled.",
+    "challenges": [
+      "Prompt injection and data leakage through retrieval and agents",
+      "GPU and model API costs that are hard to predict",
+      "Customer data flowing to third-party model providers",
+      "Emerging AI regulation alongside existing privacy rules"
+    ],
+    "regulations": [
+      "EU AI Act",
+      "GDPR",
+      "SOC 2",
+      "ISO/IEC 42001",
+      "NIST AI RMF 1.0"
+    ],
+    "services": [
+      "llm-application-security",
+      "ai-ml-infrastructure",
+      "data-platform-engineering",
+      "soc-2-readiness",
+      "gdpr-technical-readiness",
+      "threat-modeling"
+    ]
+  },
+  {
+    "slug": "logistics",
+    "name": "Logistics & Supply Chain",
+    "summary": "Logistics platforms connect warehouses, carriers, devices and partners in real time. Outages stop shipments. We build reliable, observable systems, secure partner integrations and prepare you for the security requirements large shippers and regulators ask for.",
+    "challenges": [
+      "Many partner integrations and APIs with uneven security",
+      "Real-time systems where downtime halts physical operations",
+      "Legacy on-premises systems mid-migration to the cloud",
+      "Customer and regulatory pressure for formal security programs"
+    ],
+    "regulations": [
+      "ISO/IEC 27001:2022",
+      "NIS2 Directive",
+      "GDPR",
+      "SOC 2"
+    ],
+    "services": [
+      "cloud-migration",
+      "site-reliability-engineering",
+      "observability",
+      "application-security-testing",
+      "iso-27001-readiness",
+      "ops-automation"
+    ]
+  },
+  {
+    "slug": "edtech",
+    "name": "Education Technology",
+    "summary": "EdTech platforms hold data about students, often children, and face huge usage swings at the start of each term and exam period. We help protect student data, meet school and district security requirements, and keep platforms responsive at peak.",
+    "challenges": [
+      "Student and child data protection obligations",
+      "School and district security questionnaires",
+      "Sharp traffic peaks at term start and exam time",
+      "Small engineering teams with limited security capacity"
+    ],
+    "regulations": [
+      "FERPA",
+      "COPPA",
+      "GDPR",
+      "SOC 2"
+    ],
+    "services": [
+      "gdpr-technical-readiness",
+      "soc-2-readiness",
+      "load-performance-testing",
+      "autoscaling-capacity-planning",
+      "iam-least-privilege-review"
+    ]
+  },
+  {
+    "slug": "media-gaming",
+    "name": "Media, Streaming & Gaming",
+    "summary": "Launches, live events and viral moments create traffic no forecast fully predicts. We engineer platforms that scale for the spike and back down after, keep player and subscriber data secure, and control the cloud spend that comes with large audiences.",
+    "challenges": [
+      "Unpredictable traffic spikes from launches and live events",
+      "Account takeover and fraud targeting players and subscribers",
+      "High cloud and data transfer costs",
+      "Payment and privacy rules across many countries"
+    ],
+    "regulations": [
+      "GDPR",
+      "COPPA",
+      "PCI DSS v4.0.1",
+      "CCPA/CPRA"
+    ],
+    "services": [
+      "autoscaling-capacity-planning",
+      "load-performance-testing",
+      "resilience-testing",
+      "finops-cost-optimization",
+      "kubernetes-platform-engineering",
+      "cloud-threat-detection"
+    ]
+  },
+  {
+    "slug": "enterprise-it",
+    "name": "Enterprise & Regulated Organizations",
+    "summary": "Large organizations run many teams, many clouds and several frameworks at once. We help unify controls across standards, harden multi-account and multi-cloud estates, and build platforms that apply security by default across business units.",
+    "challenges": [
+      "Several compliance frameworks with overlapping, duplicated evidence",
+      "Multi-cloud estates with inconsistent security baselines",
+      "Slow delivery due to manual change and approval processes",
+      "Board-level demand for a clear view of cyber risk"
+    ],
+    "regulations": [
+      "ISO/IEC 27001:2022",
+      "NIST CSF 2.0",
+      "SOX (IT general controls)",
+      "NIS2 Directive",
+      "GDPR"
+    ],
+    "services": [
+      "nist-csf-assessment",
+      "internal-audit-continuous-compliance",
+      "cis-benchmark-hardening",
+      "cloud-landing-zone",
+      "platform-engineering",
+      "cloud-architecture-review"
+    ]
+  }
+]

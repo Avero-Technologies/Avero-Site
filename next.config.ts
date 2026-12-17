@@ -16,11 +16,11 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      `script-src 'self' 'unsafe-inline'${devEval}`,
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      `script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net${devEval}`,
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net",
       "font-src 'self' https://fonts.gstatic.com data:",
       "img-src 'self' data: blob:",
-      "connect-src 'self'",
+      "connect-src 'self' https://cdn.jsdelivr.net",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -47,18 +47,33 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/about/leadership", destination: "/about", permanent: true },
-      { source: "/about/people", destination: "/about", permanent: true },
-      // Data practice retired in favour of design; keep old links and search results alive.
+      // Section hubs live at <section>/index.html; their relative links need that exact path.
+      { source: "/:section(services|solutions|industries|insights)", destination: "/:section/index.html", permanent: false },
+      // Pages retired in the 2026 redesign.
+      { source: "/capabilities/:path*", destination: "/services", permanent: true },
+      { source: "/work/:path*", destination: "/solutions", permanent: true },
+      { source: "/case-studies/:path*", destination: "/solutions", permanent: true },
+      { source: "/engineering", destination: "/about", permanent: true },
+      { source: "/technology", destination: "/services", permanent: true },
+      { source: "/trust", destination: "/security", permanent: true },
+      { source: "/terms", destination: "/privacy", permanent: true },
+      { source: "/cookies", destination: "/privacy", permanent: true },
+      { source: "/about/:path+", destination: "/about", permanent: true },
+      { source: "/careers/:path+", destination: "/careers", permanent: true },
       { source: "/services/data-engineering", destination: "/services", permanent: true },
       { source: "/services/data-platforms", destination: "/services", permanent: true },
-      { source: "/capabilities/data", destination: "/capabilities/design", permanent: true },
-      {
-        source: "/solutions/ai-ready-data-foundations",
-        destination: "/solutions",
-        permanent: true,
-      },
     ];
+  },
+  async rewrites() {
+    // The site is static HTML in public/. Map clean URLs onto those files.
+    return {
+      beforeFiles: [{ source: "/", destination: "/index.html" }],
+      afterFiles: [],
+      fallback: [
+        { source: "/:section(services|solutions|industries|insights)/:slug", destination: "/:section/:slug.html" },
+        { source: "/:page(about|contact|careers|security|privacy)", destination: "/:page.html" },
+      ],
+    };
   },
   async headers() {
     return [

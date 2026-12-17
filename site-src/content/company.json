@@ -1,0 +1,351 @@
+{
+  "name": "Avero Technologies",
+  "tagline": "The engineering behind secure, compliant and reliable systems.",
+  "positioning": "Avero Technologies is a security and infrastructure engineering company that secures and scales cloud platforms and prepares them for SOC 2, ISO/IEC 27001, PCI DSS and other audits. The engineers who find the gaps are the ones who fix them.",
+  "heroEyebrow": "Cybersecurity, compliance and cloud engineering",
+  "heroHeadline": "Protecting and scaling the systems businesses run on.",
+  "heroSub": "Avero secures cloud platforms, gets them ready for the audits your customers ask about, and keeps them fast and available as you grow. Senior engineers do the work, directly in your code, on AWS, Azure and Google Cloud.",
+  "missionStatement": "Our mission is to make the systems businesses depend on secure, compliant and dependable, through engineering rather than paperwork. We judge our work by what changes in your environment, not by the length of the report.",
+  "pillars": [
+    {
+      "title": "Secure",
+      "body": "We find the weaknesses an attacker would use first and close them in code: identity, network, workloads, pipelines and the software supply chain."
+    },
+    {
+      "title": "Comply",
+      "body": "We prepare you for SOC 2, ISO/IEC 27001, PCI DSS, HIPAA and GDPR with working controls and organized evidence. Independent auditors and assessors issue the reports and certificates."
+    },
+    {
+      "title": "Scale",
+      "body": "We design cloud and Kubernetes platforms that handle peak traffic, recover from failure and grow with your business without the bill growing faster."
+    },
+    {
+      "title": "Operate",
+      "body": "We give your team the observability, runbooks and automation to run it all with confidence long after we hand over."
+    }
+  ],
+  "whyAvero": [
+    {
+      "title": "Fixes, not just findings",
+      "body": "Every issue we raise comes with the exact change: a Terraform diff, a policy, a pipeline step or a command. Most of the time, we make the change ourselves."
+    },
+    {
+      "title": "Senior engineers on every engagement",
+      "body": "The founder is involved in every project. You work directly with the people doing the work, not with an account manager."
+    },
+    {
+      "title": "Honest about our role",
+      "body": "We prepare you for audits. CPA firms, certification bodies and QSAs issue the reports and certificates. We will also tell you when you do not need a service, including ours."
+    },
+    {
+      "title": "You own everything we build",
+      "body": "Infrastructure, policies, pipelines and runbooks live in your repositories. When the engagement ends, nothing depends on us."
+    }
+  ],
+  "careersTeaser": {
+    "title": "Build with us",
+    "body": "We are building a team of security, platform and reliability engineers who care about their craft and explain things plainly. If you enjoy hard infrastructure problems and clients around the world, we would like to hear from you."
+  },
+  "globalPresence": {
+    "title": "Based in Islamabad. Working worldwide.",
+    "body": "Our team is based in Islamabad, Pakistan, and works remotely with clients in many time zones. Our hours overlap with Europe, the Middle East and much of Asia, and we hold calls with North American teams in their morning.",
+    "regions": [
+      "North America",
+      "Europe",
+      "Middle East",
+      "Asia"
+    ]
+  },
+  "email": "contact@averotechnologies.com",
+  "location": "Islamabad, Pakistan. Serving clients worldwide.",
+  "founder": {
+    "name": "Abdul Rehman",
+    "title": "Founder & Principal Engineer",
+    "bio": "Abdul Rehman is a Senior DevOps and DevSecOps Engineer. He founded Avero in 2025 to do one thing well: make cloud systems secure, compliant and dependable through engineering, not paperwork. He works on every engagement, from the first scoping call to the final handover, alongside developers and QA engineers who build, test and verify each fix. His focus is where security, platform engineering and compliance meet: cloud security, Kubernetes, CI/CD, infrastructure as code and audit readiness."
+  },
+  "principles": [
+    {
+      "title": "Findings come with fixes",
+      "body": "A report that only lists problems is half the job. Every finding we raise includes the exact change: a Terraform diff, a policy, a pipeline step or a command."
+    },
+    {
+      "title": "Evidence over opinion",
+      "body": "Our recommendations rest on logs, configurations, load tests and access data from your environment. If we cannot show it, we say so."
+    },
+    {
+      "title": "Security that teams accept",
+      "body": "Controls that slow teams down get bypassed. We roll out checks in audit mode first, tune out the noise, and only then enforce them."
+    },
+    {
+      "title": "Everything in code, everything handed over",
+      "body": "Infrastructure, policies, pipelines and runbooks live in your repositories. When we leave, you own all of it and know how it works."
+    },
+    {
+      "title": "Honest about scope",
+      "body": "We prepare you for audits. We are not a CPA firm, certification body or QSA. And we will tell you when you do not need a service, including ours."
+    },
+    {
+      "title": "Senior attention on every job",
+      "body": "The founder is involved in every engagement. You talk to the people doing the work, not an account manager."
+    }
+  ],
+  "process": [
+    {
+      "step": "01",
+      "title": "Scope",
+      "body": "We start with a call with your technical lead to understand the system, the deadline and what success looks like. Scope, access and exclusions are agreed in writing.",
+      "outputs": [
+        "Written scope and statement of work",
+        "Access plan with read-only roles",
+        "Agreed success criteria"
+      ]
+    },
+    {
+      "step": "02",
+      "title": "Assess",
+      "body": "We review your environment with tools and by hand: configurations, identities, pipelines, architecture and controls. Findings are ranked by real risk to your business.",
+      "outputs": [
+        "Findings register",
+        "Architecture and data flow diagrams",
+        "Gap assessment against chosen frameworks"
+      ]
+    },
+    {
+      "step": "03",
+      "title": "Plan",
+      "body": "We turn findings into a sequenced plan your team can deliver alongside product work. Quick wins come first, and every item has an owner.",
+      "outputs": [
+        "30/60/90-day remediation roadmap",
+        "Effort and risk estimates",
+        "Leadership summary"
+      ]
+    },
+    {
+      "step": "04",
+      "title": "Build",
+      "body": "Our engineers implement the fixes in your repositories through pull requests: Terraform modules, policies, pipelines, detections and runbooks. QA engineers verify each change.",
+      "outputs": [
+        "Merged pull requests with infrastructure and policy code",
+        "Runbooks and operating guides",
+        "Test and verification results"
+      ]
+    },
+    {
+      "step": "05",
+      "title": "Verify and hand over",
+      "body": "We re-test what we fixed, collect evidence for your auditors and train your team to run it. Ongoing support is available, but never required.",
+      "outputs": [
+        "Re-test report",
+        "Evidence register",
+        "Handover session and recording"
+      ]
+    }
+  ],
+  "engagementModels": [
+    {
+      "name": "Fixed-scope assessment",
+      "bestFor": "Teams that need a clear, independent view of risk before a deal, audit or funding round.",
+      "body": "A defined review with a fixed price and end date, covering cloud security posture, Kubernetes, application security, compliance gaps or architecture. You get a findings report, the fixes and a walkthrough.",
+      "includes": [
+        "Fixed price and timeline",
+        "Findings register with fixes",
+        "Executive summary",
+        "Live walkthrough",
+        "Re-test of critical findings"
+      ]
+    },
+    {
+      "name": "Implementation project",
+      "bestFor": "Teams that know what needs to be built and want experienced engineers to build it.",
+      "body": "We deliver a defined outcome, such as a landing zone, secure pipelines, SOC 2 readiness, a Kubernetes platform or a tested DR plan. The work lands as pull requests in your repositories.",
+      "includes": [
+        "Milestone-based plan",
+        "Code in your repositories",
+        "QA verification",
+        "Documentation and runbooks",
+        "Handover training"
+      ]
+    },
+    {
+      "name": "Embedded engineering",
+      "bestFor": "Companies without a dedicated platform or security team, or teams that need extra senior capacity.",
+      "body": "Avero engineers join your team for an agreed number of days each month. They work in your tools, standups and backlog on security, platform and reliability work.",
+      "includes": [
+        "Reserved monthly capacity",
+        "Named engineers",
+        "Participation in your rituals and tools",
+        "Monthly progress summary"
+      ]
+    },
+    {
+      "name": "Fractional security and DevOps lead",
+      "bestFor": "Startups and scale-ups that need senior security and platform leadership without a full-time hire.",
+      "body": "Ongoing ownership of your security and infrastructure roadmap. We answer security questionnaires, keep compliance on track, review architecture and guide your engineers.",
+      "includes": [
+        "Security and platform roadmap ownership",
+        "Customer security questionnaire support",
+        "Audit coordination",
+        "Architecture and design reviews",
+        "Regular leadership check-ins"
+      ]
+    }
+  ],
+  "capabilityFacts": [
+    {
+      "value": "2025",
+      "label": "founded in Islamabad, Pakistan"
+    },
+    {
+      "value": "10",
+      "label": "engineers, developers and QA on the team"
+    },
+    {
+      "value": "36",
+      "label": "services across security, platform, compliance and reliability"
+    },
+    {
+      "value": "7",
+      "label": "compliance frameworks with dedicated readiness services"
+    },
+    {
+      "value": "3",
+      "label": "major clouds: AWS, Azure and Google Cloud"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Are you an audit firm? Can you issue a SOC 2 report or ISO 27001 certificate?",
+      "a": "No. Licensed CPA firms issue SOC 2 reports, accredited certification bodies issue ISO/IEC 27001 certificates, and Qualified Security Assessors issue PCI DSS Reports on Compliance. We do the engineering and preparation work, run internal audits and technical assessments, and support you during the external audit."
+    },
+    {
+      "q": "Where are you based and which time zones do you cover?",
+      "a": "We are based in Islamabad, Pakistan, and work with clients worldwide. Our working hours overlap with Europe, the Middle East and much of Asia, and we schedule calls with North American teams in their morning."
+    },
+    {
+      "q": "What access do you need to our cloud?",
+      "a": "For assessments, a read-only role that you create and can revoke at any time. For implementation, we work through pull requests in your repositories and use scoped, time-limited access where direct changes are needed. We never ask for root or owner credentials."
+    },
+    {
+      "q": "How do you handle confidentiality?",
+      "a": "We sign an NDA before scoping, keep client data in your systems where possible, use least-privilege access and remove our access when the engagement ends. Findings are shared only with the people you name."
+    },
+    {
+      "q": "Do you work with startups or only larger companies?",
+      "a": "Both. Many of our engagements are with startups preparing for their first enterprise customers or their first SOC 2 audit. We size the scope to your company and avoid recommending tools you do not need."
+    },
+    {
+      "q": "Which clouds and tools do you support?",
+      "a": "AWS, Azure and Google Cloud, plus Kubernetes on EKS, AKS and GKE. We work with the tools you already use, such as Terraform, GitHub Actions, GitLab CI, Datadog or Vault, rather than forcing a new stack on you."
+    },
+    {
+      "q": "Can you help us answer customer security questionnaires?",
+      "a": "Yes. We help you answer questionnaires and security reviews accurately. Where the honest answer today is \"no\", we help you close the gap so the answer changes."
+    },
+    {
+      "q": "How is pricing structured?",
+      "a": "Assessments and implementation projects are fixed-price against an agreed scope. Embedded engineering and fractional leadership are monthly retainers. You receive a written estimate after the scoping call."
+    },
+    {
+      "q": "What happens after the engagement ends?",
+      "a": "You keep all code, documentation and runbooks in your own repositories. We run a handover session, and you can choose optional ongoing support. Nothing depends on us staying."
+    },
+    {
+      "q": "How quickly can you start?",
+      "a": "Usually within one to two weeks of agreeing on scope. If the need is urgent, such as a blocked deal or an upcoming audit date, tell us the deadline on the first call."
+    }
+  ],
+  "frameworks": [
+    "SOC 2 (AICPA Trust Services Criteria)",
+    "ISO/IEC 27001:2022",
+    "ISO/IEC 27002:2022",
+    "PCI DSS v4.0.1",
+    "HIPAA Security Rule",
+    "GDPR",
+    "CIS Benchmarks",
+    "CIS Controls v8.1",
+    "NIST CSF 2.0",
+    "NIST SP 800-53 Rev. 5",
+    "NIST SSDF (SP 800-218)",
+    "OWASP Top 10",
+    "OWASP API Security Top 10",
+    "OWASP ASVS",
+    "OWASP Top 10 for LLM Applications",
+    "SLSA",
+    "MITRE ATT&CK",
+    "AWS Well-Architected Framework",
+    "Azure Well-Architected Framework",
+    "Google Cloud Architecture Framework",
+    "NSA/CISA Kubernetes Hardening Guidance"
+  ],
+  "technologies": [
+    "AWS",
+    "Microsoft Azure",
+    "Google Cloud",
+    "Kubernetes",
+    "Amazon EKS",
+    "Azure AKS",
+    "Google GKE",
+    "Docker",
+    "Terraform",
+    "OpenTofu",
+    "Terragrunt",
+    "Pulumi",
+    "Ansible",
+    "Packer",
+    "Helm",
+    "Kustomize",
+    "Crossplane",
+    "GitHub Actions",
+    "GitLab CI",
+    "Azure DevOps",
+    "Jenkins",
+    "Argo CD",
+    "Flux",
+    "Argo Rollouts",
+    "Prometheus",
+    "Grafana",
+    "Grafana Loki",
+    "Grafana Tempo",
+    "OpenTelemetry",
+    "Datadog",
+    "Elastic",
+    "HashiCorp Vault",
+    "AWS KMS",
+    "External Secrets Operator",
+    "Kyverno",
+    "OPA Gatekeeper",
+    "Falco",
+    "Cilium",
+    "Karpenter",
+    "KEDA",
+    "Trivy",
+    "Semgrep",
+    "CodeQL",
+    "Gitleaks",
+    "Checkov",
+    "Prowler",
+    "kube-bench",
+    "Sigstore Cosign",
+    "Syft",
+    "Grype",
+    "Burp Suite",
+    "ZAP",
+    "k6",
+    "Locust",
+    "Velero",
+    "AWS Backup",
+    "Amazon GuardDuty",
+    "AWS Security Hub",
+    "Microsoft Defender for Cloud",
+    "Microsoft Sentinel",
+    "Wazuh",
+    "PostgreSQL",
+    "Apache Kafka",
+    "Apache Airflow",
+    "dbt",
+    "Python",
+    "Go"
+  ],
+  "founded": 2025,
+  "teamSize": 10
+}
