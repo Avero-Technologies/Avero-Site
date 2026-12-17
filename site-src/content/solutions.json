@@ -1,0 +1,785 @@
+[
+  {
+    "slug": "soc-2-readiness-sprint",
+    "name": "SOC 2 Readiness Sprint",
+    "audience": "B2B SaaS startups and scale-ups whose enterprise deals depend on a SOC 2 report",
+    "tagline": "From \"we are working on it\" to audit-ready.",
+    "challenge": "Your sales team keeps hearing the same question: do you have a SOC 2 report? Without one, deals stall in procurement for months. The controls are partly there, but nobody owns them, the evidence is scattered, and the compliance platform you bought shows a wall of failing checks. Engineers are busy shipping product and see the whole thing as paperwork.",
+    "approach": "We scope the audit tightly, close the technical gaps directly in your cloud and tooling, and write policies that describe how you actually work. Evidence is collected automatically wherever possible. By the end, every control has an owner, every criterion has evidence, and a mock audit has tested both. You then engage a licensed CPA firm for the audit itself, and we support you through it.",
+    "includes": [
+      "Scope and Trust Services Criteria selection",
+      "Gap assessment and control matrix",
+      "SSO, MFA and least-privilege access implemented",
+      "Logging, vulnerability management and change management controls",
+      "Policy set tailored to your company",
+      "Automated evidence collection and evidence register",
+      "Mock audit and auditor selection support"
+    ],
+    "services": [
+      "soc-2-readiness",
+      "iam-least-privilege-review",
+      "cloud-security-posture-assessment",
+      "secure-ci-cd-pipelines",
+      "cloud-threat-detection",
+      "internal-audit-continuous-compliance"
+    ],
+    "timeline": [
+      {
+        "phase": "Scope and gap assessment",
+        "duration": "Weeks 1 to 2",
+        "body": "Agree on the systems and criteria in scope, then test current controls against each criterion."
+      },
+      {
+        "phase": "Build controls",
+        "duration": "Weeks 3 to 8",
+        "body": "Implement technical controls, write policies and connect evidence sources."
+      },
+      {
+        "phase": "Mock audit",
+        "duration": "Weeks 9 to 10",
+        "body": "Walk through every control with owners and fix any evidence gaps."
+      },
+      {
+        "phase": "Audit support",
+        "duration": "During the audit window",
+        "body": "Help answer auditor requests and resolve findings quickly."
+      }
+    ],
+    "outcomes": [
+      "A clear, credible answer for enterprise security reviews",
+      "Controls that improve real security, not just pass a test",
+      "Evidence that is ready instead of gathered in a rush",
+      "A foundation for Type II and other frameworks"
+    ]
+  },
+  {
+    "slug": "iso-27001-certification-readiness",
+    "name": "ISO 27001 Certification Readiness",
+    "audience": "Companies selling to European, Middle Eastern or Asian enterprises that require ISO/IEC 27001:2022",
+    "tagline": "An ISMS your team can actually run.",
+    "challenge": "International buyers ask for an ISO/IEC 27001 certificate, and a SOC 2 report alone is not always accepted. Building an information security management system from scratch looks heavy: risk assessments, a Statement of Applicability, dozens of policies and an internal audit, all while keeping the product moving.",
+    "approach": "We build an ISMS sized for your company. A practical risk assessment drives which of the 93 Annex A controls apply. Our engineers implement the technical controls in your environment, and we write procedures your team will follow. An independent internal audit and management review prepare you for Stage 1 and Stage 2 with your chosen certification body.",
+    "includes": [
+      "ISMS scope and context",
+      "Risk assessment and treatment plan",
+      "Statement of Applicability for all 93 Annex A controls",
+      "Technical control implementation",
+      "Policies and procedures",
+      "Internal audit and management review",
+      "Certification audit support"
+    ],
+    "services": [
+      "iso-27001-readiness",
+      "cis-benchmark-hardening",
+      "iam-least-privilege-review",
+      "cloud-threat-detection",
+      "incident-response-readiness",
+      "internal-audit-continuous-compliance"
+    ],
+    "timeline": [
+      {
+        "phase": "Scope and risk",
+        "duration": "Weeks 1 to 4",
+        "body": "Define the ISMS scope, run the risk assessment and draft the Statement of Applicability."
+      },
+      {
+        "phase": "Implement controls",
+        "duration": "Weeks 5 to 14",
+        "body": "Build technical controls, write procedures and start operating the ISMS."
+      },
+      {
+        "phase": "Internal audit",
+        "duration": "Weeks 15 to 17",
+        "body": "Independent internal audit, corrective actions and management review."
+      },
+      {
+        "phase": "Certification support",
+        "duration": "Stage 1 and Stage 2",
+        "body": "Support during external audits and closure of any nonconformities."
+      }
+    ],
+    "outcomes": [
+      "Readiness for certification audits",
+      "A management system that continues after certification",
+      "Controls chosen by real risk",
+      "One control set that also supports SOC 2"
+    ]
+  },
+  {
+    "slug": "pci-dss-scope-reduction",
+    "name": "PCI DSS Scope Reduction & Readiness",
+    "audience": "E-commerce businesses, payment platforms and SaaS companies that store, process or transmit card data",
+    "tagline": "Fewer systems in scope means fewer controls to run.",
+    "challenge": "Your PCI DSS scope covers far more systems than it should, because the cardholder data environment was never separated from everything else. Every year the assessment gets more expensive, the same findings come back, and the v4.0 requirements that became mandatory in March 2025 add more work, including monitoring of payment page scripts.",
+    "approach": "We start by shrinking scope: tokenization, hosted payment fields and network segmentation move as many systems out of scope as possible. Then we close the gaps across the 12 requirements for what remains, organize evidence by requirement and prepare you for your QSA or self-assessment questionnaire.",
+    "includes": [
+      "Cardholder data flow mapping",
+      "Scope reduction design",
+      "Account and network segmentation",
+      "Gap assessment across all 12 requirements",
+      "Payment page script controls for requirements 6.4.3 and 11.6.1",
+      "Logging and vulnerability management",
+      "Evidence pack for your QSA or SAQ"
+    ],
+    "services": [
+      "pci-dss-readiness",
+      "cloud-landing-zone",
+      "cloud-security-posture-assessment",
+      "cloud-threat-detection",
+      "application-security-testing",
+      "secrets-management"
+    ],
+    "timeline": [
+      {
+        "phase": "Map and reduce scope",
+        "duration": "Weeks 1 to 3",
+        "body": "Trace card data and design the changes that remove systems from scope."
+      },
+      {
+        "phase": "Segment and harden",
+        "duration": "Weeks 4 to 9",
+        "body": "Build segmentation and implement controls in the remaining scope."
+      },
+      {
+        "phase": "Evidence and pre-assessment",
+        "duration": "Weeks 10 to 12",
+        "body": "Organize evidence, test segmentation and run a pre-assessment walkthrough."
+      }
+    ],
+    "outcomes": [
+      "A smaller, clearly documented cardholder data environment",
+      "Readiness for all current v4.0.1 requirements",
+      "A smoother QSA assessment",
+      "Payment pages protected against skimming scripts"
+    ]
+  },
+  {
+    "slug": "hipaa-ready-cloud",
+    "name": "HIPAA-Ready Cloud Platform",
+    "audience": "Health tech companies, digital health startups and vendors handling ePHI for US healthcare customers",
+    "tagline": "Patient data protected by design and documented for review.",
+    "challenge": "Hospitals and payers will not sign until you show a security risk analysis and working safeguards. Your product is on a HIPAA-eligible cloud with a BAA in place, but that only covers the provider's side. ePHI has spread into logs, analytics and backups, and access to patient records is not fully audited.",
+    "approach": "We find every place ePHI lives, remove it where it does not belong, and build the technical safeguards the Security Rule expects: access control, audit controls, integrity, transmission security and encryption. A documented risk analysis, policies and breach procedures complete the package.",
+    "includes": [
+      "ePHI data flow map",
+      "Security risk analysis",
+      "Account structure separating ePHI workloads",
+      "Encryption, access control and audit logging",
+      "Backup and disaster recovery with tested restores",
+      "Policies and breach response procedure",
+      "Vendor and BAA inventory"
+    ],
+    "services": [
+      "hipaa-security-readiness",
+      "cloud-landing-zone",
+      "iam-least-privilege-review",
+      "cloud-threat-detection",
+      "disaster-recovery",
+      "incident-response-readiness"
+    ],
+    "timeline": [
+      {
+        "phase": "Discover ePHI",
+        "duration": "Weeks 1 to 2",
+        "body": "Map patient data across systems, vendors and backups."
+      },
+      {
+        "phase": "Risk analysis",
+        "duration": "Weeks 3 to 4",
+        "body": "Document threats, vulnerabilities and risk levels for each system."
+      },
+      {
+        "phase": "Implement safeguards",
+        "duration": "Weeks 5 to 10",
+        "body": "Build technical controls and write administrative procedures."
+      },
+      {
+        "phase": "Review and hand over",
+        "duration": "Weeks 11 to 12",
+        "body": "Verify controls, finalize documentation and train your team."
+      }
+    ],
+    "outcomes": [
+      "A documented risk analysis ready for customer review",
+      "Clear knowledge of where patient data lives",
+      "Audit trails for every access to ePHI",
+      "Tested recovery for clinical and patient-facing systems"
+    ]
+  },
+  {
+    "slug": "secure-cloud-foundation",
+    "name": "Secure Cloud Foundation",
+    "audience": "Teams that started fast in one cloud account and now need a proper foundation before they grow",
+    "tagline": "The foundation you should have started with.",
+    "challenge": "Production, staging and experiments share one account. Half the team has admin access. Audit logs are not centralized, networks were designed for one app, and every new project is set up by hand. Every compliance conversation makes it obvious that the foundation will have to change sooner or later.",
+    "approach": "We design and build a multi-account landing zone in code, with central identity, organization-wide logging, network design and guardrails. Then we move your existing workloads into it in planned waves, harden access and turn on detection. New accounts are created through a pull request and are secure from the start.",
+    "includes": [
+      "Multi-account or subscription structure",
+      "SSO with least-privilege permission sets",
+      "Central, tamper-resistant audit logging",
+      "Network design with controlled egress",
+      "Preventive guardrails as code",
+      "Infrastructure as code for everything built",
+      "Account vending process"
+    ],
+    "services": [
+      "cloud-landing-zone",
+      "iam-least-privilege-review",
+      "infrastructure-as-code",
+      "cloud-threat-detection",
+      "cis-benchmark-hardening",
+      "cloud-architecture-review"
+    ],
+    "timeline": [
+      {
+        "phase": "Design",
+        "duration": "Weeks 1 to 2",
+        "body": "Agree on account structure, identity, network and guardrails."
+      },
+      {
+        "phase": "Build",
+        "duration": "Weeks 3 to 5",
+        "body": "Create the landing zone in code and turn on logging and detection."
+      },
+      {
+        "phase": "Migrate workloads",
+        "duration": "Weeks 6 to 9",
+        "body": "Move workloads in waves with rollback plans."
+      }
+    ],
+    "outcomes": [
+      "Production clearly separated from everything else",
+      "A smaller compliance scope",
+      "Guardrails that prevent the worst mistakes",
+      "A foundation that grows with new teams"
+    ]
+  },
+  {
+    "slug": "kubernetes-production-readiness",
+    "name": "Kubernetes Production Readiness",
+    "audience": "Engineering teams running or moving critical workloads to EKS, AKS or GKE",
+    "tagline": "Clusters your whole team can secure, observe and upgrade.",
+    "challenge": "Your clusters work, but nobody would call them production-ready. Workloads run as root, RBAC is wide open, there are no network policies, upgrades are overdue and monitoring stops at node CPU. One engineer understands the setup and everyone else avoids touching it.",
+    "approach": "We assess each cluster against the CIS Kubernetes Benchmark and the NSA/CISA hardening guidance, rebuild what needs it in code, and roll out security policies in audit mode before enforcing them. Autoscaling, observability and an upgrade process are added so the platform can be run by the whole team.",
+    "includes": [
+      "Cluster security assessment",
+      "Clusters and add-ons in Terraform and GitOps",
+      "RBAC, Pod Security Standards and network policies",
+      "Admission policies and image signature checks",
+      "Runtime detection with Falco",
+      "Autoscaling and observability",
+      "Upgrade runbook and team training"
+    ],
+    "services": [
+      "kubernetes-security",
+      "kubernetes-platform-engineering",
+      "software-supply-chain-security",
+      "observability",
+      "autoscaling-capacity-planning",
+      "secrets-management"
+    ],
+    "timeline": [
+      {
+        "phase": "Assess",
+        "duration": "Weeks 1 to 2",
+        "body": "Benchmark scans, manual RBAC and workload review, and a ranked findings list."
+      },
+      {
+        "phase": "Rebuild and harden",
+        "duration": "Weeks 3 to 6",
+        "body": "Codify clusters, apply policies in audit mode and fix workloads."
+      },
+      {
+        "phase": "Enforce and hand over",
+        "duration": "Weeks 7 to 8",
+        "body": "Switch policies to enforce, run an upgrade together and hand over runbooks."
+      }
+    ],
+    "outcomes": [
+      "Compromised containers stay contained",
+      "Clusters rebuilt from code",
+      "Routine, planned upgrades",
+      "Platform knowledge shared across the team"
+    ]
+  },
+  {
+    "slug": "devsecops-pipeline-rollout",
+    "name": "Security in Every Pull Request",
+    "audience": "Engineering organizations that want security checks developers will actually use",
+    "tagline": "Catch vulnerabilities before merge, not after a pentest.",
+    "challenge": "Security happens once a year in a penetration test, long after the code shipped. A previous scanner rollout drowned developers in false positives, so they ignored it. Meanwhile, CI runners hold powerful cloud credentials and third-party actions run unpinned.",
+    "approach": "We harden the pipeline first, then add code, dependency, secret, container and IaC scanning in report-only mode. Rules are tuned on your real code until findings are worth reading. Only then do selected checks block merges. Signed builds and SBOMs give you proof of what you shipped.",
+    "includes": [
+      "Pipeline threat model and hardening",
+      "OIDC short-lived credentials in CI",
+      "SAST, SCA, secret, container and IaC scanning",
+      "Tuned rules and triage process",
+      "SBOMs and image signing",
+      "Secret exposure scan and rotation",
+      "Developer guide and training session"
+    ],
+    "services": [
+      "secure-ci-cd-pipelines",
+      "software-supply-chain-security",
+      "secrets-management",
+      "threat-modeling",
+      "application-security-testing",
+      "ci-cd-engineering"
+    ],
+    "timeline": [
+      {
+        "phase": "Harden the pipeline",
+        "duration": "Weeks 1 to 2",
+        "body": "Remove static keys, pin dependencies and lock down runner permissions."
+      },
+      {
+        "phase": "Add checks in report mode",
+        "duration": "Weeks 3 to 4",
+        "body": "Run scanners on every pull request and tune out noise."
+      },
+      {
+        "phase": "Enforce and hand over",
+        "duration": "Weeks 5 to 6",
+        "body": "Turn on blocking for agreed checks and train developers."
+      }
+    ],
+    "outcomes": [
+      "Vulnerabilities fixed before they reach production",
+      "Developers who trust the checks",
+      "No long-lived cloud keys in CI",
+      "Proof of what was built and shipped"
+    ]
+  },
+  {
+    "slug": "peak-traffic-readiness",
+    "name": "Peak Traffic Readiness",
+    "audience": "Product and engineering leaders facing a launch, campaign, seasonal peak or big new customer",
+    "tagline": "Know the system will hold before the traffic arrives.",
+    "challenge": "A big date is on the calendar. Marketing is planning for a spike, and engineering is privately worried. The last surge caused an outage nobody fully explained. Autoscaling is configured but untested, the database is an unknown, and dashboards would not show the problem until customers did.",
+    "approach": "We model your expected peak from real traffic and business forecasts, then load test a production-like environment until it breaks. Bottlenecks are found with traces and database metrics and fixed in order of impact. Autoscaling is tuned and proven, SLO alerts go live, and your team gets a launch-day runbook.",
+    "includes": [
+      "Workload model of the expected peak",
+      "k6 load, stress, spike and soak tests",
+      "Bottleneck analysis and fix list",
+      "Autoscaling tuning and verification",
+      "SLO dashboards and burn-rate alerts",
+      "Launch-day runbook and on-call plan",
+      "Re-test report after fixes"
+    ],
+    "services": [
+      "load-performance-testing",
+      "autoscaling-capacity-planning",
+      "observability",
+      "site-reliability-engineering",
+      "resilience-testing"
+    ],
+    "timeline": [
+      {
+        "phase": "Model and baseline",
+        "duration": "Week 1",
+        "body": "Build the traffic model, scripts and a baseline test."
+      },
+      {
+        "phase": "Test and find limits",
+        "duration": "Weeks 2 to 3",
+        "body": "Run load, stress and spike tests and trace each bottleneck."
+      },
+      {
+        "phase": "Fix and prove",
+        "duration": "Weeks 3 to 5",
+        "body": "Apply fixes, tune scaling and re-test to the target."
+      }
+    ],
+    "outcomes": [
+      "A known, tested capacity limit",
+      "Bottlenecks fixed before the big day",
+      "Scaling that reacts fast enough",
+      "A team with a plan for launch day"
+    ]
+  },
+  {
+    "slug": "tested-disaster-recovery",
+    "name": "Tested Disaster Recovery",
+    "audience": "Companies whose customers, insurers or auditors ask for proof of recovery capability",
+    "tagline": "Recovery times you have measured, not guessed.",
+    "challenge": "Backups run every night, but nobody has restored one end to end. They sit in the same account as production. If a region failed or ransomware hit, recovery would be improvised under pressure, and nobody has agreed with the business how much downtime or data loss is acceptable.",
+    "approach": "We agree on RTO and RPO targets with the business, design recovery per system tier, and build immutable, isolated backups and infrastructure recovery in code. Then we run a real recovery exercise, measure it, fix what slowed it down and document the result as evidence.",
+    "includes": [
+      "Business impact analysis with RTO and RPO",
+      "DR strategy per system tier",
+      "Immutable, cross-account backups",
+      "Infrastructure rebuild from code",
+      "DR runbook with named roles",
+      "Recovery exercise with measured results",
+      "Ongoing restore test schedule"
+    ],
+    "services": [
+      "disaster-recovery",
+      "infrastructure-as-code",
+      "resilience-testing",
+      "incident-response-readiness",
+      "observability"
+    ],
+    "timeline": [
+      {
+        "phase": "Agree on targets",
+        "duration": "Week 1",
+        "body": "Business impact analysis and RTO/RPO sign-off."
+      },
+      {
+        "phase": "Build",
+        "duration": "Weeks 2 to 4",
+        "body": "Backups, isolation and recovery automation in code."
+      },
+      {
+        "phase": "Exercise",
+        "duration": "Weeks 5 to 6",
+        "body": "Run the recovery, measure it, fix gaps and document."
+      }
+    ],
+    "outcomes": [
+      "Recovery targets the business has signed off and seen tested",
+      "Backups that ransomware cannot delete",
+      "A team that has practiced recovery",
+      "DR evidence for customers and auditors"
+    ]
+  },
+  {
+    "slug": "cloud-cost-reset",
+    "name": "Cloud Cost Reset",
+    "audience": "CTOs and finance leads whose cloud bill is growing faster than the business",
+    "tagline": "A cloud bill you understand, and a smaller one.",
+    "challenge": "The cloud bill grows every month. Nobody can split it by team or product, development environments run all weekend, old snapshots pile up and commitments were bought once and forgotten. Finance asks engineering for answers that engineering does not have.",
+    "approach": "We build cost visibility first, then remove waste with owner sign-off, right-size using real utilization data and plan commitments for the steady baseline. Tagging is enforced in code, budgets and anomaly alerts go live, and cost estimates appear in pull requests so new waste is caught early.",
+    "includes": [
+      "Cost breakdown by team, product and environment",
+      "Waste removal with owner approval",
+      "Right-sizing with risk notes",
+      "Commitment and discount plan",
+      "Tagging enforced in IaC",
+      "Budgets, anomaly alerts and monthly report",
+      "Kubernetes cost allocation where relevant"
+    ],
+    "services": [
+      "finops-cost-optimization",
+      "autoscaling-capacity-planning",
+      "infrastructure-as-code",
+      "cloud-architecture-review",
+      "observability"
+    ],
+    "timeline": [
+      {
+        "phase": "Visibility",
+        "duration": "Week 1",
+        "body": "Cost reports, tags and a breakdown everyone can read."
+      },
+      {
+        "phase": "Remove waste",
+        "duration": "Weeks 2 to 3",
+        "body": "Delete idle resources and schedule non-production environments."
+      },
+      {
+        "phase": "Right-size and govern",
+        "duration": "Weeks 4 to 6",
+        "body": "Resize, plan commitments and put guardrails in place."
+      }
+    ],
+    "outcomes": [
+      "Spend tied to owners who can act on it",
+      "Waste removed without production risk",
+      "Early warning when spending changes",
+      "Engineering and finance working from the same numbers"
+    ]
+  },
+  {
+    "slug": "secure-cloud-migration",
+    "name": "Secure Cloud Migration",
+    "audience": "Organizations moving from on-premises, colocation or another cloud under a real deadline",
+    "tagline": "Arrive in the cloud secure, right-sized and on time.",
+    "challenge": "A data center contract is ending or a cloud switch has been decided. Earlier attempts stalled once the easy servers moved. The database is large, dependencies are poorly mapped, and moving everything as-is would bring old security problems along and cost more than expected.",
+    "approach": "We build the target landing zone first, so every workload lands in a secure, governed environment. Discovery maps dependencies, waves are planned by risk, and every cutover is rehearsed with rollback. After migration, we right-size and review security posture so the new environment starts clean.",
+    "includes": [
+      "Discovery and dependency mapping",
+      "Migration strategy per workload",
+      "Secure landing zone",
+      "Wave plan with rollback criteria",
+      "Data replication and rehearsed cutovers",
+      "Post-migration security review",
+      "Post-migration right-sizing"
+    ],
+    "services": [
+      "cloud-migration",
+      "cloud-landing-zone",
+      "infrastructure-as-code",
+      "cloud-security-posture-assessment",
+      "finops-cost-optimization",
+      "disaster-recovery"
+    ],
+    "timeline": [
+      {
+        "phase": "Discover and plan",
+        "duration": "Weeks 1 to 3",
+        "body": "Map applications, choose strategies and plan waves."
+      },
+      {
+        "phase": "Foundation",
+        "duration": "Weeks 3 to 6",
+        "body": "Build the landing zone and connectivity."
+      },
+      {
+        "phase": "Migrate in waves",
+        "duration": "Weeks 6 to 16",
+        "body": "Rehearse and run each cutover with rollback ready."
+      },
+      {
+        "phase": "Optimize",
+        "duration": "Weeks 16 to 20",
+        "body": "Right-size, review security and close out."
+      }
+    ],
+    "outcomes": [
+      "A migration that finishes",
+      "Short, planned downtime windows",
+      "Security controls in place from day one",
+      "Costs matched to real usage"
+    ]
+  },
+  {
+    "slug": "technical-due-diligence",
+    "name": "Security & Infrastructure Due Diligence",
+    "audience": "Investors, acquirers and companies preparing for a funding round or acquisition",
+    "tagline": "An independent technical view before money changes hands.",
+    "challenge": "A funding round or acquisition is moving fast and the technical questions are hard to answer from the outside. How exposed is the cloud estate? Could the platform handle growth? Is the compliance story real? Is there hidden debt that will cost money in the first year?",
+    "approach": "We run a time-boxed review of cloud security, architecture, delivery practices and compliance posture using read-only access and interviews with the engineering team. Findings are rated by risk and estimated remediation effort, and presented in a report written for both investors and engineers.",
+    "includes": [
+      "Cloud security posture review",
+      "Architecture and scalability review",
+      "CI/CD and delivery practice review",
+      "Compliance readiness check",
+      "Risk-rated findings with remediation effort",
+      "Investor-ready summary report",
+      "Readout session"
+    ],
+    "services": [
+      "cloud-security-posture-assessment",
+      "cloud-architecture-review",
+      "nist-csf-assessment",
+      "ci-cd-engineering",
+      "iam-least-privilege-review"
+    ],
+    "timeline": [
+      {
+        "phase": "Kick-off and access",
+        "duration": "Days 1 to 2",
+        "body": "Agree on scope, set up read-only access and schedule interviews."
+      },
+      {
+        "phase": "Review",
+        "duration": "Days 3 to 10",
+        "body": "Automated and manual review of cloud, code delivery and controls."
+      },
+      {
+        "phase": "Report and readout",
+        "duration": "Days 11 to 15",
+        "body": "Risk-rated report and a session with decision-makers."
+      }
+    ],
+    "outcomes": [
+      "An independent, evidence-based view of technical risk",
+      "Remediation costs understood before the deal closes",
+      "A clear post-deal improvement plan",
+      "Better-informed negotiation"
+    ]
+  },
+  {
+    "slug": "incident-ready-in-30-days",
+    "name": "Incident Readiness Program",
+    "audience": "Companies with no tested incident process, or one that has never been used",
+    "tagline": "Detection, playbooks and practice, in one month.",
+    "challenge": "If an access key leaked today, nobody is sure of the first five steps. Logs might not exist where needed, forensic access is not set up, alerts go to an inbox, and nobody has mapped notification deadlines under GDPR, HIPAA or customer contracts. The plan, if there is one, has never been tested.",
+    "approach": "We close the logging and detection gaps, write playbooks for the incidents most likely in your cloud, set up forensic access in advance and map notification duties. The program ends with a realistic tabletop exercise with engineers and leadership, and a written report on what to improve.",
+    "includes": [
+      "Logging and detection gap fixes",
+      "Incident response plan and severity levels",
+      "Cloud-specific playbooks",
+      "Forensic role and investigation account",
+      "Notification obligations matrix",
+      "Communication templates",
+      "Tabletop exercise and after-action report"
+    ],
+    "services": [
+      "incident-response-readiness",
+      "cloud-threat-detection",
+      "observability",
+      "site-reliability-engineering",
+      "disaster-recovery"
+    ],
+    "timeline": [
+      {
+        "phase": "Review",
+        "duration": "Week 1",
+        "body": "Assess current plans, logs, alerting and contracts."
+      },
+      {
+        "phase": "Build",
+        "duration": "Weeks 2 to 3",
+        "body": "Fix detection gaps, write playbooks and set up forensic access."
+      },
+      {
+        "phase": "Practice",
+        "duration": "Week 4",
+        "body": "Tabletop exercise and after-action report."
+      }
+    ],
+    "outcomes": [
+      "A team that knows its first moves",
+      "Evidence preserved during incidents",
+      "Notification decisions made on time",
+      "A tested process customers and auditors can review"
+    ]
+  },
+  {
+    "slug": "developer-platform-starter",
+    "name": "Developer Platform Starter",
+    "audience": "Growing engineering organizations where the DevOps team has become a ticket queue",
+    "tagline": "Self-service delivery with security built in.",
+    "challenge": "Starting a new service takes weeks of tickets. Every team has its own pipeline and setup, so on-call is guesswork and security standards are applied unevenly. The DevOps team spends its days on requests instead of improvements.",
+    "approach": "We interview developers, pick the most common service type and build one complete golden path for it: a template with CI/CD, observability, security checks and infrastructure included. Teams create services themselves through a portal or repository template. Further paths are added based on real demand.",
+    "includes": [
+      "Developer interviews and platform design",
+      "Golden path service template",
+      "Reusable pipeline templates",
+      "Self-service infrastructure modules",
+      "Security checks and observability built in",
+      "Service catalog",
+      "Platform documentation"
+    ],
+    "services": [
+      "platform-engineering",
+      "ci-cd-engineering",
+      "infrastructure-as-code",
+      "secure-ci-cd-pipelines",
+      "observability",
+      "kubernetes-platform-engineering"
+    ],
+    "timeline": [
+      {
+        "phase": "Discover",
+        "duration": "Weeks 1 to 2",
+        "body": "Developer interviews and platform design."
+      },
+      {
+        "phase": "First golden path",
+        "duration": "Weeks 3 to 8",
+        "body": "Build and pilot one end-to-end path with a product team."
+      },
+      {
+        "phase": "Roll out",
+        "duration": "Weeks 9 to 12",
+        "body": "Onboard more teams and plan the next capabilities."
+      }
+    ],
+    "outcomes": [
+      "New services in production in days",
+      "Consistent, easier-to-operate services",
+      "Security and observability applied by default",
+      "A platform team focused on improvements"
+    ]
+  },
+  {
+    "slug": "secure-ai-launch",
+    "name": "Secure AI Feature Launch",
+    "audience": "Product teams shipping LLM features, assistants or agents to customers",
+    "tagline": "Launch the AI feature without opening a new attack surface.",
+    "challenge": "An assistant or agent is about to go live. It can read customer documents and call internal APIs. Nobody has tested what a malicious prompt or poisoned document could make it do, GPU or API costs are unpredictable, and enterprise customers are asking detailed questions about AI security.",
+    "approach": "We threat model the AI system, test it against the OWASP Top 10 for LLM Applications and limit what a successful attack could achieve: permission checks outside the model, least-privilege tools, human approval for sensitive actions. Serving, monitoring and cost controls are set up so the feature runs reliably at scale.",
+    "includes": [
+      "AI threat model",
+      "Prompt injection and data leakage testing",
+      "Retrieval permission review",
+      "Agent tool permission hardening",
+      "Monitoring, rate limits and cost controls",
+      "Inference serving and scaling review",
+      "Customer-facing AI security summary"
+    ],
+    "services": [
+      "llm-application-security",
+      "ai-ml-infrastructure",
+      "threat-modeling",
+      "application-security-testing",
+      "observability"
+    ],
+    "timeline": [
+      {
+        "phase": "Model threats",
+        "duration": "Week 1",
+        "body": "Map data, tools and users, and build the threat model."
+      },
+      {
+        "phase": "Test",
+        "duration": "Weeks 2 to 3",
+        "body": "Adversarial testing and permission review."
+      },
+      {
+        "phase": "Harden and monitor",
+        "duration": "Weeks 3 to 4",
+        "body": "Apply controls, set up monitoring and re-test."
+      }
+    ],
+    "outcomes": [
+      "AI features that respect user permissions",
+      "A smaller impact if an injection succeeds",
+      "Predictable AI running costs",
+      "Clear answers for customer security reviews"
+    ]
+  },
+  {
+    "slug": "fractional-security-platform-lead",
+    "name": "Fractional Security & Platform Lead",
+    "audience": "Startups and scale-ups that need senior security and infrastructure leadership without a full-time hire",
+    "tagline": "Senior ownership of security and infrastructure, part-time.",
+    "challenge": "You are too big to ignore security and compliance, and too early to hire a full-time security lead and a platform lead. Security questionnaires land on the CTO's desk, compliance work stalls between audits, and infrastructure decisions are made without a senior reviewer.",
+    "approach": "An Avero lead takes ongoing ownership of your security and platform roadmap, backed by our engineering team for hands-on work. We answer questionnaires, keep compliance on track, review designs and changes, and handle the security and infrastructure work your team does not have time for.",
+    "includes": [
+      "Security and platform roadmap ownership",
+      "Customer security questionnaire support",
+      "Compliance program management",
+      "Architecture and design reviews",
+      "Quarterly access reviews and posture checks",
+      "Hands-on engineering capacity each month",
+      "Monthly leadership report"
+    ],
+    "services": [
+      "internal-audit-continuous-compliance",
+      "cloud-security-posture-assessment",
+      "threat-modeling",
+      "iam-least-privilege-review",
+      "site-reliability-engineering",
+      "cloud-architecture-review",
+      "soc-2-readiness"
+    ],
+    "timeline": [
+      {
+        "phase": "Baseline",
+        "duration": "Month 1",
+        "body": "Posture assessment, roadmap and quick wins."
+      },
+      {
+        "phase": "Deliver",
+        "duration": "Months 2 to 6",
+        "body": "Work through the roadmap and handle ongoing requests."
+      },
+      {
+        "phase": "Review",
+        "duration": "Every quarter",
+        "body": "Reassess posture, update the roadmap and report to leadership."
+      }
+    ],
+    "outcomes": [
+      "Senior security and platform judgment on every important decision",
+      "Questionnaires answered accurately and quickly",
+      "Compliance that does not fall apart between audits",
+      "A clear path to hiring your own team when the time is right"
+    ]
+  }
+]
