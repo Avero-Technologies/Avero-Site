@@ -397,11 +397,11 @@
     });
   });
 
-  /* ---------------- forms (honest: not connected yet) ---------------- */
+  /* ---------------- forms: POST to /api/enquiry, email fallback on failure ---------------- */
   var EMAIL = 'contact@averotechnologies.com';
   var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
   $$('form[data-form]').forEach(function (f) {
-    var msg = f.parentNode.querySelector('.formmsg') || $('.formmsg', f);
+    var msg = f.parentNode.querySelector('.formfail');
     f.setAttribute('novalidate', '');
     f.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -418,18 +418,45 @@
         if (m) { if (!bad) el.focus(); bad++; }
       });
       if (bad || data.website) return;
-      var lines = [];
-      Object.keys(data).forEach(function (k) { if (k !== 'website' && data[k]) lines.push(k.charAt(0).toUpperCase() + k.slice(1) + ': ' + data[k]); });
-      var subject = 'Project enquiry' + (data.company ? ' from ' + data.company : data.name ? ' from ' + data.name : '');
-      var body = lines.join('\n');
-      var href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      if (msg) {
+      var ok = f.parentNode.querySelector('.formok');
+      if (msg) msg.classList.remove('on');
+      var btn = $('button[type="submit"]', f) || $('button', f), label = btn ? btn.innerHTML : '';
+      var busy = function (on) { if (!btn) return; btn.disabled = on; if (on) btn.textContent = 'Sending...'; else btn.innerHTML = label; };
+      var fallback = function (reason) {
+        var lines = [];
+        Object.keys(data).forEach(function (k) { if (k !== 'website' && k !== 'source' && data[k]) lines.push(k.charAt(0).toUpperCase() + k.slice(1) + ': ' + data[k]); });
+        var subject = 'Project enquiry' + (data.company ? ' from ' + data.company : data.name ? ' from ' + data.name : '');
+        var body = lines.join('\n');
+        var href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        if (!msg) return;
+        var r = $('[data-reason]', msg); if (r) r.textContent = reason;
         msg.classList.add('on');
         var a = $('[data-mailto]', msg); if (a) a.setAttribute('href', href);
         var c = $('[data-copymsg]', msg);
         if (c) c.onclick = function () { var t = 'To: ' + EMAIL + '\nSubject: ' + subject + '\n\n' + body; if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { c.textContent = 'Copied'; }); };
         msg.setAttribute('tabindex', '-1'); msg.focus({ preventScroll: true });
-      }
+      };
+      data.source = f.classList.contains('qform') ? 'home' : 'contact';
+      busy(true);
+      fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().catch(function () { return {}; }); })
+        .then(function (j) {
+          busy(false);
+          if (j && j.ok) {
+            f.reset();
+            if (ok) { ok.classList.add('on'); ok.setAttribute('tabindex', '-1'); ok.focus({ preventScroll: true }); }
+            return;
+          }
+          var fe = (j && j.fieldErrors) || {}, shown = 0;
+          Object.keys(fe).forEach(function (k) {
+            var el = $('[name="' + k + '"]', f), box = el && el.closest('.f'), err = box && $('.err', box);
+            if (!box) return;
+            box.classList.add('bad'); if (err) err.textContent = [].concat(fe[k])[0];
+            if (!shown++) el.focus();
+          });
+          if (!shown) fallback((j && j.error) || 'We could not send that right now.');
+        })
+        .catch(function () { busy(false); fallback('We could not reach our server.'); });
     });
   });
 

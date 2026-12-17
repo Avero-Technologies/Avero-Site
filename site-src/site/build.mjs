@@ -411,7 +411,8 @@ const emit = (p, html) => out.push([p, html]);
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn" type="submit">Send ${ARROW}</button>
   </form>
-  <div class="formmsg" role="status"><p><b>Thank you. This form is not connected to a server yet, so nothing has been sent.</b> Your message is ready to send by email instead.</p><div class="row"><a class="btn btn--sm" data-mailto href="mailto:${EMAIL}">Open in your email app ${ARROW}</a><button class="btn btn--sm btn--ghost" type="button" data-copymsg>Copy message</button></div></div>
+  <div class="formok formmsg" role="status"><p><b>Thank you. Your message has been sent.</b> An engineer will reply to you by email, usually within one business day. A copy is on its way to your inbox.</p></div>
+  <div class="formmsg formfail" role="alert"><p><b><span data-reason></span> Nothing was sent.</b> Your message is ready to send by email instead.</p><div class="row"><a class="btn btn--sm" data-mailto href="mailto:${EMAIL}">Open in your email app ${ARROW}</a><button class="btn btn--sm btn--ghost" type="button" data-copymsg>Copy message</button></div></div>
   <div class="qform__note mono"><span>Prefer email? <a class="accent" href="mailto:${EMAIL}">${esc(EMAIL)}</a></span><a href="contact.html">Full contact form and 30 minute call request &rarr;</a></div>
 </div></section>`;
   emit('index.html', page({ rel, body, hero: true, cls: 'home', description: company.positioning }));
@@ -757,7 +758,8 @@ ${ctaBand(rel)}`;
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="actions"><button class="btn" type="submit">Send message ${ARROW}</button><p>Want a call? Mention a 30 minute slot and your time zone in the message.</p></div>
       </form>
-      <div class="formmsg" role="status"><p><b>Thank you. This form is not connected to a server yet, so nothing has been sent.</b> Your message is ready to send from your own email app, addressed to ${esc(EMAIL)}.</p><div class="row"><a class="btn btn--sm" data-mailto href="mailto:${EMAIL}">Open in your email app ${ARROW}</a><button class="btn btn--sm btn--ghost" type="button" data-copymsg>Copy message</button></div></div>
+      <div class="formok formmsg" role="status"><p><b>Thank you. Your message has been sent.</b> An engineer will reply to you by email, usually within one business day. A copy is on its way to your inbox.</p></div>
+      <div class="formmsg formfail" role="alert"><p><b><span data-reason></span> Nothing was sent.</b> Your message is ready to send from your own email app, addressed to ${esc(EMAIL)}.</p><div class="row"><a class="btn btn--sm" data-mailto href="mailto:${EMAIL}">Open in your email app ${ARROW}</a><button class="btn btn--sm btn--ghost" type="button" data-copymsg>Copy message</button></div></div>
     </div>
   </div>
 </div></section>
@@ -806,7 +808,7 @@ ${ctaBand(rel)}`;
   <h2>Third party providers</h2>
   <p>Fonts are loaded from Google Fonts, and scripts for animation and 3D graphics are loaded from the jsDelivr content network. These providers receive your IP address and browser details when your browser requests those files, under their own privacy policies.</p>
   <h2>Contact form</h2>
-  <p>The contact form is not connected to a server yet. Nothing you type is sent or stored by us. If you choose to send your message by email, we receive it like any other email.</p>
+  <p>When you submit a form on this site, we send its contents to our team by email and send you one confirmation email. We do not store form submissions in a database, use them for marketing, or share them with anyone else. Email delivery is handled by our email provider, Resend.</p>
   <h2>Email</h2>
   <p>When you email <a href="mailto:${EMAIL}">${esc(EMAIL)}</a>, we use your message only to reply and to carry out any work you ask for. We do not sell or share it. Ask us at any time to delete your correspondence.</p>
 </div></div></section>`;
