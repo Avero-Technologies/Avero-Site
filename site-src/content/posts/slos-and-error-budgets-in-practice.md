@@ -3,7 +3,7 @@ title: "SLOs and Error Budgets in Practice: From Picking SLIs to Burn-Rate Alert
 slug: "slos-and-error-budgets-in-practice"
 date: "2026-08-05"
 category: "Reliability"
-author: "Abdul Rehman"
+author: "Avero Engineering"
 excerpt: "SLOs fail when they are treated as a dashboard exercise. A hands-on guide to choosing SLIs users actually feel, setting targets you can defend, and alerting on error budget burn rate with Prometheus."
 tags: ["SLO", "SRE", "Prometheus", "Alerting", "Error Budgets"]
 readingTime: "6 min read"

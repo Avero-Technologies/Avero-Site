@@ -31,7 +31,7 @@
     },
     {
       "title": "Senior engineers on every engagement",
-      "body": "The founder is involved in every project. You work directly with the people doing the work, not with an account manager."
+      "body": "A senior engineer leads every project. You work directly with the people doing the work, not with an account manager."
     },
     {
       "title": "Honest about our role",
@@ -59,9 +59,9 @@
   "email": "contact@averotechnologies.com",
   "location": "Islamabad, Pakistan. Serving clients worldwide.",
   "founder": {
-    "name": "Abdul Rehman",
-    "title": "Founder & Principal Engineer",
-    "bio": "Abdul Rehman is a Senior DevOps and DevSecOps Engineer. He founded Avero in 2025 to do one thing well: make cloud systems secure, compliant and dependable through engineering, not paperwork. He works on every engagement, from the first scoping call to the final handover, alongside developers and QA engineers who build, test and verify each fix. His focus is where security, platform engineering and compliance meet: cloud security, Kubernetes, CI/CD, infrastructure as code and audit readiness."
+    "name": "The Avero team",
+    "title": "Senior engineers, developers and QA",
+    "bio": "Avero is a team of 10 senior engineers, developers and QA engineers, founded in 2025 in Islamabad, Pakistan. We built it to do one thing well: make cloud systems secure, compliant and dependable through engineering, not paperwork. A senior engineer leads every engagement from the first scoping call to the final handover, and developers and QA engineers build, test and verify each fix. Our focus is where security, platform engineering and compliance meet: cloud security, Kubernetes, CI/CD, infrastructure as code and audit readiness."
   },
   "principles": [
     {
@@ -86,7 +86,7 @@
     },
     {
       "title": "Senior attention on every job",
-      "body": "The founder is involved in every engagement. You talk to the people doing the work, not an account manager."
+      "body": "A senior engineer leads every engagement. You talk to the people doing the work, not an account manager."
     }
   ],
   "process": [

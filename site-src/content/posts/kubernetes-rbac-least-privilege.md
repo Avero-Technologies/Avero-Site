@@ -3,7 +3,7 @@ title: "Kubernetes RBAC: Getting to Least Privilege Without Breaking Deploys"
 slug: "kubernetes-rbac-least-privilege"
 date: "2026-06-09"
 category: "Kubernetes"
-author: "Abdul Rehman"
+author: "Avero Engineering"
 excerpt: "Most clusters drift toward cluster-admin because tightening RBAC feels risky. Here is a staged, evidence-driven way to cut permissions down to what workloads and people actually use, without a 2 a.m. rollback."
 tags: ["Kubernetes", "RBAC", "Least Privilege", "Platform Security"]
 readingTime: "7 min read"

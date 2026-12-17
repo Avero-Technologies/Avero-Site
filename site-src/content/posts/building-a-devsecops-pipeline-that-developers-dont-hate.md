@@ -3,7 +3,7 @@ title: "Building a DevSecOps Pipeline Developers Don't Hate"
 slug: "building-a-devsecops-pipeline-that-developers-dont-hate"
 date: "2026-08-04"
 category: "DevSecOps"
-author: "Abdul Rehman"
+author: "Avero Engineering"
 excerpt: "Security gates fail when they are slow, noisy, and blocking for the wrong reasons. A blueprint for SAST, SCA, IaC and secret scanning, signing, and policy-as-code, with clear rules for when a build should actually fail."
 tags: ["DevSecOps", "CI/CD", "SAST", "Policy as Code", "Supply Chain"]
 readingTime: "6 min read"

@@ -3,7 +3,7 @@ title: "Incident Response Runbooks That Actually Work at 3 a.m."
 slug: "incident-response-runbooks-that-work"
 date: "2026-11-10"
 category: "Incident Response"
-author: "Abdul Rehman"
+author: "Avero Engineering"
 excerpt: "A runbook is only useful if a tired engineer can follow it under pressure. How to define severity levels, assign roles, structure runbooks, run communications, drill the process, and write blameless postmortems that change something."
 tags: ["Incident Response", "Runbooks", "On-Call", "Postmortems", "SRE"]
 readingTime: "7 min read"

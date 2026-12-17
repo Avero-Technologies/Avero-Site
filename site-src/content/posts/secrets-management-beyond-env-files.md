@@ -3,7 +3,7 @@ title: "Secrets Management Maturity: From .env Files to Dynamic Secrets"
 slug: "secrets-management-beyond-env-files"
 date: "2026-07-07"
 category: "Cloud Security"
-author: "Abdul Rehman"
+author: "Avero Engineering"
 excerpt: "A practical maturity model for secrets, from plaintext .env files to short-lived, identity-based credentials, with the concrete moves that get you from one level to the next."
 tags: ["Secrets Management", "Vault", "AWS", "Workload Identity", "Cloud Security"]
 readingTime: "7 min read"

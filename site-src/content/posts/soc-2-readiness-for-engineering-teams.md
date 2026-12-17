@@ -3,7 +3,7 @@ title: "SOC 2 Readiness for Engineering Teams: What the Audit Actually Asks of Y
 slug: "soc-2-readiness-for-engineering-teams"
 date: "2026-09-15"
 category: "Compliance"
-author: "Abdul Rehman"
+author: "Avero Engineering"
 excerpt: "SOC 2 is less about paperwork than about proving your engineering controls operate consistently. What auditors look for in access, change, and monitoring, how Type I and Type II differ, and how to automate the evidence."
 tags: ["SOC 2", "Compliance", "Audit Readiness", "Evidence Automation"]
 readingTime: "6 min read"
