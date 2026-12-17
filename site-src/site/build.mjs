@@ -98,7 +98,7 @@ const art = (seed, o = {}) => {
   const svg = strataSVG(seed, o).replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
   const name = crypto.createHash('sha1').update(svg).digest('hex').slice(0, 12) + '.svg';
   ART.set(name, svg);
-  return `<img class="art-img" src="/assets/art/${name}" alt="" aria-hidden="true" loading="lazy" decoding="async" width="${o.w || 1600}" height="${o.h || 900}">`;
+  return `<img class="art-img" src="/assets/art/${name}" alt="" aria-hidden="true" ${o.eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="${o.w || 1600}" height="${o.h || 900}">`;
 };
 const cols = () => '<div class="cols" aria-hidden="true"><div><div></div></div></div>';
 const faqHTML = (faqs) => `<div class="faq">${arr(faqs).map((f) => `<details><summary><span>${esc(f.q)}</span><i aria-hidden="true"></i></summary><div class="a">${esc(f.a)}</div></details>`).join('')}</div>`;
@@ -270,6 +270,27 @@ function diagram(cat) {
   return `<div class="diagram dark" data-reveal><span class="cap mono">Diagram</span><svg viewBox="0 0 1000 360" role="img" aria-label="Illustrative diagram for ${esc(cat)}">${svg}</svg></div>`;
 }
 
+// Typical outputs per practice, shown as tags on the stacking cards (descriptive, not claims).
+const PRACTICE_KEYS = {
+  'Cloud Security': ['CIS Benchmarks', 'Attack paths', 'Least privilege', 'Threat detection'],
+  DevSecOps: ['SAST and SCA in PRs', 'Signed images', 'Secrets management', 'Threat models'],
+  'DevOps & Platform': ['Terraform modules', 'GitOps delivery', 'Golden paths', 'Kubernetes'],
+  'Compliance & Audit': ['SOC 2', 'ISO/IEC 27001', 'PCI DSS', 'HIPAA', 'GDPR'],
+  'Reliability & Scaling': ['SLOs', 'Load tests', 'Restore drills', 'Observability'],
+  'Cloud & Infrastructure': ['Landing zones', 'Migrations', 'Cost reviews', 'Well-Architected'],
+  'Data, AI & Automation': ['Data platforms', 'LLM security', 'ML infrastructure', 'Automation'],
+};
+
+// Illustrative findings for the outcomes ledger (typical issues, not client data).
+const LEDGER = [
+  { tag: 'Storage', open: 'Public S3 bucket holding customer exports', fix: 'Bucket policy fixed, Block Public Access on' },
+  { tag: 'Identity', open: 'Over-privileged IAM role used by CI', fix: 'Least-privilege role, scoped in Terraform' },
+  { tag: 'Pipeline', open: 'Secrets printed in CI logs', fix: 'Secrets masked, rotated and moved to a vault' },
+  { tag: 'Supply chain', open: 'Unsigned container images', fix: 'Images signed with Cosign, verified at deploy' },
+  { tag: 'Recovery', open: 'Backups never restored', fix: 'Restore drill passed, runbook written' },
+  { tag: 'Reliability', open: 'No SLO alerting', fix: 'SLOs defined, burn-rate alerts live' },
+];
+
 /* =============================================================== PAGES */
 const out = [];
 const emit = (p, html) => out.push([p, html]);
@@ -345,7 +366,7 @@ const emit = (p, html) => out.push([p, html]);
 
 <section class="sec light pidx" id="index"><div class="wrap">
   <div class="g12 pidx__head"><h2 class="h2" data-split>Where we <em>work.</em></h2><p>${services.length} services across seven practices. Each one is delivered by senior engineers, in your repositories, and handed over in full.</p></div>
-  <div class="pstack">${CATS.map((c) => `<a class="pcard" style="--i:${c.i}" href="services/index.html#${c.slug}"><i class="pcard__shade" aria-hidden="true"></i><div class="pcard__txt"><span class="mono pcard__n">${pad(c.i + 1)} / ${pad(CATS.length)}</span><div><h3 class="pcard__name">${esc(c.label)}</h3><p class="pcard__line">${esc(c.blurb)}</p></div><span class="mono pcard__count">${c.services.length} services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div><div class="pcard__art" aria-hidden="true">${art(c.slug + '-card', { w: 720, h: 560, cols: 50, levels: 20, intensity: 1.3 })}</div></a>`).join('')}</div>
+  <div class="pstack">${CATS.map((c) => `<article class="pcard" style="--i:${c.i}"><i class="pcard__shade" aria-hidden="true"></i><div class="pcard__txt"><span class="mono pcard__n">${pad(c.i + 1)} / ${pad(CATS.length)}</span><div><h3 class="pcard__name"><a href="services/index.html#${c.slug}">${esc(c.label)}</a></h3><p class="pcard__line">${esc(c.blurb)}</p></div><a class="mono pcard__count" href="services/index.html#${c.slug}">Explore ${c.services.length} services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div><div class="pcard__panel"><div class="pcard__head">${glyph(c.glyph, 'draw pcard__glyph')}<span class="mono">Services in this practice</span></div><ol class="pcard__svcs">${c.services.map((s, k) => `<li><a href="services/${s.slug}.html"><span class="mono">${pad(k + 1)}</span>${esc(s.name)}</a></li>`).join('')}</ol><div class="pcard__keys"><span class="mono pcard__keys-l">Typical outputs</span><ul>${(PRACTICE_KEYS[c.name] || []).map((t) => `<li class="mono">${esc(t)}</li>`).join('')}</ul></div></div></article>`).join('')}</div>
 </div></section>
 
 <section class="how light" id="how"><div class="how__pin"><div class="how__bar"><i></i></div>
@@ -355,15 +376,30 @@ const emit = (p, html) => out.push([p, html]);
   </div></div>
 </section>
 
-<section class="sec dark grain" id="outcomes">${cols()}<div class="wrap">
-  <div class="g12 out__head"><p class="mono eyebrow" style="grid-column:1/-1"><b>05</b> / What changes when we are done</p><h2 class="h2" data-split>Fewer unknowns. <em>More proof.</em></h2></div>
-  <div class="g12 out__grid">
-    <div class="out__big" data-reveal><div class="art">${art('why-avero-fixes', { w: 1200, h: 800, cols: 90, levels: 30, intensity: 1.5 })}</div><span class="mono accent">${pad(1)}</span><h3 class="h3">${esc(why[0].title)}</h3><p>${esc(why[0].body)}</p></div>
-    <div class="out__stack">${why.slice(1).map((x, i) => `<div class="out__item" data-reveal style="--d:${i + 1}"><span class="mono muted">${pad(i + 2)}</span><h4>${esc(x.title)}</h4><p>${esc(x.body)}</p></div>`).join('')}</div>
+<section class="sec dark grain oseq" id="outcomes">${cols()}
+  <div class="oseq__pin"><div class="wrap"><div class="g12 oseq__grid">
+    <div class="oseq__left">
+      <p class="mono eyebrow"><b>05</b> / What changes when we are done</p>
+      <div class="oseq__sts" aria-live="off">
+        ${why.map((x, i) => `<div class="oseq__st" data-k="${i}"><span class="mono oseq__n">${pad(i + 1)} / ${pad(why.length)}</span><h3 class="oseq__h">${esc(x.title)}</h3><p>${esc(x.body)}</p></div>`).join('')}
+        <div class="oseq__st oseq__st--end" data-k="${why.length}"><h2 class="oseq__end">Fewer unknowns. <em>More proof.</em></h2></div>
+      </div>
+      <div class="oseq__dots" aria-hidden="true">${why.map(() => '<i></i>').join('')}<i></i></div>
+    </div>
+    <div class="oseq__right">
+      <div class="ledger is-done" role="table" aria-label="Illustrative findings ledger: typical issues and the fixes that close them">
+        <div class="ledger__bar"><span class="mono">Findings ledger</span><span class="mono ledger__tag">Illustrative</span><span class="ledger__count mono" aria-hidden="true"><b class="ledger__open">0</b> open <i></i> <b class="ledger__done">${LEDGER.length}</b> verified</span></div>
+        <div class="ledger__prog" aria-hidden="true"><i></i></div>
+        <ol class="ledger__rows">${LEDGER.map((r, i) => `<li class="lrow is-fixed" role="row"><span class="mono lrow__id" role="cell">F-${pad(i + 1)}</span><span class="mono lrow__tag" role="cell">${esc(r.tag)}</span><span class="lrow__txt" role="cell"><s class="lrow__open">${esc(r.open)}</s><span class="lrow__fix">${esc(r.fix)}</span></span><span class="lrow__st" role="cell"><svg class="lrow__chk" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3 8.5 6.5 12 13 4.5"/></svg><span class="mono lrow__chip"><span class="lrow__chip-o">Open</span><span class="lrow__chip-v">Verified</span></span></span></li>`).join('')}</ol>
+        <div class="ledger__foot mono"><span>Typical findings from cloud and pipeline reviews, not client data</span><span class="ledger__done-msg">Re-tested. Evidence filed.</span></div>
+      </div>
+    </div>
+  </div></div></div>
+  <div class="wrap">
+    <div class="g12 out__list"><h3 class="h3" data-split>What our services are built to <em>leave behind.</em></h3>
+      <ul class="out__rows">${outcomesPick.map(([o, s], i) => `<li data-reveal style="--d:${i}"><svg class="out__chk" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3 8.5 6.5 12 13 4.5"/></svg><span>${esc(o)}</span><a class="mono" href="services/${s.slug}.html">${esc(s.name)}</a></li>`).join('')}</ul></div>
   </div>
-  <div class="g12 out__list"><h3 class="h3" data-split>What our services are built to <em>leave behind.</em></h3>
-    <ul class="out__rows">${outcomesPick.map(([o, s], i) => `<li data-reveal style="--d:${i}"><span>${esc(o)}</span><a class="mono" href="services/${s.slug}.html">${esc(s.name)}</a></li>`).join('')}</ul></div>
-</div></section>
+</section>
 
 <section class="sec light" id="industries"><div class="wrap">
   <div class="g12 ind__head"><h2 class="h2" data-split>Built for <em>regulated</em> work.</h2><p>Each industry answers to different rules and different buyers. We start from the regulation and the risk, then pick the work.</p></div>
@@ -380,7 +416,7 @@ const emit = (p, html) => out.push([p, html]);
 <section class="sec light" id="field-notes"><div class="wrap">
   <div class="g12 fn__head"><div style="grid-column:1/span 8"><p class="mono eyebrow"><b>07</b> / Avero Field Notes</p><h2 class="h2" data-split>Written by the people <em>who fix it.</em></h2></div><div class="right"><a class="link" href="insights/index.html">All ${posts.length} field notes ${ARROW}</a></div></div>
   <div class="g12">
-    <a class="fn__feat" href="insights/${featuredPost.slug}.html" data-reveal><div class="art">${art(featuredPost.slug, { w: 1200, h: 750, cols: 90, levels: 28, intensity: 1.4 })}<span class="mono">Featured &middot; ${esc(featuredPost.category)}</span></div><h3>${esc(featuredPost.title)}</h3><p>${esc(featuredPost.excerpt)}</p><span class="fn__meta mono"><span>${fmtDate(featuredPost.date)}</span><span>${esc(featuredPost.readingTime)}</span></span></a>
+    <a class="fn__feat" href="insights/${featuredPost.slug}.html" data-reveal><div class="fn__cover"><div class="fn__cover-top"><span class="mono">Featured &middot; ${esc(featuredPost.category)}</span>${glyph((CATS.find((c) => (POSTMAP[c.name] || []).includes(featuredPost.category)) || CATS[0]).glyph, 'draw fn__cover-glyph')}</div><div class="fn__cover-body"><p class="mono">In this note</p><ol>${featuredPost.headings.filter((h) => h.level === 2).slice(0, 5).map((h, k) => `<li><span class="mono">${pad(k + 1)}</span>${esc(h.text)}</li>`).join('')}</ol></div><div class="fn__cover-foot mono"><span>${esc(featuredPost.readingTime)}</span><span>Avero Field Notes</span></div></div><h3>${esc(featuredPost.title)}</h3><p>${esc(featuredPost.excerpt)}</p><span class="fn__meta mono"><span>${fmtDate(featuredPost.date)}</span><span>${esc(featuredPost.readingTime)}</span></span></a>
     <div class="fn__list">${recent.map((p, i) => `<a class="fn__item" href="insights/${p.slug}.html" data-reveal style="--d:${i}"><span class="fn__meta mono"><span>${esc(p.category)}</span><span>${fmtDate(p.date)}</span></span><h4>${esc(p.title)}</h4><span class="mono muted">${esc(p.readingTime)}</span></a>`).join('')}</div>
   </div>
 </div></section>
@@ -458,7 +494,7 @@ for (const s of services) {
   const siblings = c.services.filter((x) => x !== s).slice(0, 4);
   const body = `
 <section class="phero dark">
-  <div class="phero__art" aria-hidden="true">${art(s.slug, { w: 1600, h: 900, cols: 120, levels: 34, intensity: 1.35 })}</div>
+  <div class="phero__art" aria-hidden="true">${art(s.slug, { eager: true, w: 1600, h: 900, cols: 120, levels: 34, intensity: 1.35 })}</div>
   <div class="wrap g12" style="position:relative;z-index:2">
     <div style="grid-column:1/-1">${crumbs(rel, [['Services', 'index.html'], [c.label, `index.html#${c.slug}`], [s.name]])}</div>
     <div class="phero__h"><p class="mono eyebrow"><span class="dotsig"></span>${esc(c.label)}</p><h1 class="h1 ${sizeCls(s.name)}" data-split>${esc(s.name)}</h1></div>
@@ -534,7 +570,7 @@ for (const s of solutions) {
   const tl = arr(s.timeline);
   const body = `
 <section class="phero dark">
-  <div class="phero__art" aria-hidden="true">${art(s.slug, { w: 1600, h: 900, cols: 120, levels: 30, intensity: 1.3 })}</div>
+  <div class="phero__art" aria-hidden="true">${art(s.slug, { eager: true, w: 1600, h: 900, cols: 120, levels: 30, intensity: 1.3 })}</div>
   <div class="wrap g12" style="position:relative;z-index:2">
     <div style="grid-column:1/-1">${crumbs(rel, [['Solutions', 'index.html'], [s.name]])}</div>
     <div class="phero__h"><p class="mono eyebrow"><span class="dotsig"></span>${esc(s.name)}</p><h1 class="h1 ${sizeCls(s.tagline)}" data-split>${esc(s.tagline)}</h1></div>
@@ -591,7 +627,7 @@ for (const ind of industries) {
   const sols = solutions.filter((s) => arr(s.services).filter((x) => arr(ind.services).includes(x)).length >= 2).slice(0, 4);
   const body = `
 <section class="phero dark">
-  <div class="phero__art" aria-hidden="true">${art('industry-' + ind.slug, { w: 1600, h: 900, cols: 120, levels: 30, intensity: 1.2 })}</div>
+  <div class="phero__art" aria-hidden="true">${art('industry-' + ind.slug, { eager: true, w: 1600, h: 900, cols: 120, levels: 30, intensity: 1.2 })}</div>
   <div class="wrap g12" style="position:relative;z-index:2">
     <div style="grid-column:1/-1">${crumbs(rel, [['Industries', 'index.html'], [ind.name]])}</div>
     <div class="phero__h"><p class="mono eyebrow"><span class="dotsig"></span>Industry</p><h1 class="h1 ${sizeCls(ind.name)}" data-split>${esc(ind.name)}</h1></div>
@@ -649,7 +685,7 @@ for (const p of posts) {
   <p class="lede">${esc(p.excerpt)}</p>
   <div class="art-meta mono"><div><span>Category</span><b>${esc(p.category)}</b></div><div><span>Published</span><b><time datetime="${esc(p.date)}">${fmtDate(p.date)}</time></b></div><div><span>Reading time</span><b>${esc(p.readingTime)}</b></div><div><span>Author</span><b>${esc(p.author)}</b></div></div>
 </div></section>
-<div class="art-banner" aria-hidden="true">${art(p.slug, { w: 1600, h: 600, cols: 130, levels: 30, intensity: 1.35 })}</div>
+<div class="art-banner" aria-hidden="true">${art(p.slug, { eager: true, w: 1600, h: 600, cols: 130, levels: 30, intensity: 1.35 })}</div>
 <section class="art-body paper"><div class="wrap g12">
   <aside class="toc"><nav aria-label="On this page"><p class="mono muted" style="margin:0">On this page</p><ol>${toc.map((h) => `<li><a href="#${h.id}">${esc(h.text)}</a></li>`).join('')}</ol></nav></aside>
   <article class="prose">${p.html}
