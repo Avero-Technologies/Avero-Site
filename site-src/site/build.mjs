@@ -313,6 +313,7 @@ const emit = (p, html) => out.push([p, html]);
       <div class="hero__s hero__alt" data-s="2" aria-hidden="true"><p class="hero__alt-h">${lines(['Secure. Comply.', 'Scale. <em>Operate.</em>'])}</p><p class="hero__alt-sub">${esc(firstSentence(company.missionStatement))}</p></div>
     </div>
   </div>
+  <script>(function(){var h=document.getElementById('hero'),done=0,go=function(){if(done)return;done=1;requestAnimationFrame(function(){h.classList.add('is-in')})};setTimeout(go,350);if(document.fonts&&document.fonts.load){document.fonts.load('600 64px "Inter Tight"').then(go,go)}else{go()}})();</script>
 </section>
 <section class="hero-steps-m" aria-label="What we do, in short"><div class="wrap"><ol>
   ${pill.map((p, i) => `<li><span class="mono accent">${pad(i + 1)}</span><div><b>${esc(p.title)}</b><p>${esc(p.body)}</p></div></li>`).join('')}
