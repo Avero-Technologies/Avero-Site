@@ -31,6 +31,11 @@
     o = o || {};
     var ctx = canvas.getContext('2d'); if (!ctx) return null;
     var pts = fib(o.samples || 14000);
+    // precomputed trig per dot; per-frame work is two multiplies and a rect into one of 8 alpha buckets
+    var N = pts.length, CL = new Float32Array(N), SL = new Float32Array(N), LO = new Float32Array(N);
+    for (var q = 0; q < N; q++) { CL[q] = Math.cos(pts[q][0]); SL[q] = Math.sin(pts[q][0]); LO[q] = pts[q][1]; }
+    var NB = 8, bx = [], by = [], bn = new Int32Array(NB), fills = [];
+    for (var bb = 0; bb < NB; bb++) { bx.push(new Float32Array(N)); by.push(new Float32Array(N)); }
     var rot = o.start != null ? o.start : -1.9, tilt = o.tilt != null ? o.tilt : 0.42;
     var running = false, visible = true, last = 0, raf = 0, W = 0, H = 0, dpr = 1;
     var interval = 1000 / (o.fps || 30);
@@ -51,14 +56,21 @@
         ctx.strokeStyle = 'rgba(233,229,220,.10)'; ctx.lineWidth = 1; ctx.stroke();
       }
       var col = o.color || '242,239,232';
-      for (var i = 0; i < pts.length; i++) {
-        var la = pts[i][0], lo = pts[i][1] + rot;
-        var x = -Math.cos(la) * Math.cos(lo + Math.PI), z = Math.cos(la) * Math.sin(lo + Math.PI), y = Math.sin(la);
-        var y2 = y * ct - z * st, z2 = y * st + z * ct;
-        if (z2 < 0) continue;
-        var a = 0.25 + 0.75 * z2;
-        ctx.fillStyle = 'rgba(' + col + ',' + (a * (o.alpha || 0.9)).toFixed(3) + ')';
-        ctx.fillRect(cx + x * R - dot / 2, cy - y2 * R - dot / 2, dot, dot);
+      if (!fills.length) for (var fb = 0; fb < NB; fb++) fills.push('rgba(' + col + ',' + ((0.25 + 0.75 * (fb + 0.5) / NB) * (o.alpha || 0.9)).toFixed(3) + ')');
+      bn.fill(0);
+      var h = dot / 2;
+      for (var i = 0; i < N; i++) {
+        var lo = LO[i] + rot + Math.PI, cl = CL[i];
+        var x = -cl * Math.cos(lo), z = cl * Math.sin(lo), y = SL[i];
+        var z2 = y * st + z * ct; if (z2 < 0) continue;
+        var k = Math.min(NB - 1, (z2 * NB) | 0), n = bn[k]++;
+        bx[k][n] = cx + x * R - h; by[k][n] = cy - (y * ct - z * st) * R - h;
+      }
+      for (var b2 = 0; b2 < NB; b2++) {
+        if (!bn[b2]) continue;
+        ctx.fillStyle = fills[b2]; ctx.beginPath();
+        for (var j = 0, X = bx[b2], Y = by[b2], m = bn[b2]; j < m; j++) ctx.rect(X[j], Y[j], dot, dot);
+        ctx.fill();
       }
       if (o.node !== false) {
         var la2 = ISB[0], lo2 = ISB[1] + rot;
