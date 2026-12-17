@@ -16,13 +16,13 @@
   if (SHOT) { html.classList.add('shot'); w.AVERO_SHOT = true; }
   var log = w.AVERO_LOG || function () {};
 
-  if (hasGsap) { G.registerPlugin(ST); if (SPLIT) G.registerPlugin(SPLIT); }
+  if (hasGsap) { G.registerPlugin(ST); if (SPLIT) G.registerPlugin(SPLIT); ST.config({ ignoreMobileResize: true, limitCallbacks: true }); }
 
   /* ---------------- smooth scroll ---------------- */
   var lenis = null;
   if (hasGsap && w.Lenis && !reduced && !touch && !SHOT && d.body.classList.contains('home')) {
     try {
-      lenis = new w.Lenis({ lerp: 0.1, smoothWheel: true, syncTouch: false, wheelMultiplier: 1, autoRaf: false });
+      lenis = new w.Lenis({ lerp: 0.09, smoothWheel: true, syncTouch: false, wheelMultiplier: 1, autoRaf: false });
       lenis.on('scroll', ST.update);
       G.ticker.add(function (t) { lenis.raf(t * 1000); });
       G.ticker.lagSmoothing(0);
@@ -155,7 +155,7 @@
             type: 'lines', mask: 'lines', linesClass: 'split-line', autoSplit: true,
             onSplit: function (self) {
               el.classList.add('is-split');
-              return G.from(self.lines, { yPercent: 110, duration: 0.6, stagger: 0.05, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 96%', once: true } });
+              return G.from(self.lines, { yPercent: 110, duration: 0.8, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 94%', once: true } });
             }
           });
         } catch (e) { el.classList.add('is-split'); log('split ' + e.message); }
@@ -306,7 +306,7 @@
     };
     if (hasGsap && desktop() && !reduced && w.innerHeight >= 600) {
       var proxy = { p: 0 };
-      G.to(proxy, { p: 1, ease: 'none', onUpdate: function () { sp(proxy.p); }, scrollTrigger: { trigger: $('.strata__pin', strata), start: 'top top', end: '+=240%', pin: true, scrub: 1 } });
+      G.to(proxy, { p: 1, ease: 'none', onUpdate: function () { sp(proxy.p); }, scrollTrigger: { trigger: $('.strata__pin', strata), start: 'top top', end: '+=240%', pin: true, scrub: 1, anticipatePin: 1 } });
       sp(0);
     } else { layout(exploded * 0.8, 1); setActive(0); }
   }
@@ -368,14 +368,44 @@
     };
     ST.addEventListener('refreshInit', function () { G.set(track, { x: 0 }); });
     ST.addEventListener('refresh', cacheP);
-    G.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: $('.how__pin', how), start: 'top top', end: function () { return '+=' + Math.round(dist() * 0.95); }, pin: true, scrub: 1, invalidateOnRefresh: true, onUpdate: function (self) { if (barI) barI.style.transform = 'scaleX(' + self.progress.toFixed(4) + ')'; updPanels(); } } });
+    G.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: $('.how__pin', how), start: 'top top', end: function () { return '+=' + Math.round(dist() * 0.95); }, pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: function (self) { if (barI) barI.style.transform = 'scaleX(' + self.progress.toFixed(4) + ')'; updPanels(); } } });
   }
 
-  /* ---------------- ambient contour drift (only while on screen) ---------------- */
-  if (!reduced && 'IntersectionObserver' in w) {
-    var drifters = $$('.art, .phero__art, .art-banner').filter(function (el) { return el.querySelector('svg, img.art-img') && !el.closest('.mega'); });
-    var dio = new IntersectionObserver(function (es) { es.forEach(function (en) { en.target.classList.toggle('drift-on', en.isIntersecting); }); }, { rootMargin: '80px' });
-    drifters.forEach(function (el) { el.classList.add('drift'); dio.observe(el); });
+  /* ---------------- outcomes: from findings to proof (pinned ledger) ----------------
+     One scrubbed progress value drives class toggles (state-guarded) and one transform per frame.
+     No layout reads in the update; CSS transitions do the easing (transform/opacity only). */
+  var oseq = $('.oseq');
+  if (oseq) {
+    var lrows = $$('.lrow', oseq), osts = $$('.oseq__st', oseq), odots = $$('.oseq__dots i', oseq);
+    var ledger = $('.ledger', oseq), lprog = $('.ledger__prog i', oseq), nOpen = $('.ledger__open', oseq), nDone = $('.ledger__done', oseq);
+    var oLive = hasGsap && desktop() && !reduced && w.innerHeight >= 600;
+    if (oLive) {
+      var lastFix = -1, lastSt = -1, lastLp = '';
+      var setFix = function (k) {
+        if (k === lastFix) return; lastFix = k;
+        lrows.forEach(function (r, i) { var f = i < k; if (r.classList.contains('is-fixed') !== f) r.classList.toggle('is-fixed', f); });
+        nOpen.textContent = String(lrows.length - k); nDone.textContent = String(k);
+        ledger.classList.toggle('is-done', k === lrows.length);
+      };
+      var setSt = function (k) {
+        if (k === lastSt) return; lastSt = k;
+        osts.forEach(function (s, i) { s.classList.toggle('on', i === k); });
+        odots.forEach(function (dd, i) { dd.classList.toggle('on', i === k); });
+      };
+      var nSt = osts.length; // 4 statements + the closing line
+      var oUpd = function (p) {
+        // rows close one by one between 8% and 74% of the pin; statements step evenly, closing line last
+        var k = 0; for (var i = 0; i < lrows.length; i++) if (p >= 0.08 + i * 0.132) k = i + 1;
+        setFix(k);
+        setSt(Math.min(nSt - 1, Math.floor(p * nSt * 0.999)));
+        var lp = Math.min(1, Math.max(0, (p - 0.04) / 0.74)).toFixed(3);
+        if (lp !== lastLp) { lastLp = lp; lprog.style.setProperty('--lp', lp); }
+      };
+      oseq.classList.add('is-live', 'is-init');
+      oUpd(0);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { oseq.classList.remove('is-init'); }); });
+      ST.create({ trigger: $('.oseq__pin', oseq), start: 'top top', end: '+=230%', pin: true, scrub: true, anticipatePin: 1, onUpdate: function (self) { oUpd(self.progress); } });
+    }
   }
 
   /* ---------------- magnetic primary buttons ---------------- */
