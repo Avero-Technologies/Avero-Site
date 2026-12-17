@@ -335,8 +335,10 @@ const emit = (p, html) => out.push([p, html]);
 
 <section class="sec light pidx" id="index"><div class="wrap">
   <div class="g12 pidx__head"><h2 class="h2" data-split>Where we <em>work.</em></h2><p>${services.length} services across seven practices. Each one is delivered by senior engineers, in your repositories, and handed over in full.</p></div>
-  <div>${CATS.map((c) => `<a class="prow" data-k="${c.slug}" href="services/index.html#${c.slug}"><span class="mono prow__n">${pad(c.i + 1)}</span><span class="prow__name">${esc(c.label)}</span><p class="prow__line">${esc(c.blurb)}<small class="mono">${c.services.length} services</small></p><svg class="prow__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>`).join('')}</div>
-  <div class="pthumb" aria-hidden="true">${CATS.map((c) => `<div data-k="${c.slug}">${art(c.slug + '-thumb', { w: 600, h: 380, cols: 46, levels: 18, intensity: 1.4 })}</div>`).join('')}</div>
+  <div class="pidx__grid">
+    <aside class="pidx__panel" aria-hidden="true"><div class="pidx__art">${CATS.map((c, i) => `<div class="pidx__slide${i === 0 ? ' is-on' : ''}" data-k="${c.slug}">${art(c.slug + '-panel', { w: 640, h: 800, cols: 48, levels: 22, intensity: 1.3 })}<div class="pidx__meta"><span class="mono pidx__num">${pad(c.i + 1)} / ${pad(CATS.length)}</span><span class="pidx__label">${esc(c.label)}</span><span class="mono pidx__count">${c.services.length} services</span></div></div>`).join('')}</div></aside>
+    <div class="pidx__list">${CATS.map((c) => `<a class="prow" data-k="${c.slug}" href="services/index.html#${c.slug}"><span class="mono prow__n">${pad(c.i + 1)}</span><span class="prow__name">${esc(c.label)}</span><p class="prow__line">${esc(c.blurb)}<small class="mono">${c.services.length} services</small></p><svg class="prow__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>`).join('')}</div>
+  </div>
 </div></section>
 
 <section class="how light" id="how"><div class="how__pin"><div class="how__bar"><i></i></div>

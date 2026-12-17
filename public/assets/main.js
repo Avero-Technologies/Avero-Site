@@ -286,22 +286,24 @@
     } else { layout(exploded * 0.8, 1); setActive(0); }
   }
 
-  /* ---------------- practices index hover thumb ---------------- */
-  var thumb = $('.pthumb');
-  if (thumb && !touch) {
-    var tx = 0, ty = 0, cx = 0, cy = 0, on = false, raf = 0;
-    var follow = function () { cx += (tx - cx) * 0.15; cy += (ty - cy) * 0.15; thumb.style.left = cx + 'px'; thumb.style.top = cy + 'px'; raf = on || Math.abs(tx - cx) > 0.5 ? requestAnimationFrame(follow) : 0; };
-    $$('.prow').forEach(function (row) {
-      var key = row.getAttribute('data-k');
-      row.addEventListener('mouseenter', function (e) {
-        if (!on) { cx = tx = e.clientX; cy = ty = e.clientY; }
-        on = true; thumb.classList.add('on');
-        $$('div', thumb).forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-k') === key); });
-        if (!raf) raf = requestAnimationFrame(follow);
-      });
-      row.addEventListener('mousemove', function (e) { tx = e.clientX + 170; ty = e.clientY; });
-      row.addEventListener('mouseleave', function () { on = false; thumb.classList.remove('on'); });
-    });
+  /* ---------------- practices index: scroll-driven active row + sticky panel ---------------- */
+  var pidx = $('.pidx');
+  if (pidx) {
+    var prows = $$('.prow', pidx), slides = $$('.pidx__slide', pidx), curK = null, pTick = 0;
+    var setRow = function (row) {
+      var k = row.getAttribute('data-k'); if (k === curK) return; curK = k;
+      prows.forEach(function (r) { r.classList.toggle('is-active', r === row); });
+      slides.forEach(function (s) { s.classList.toggle('is-on', s.getAttribute('data-k') === k); });
+    };
+    var pick = function () {
+      pTick = 0; var mid = w.innerHeight * 0.48, best = null, bd = 1e9;
+      prows.forEach(function (r) { var b = r.getBoundingClientRect(), c = b.top + b.height / 2, dd = Math.abs(c - mid); if (dd < bd) { bd = dd; best = r; } });
+      if (best) setRow(best);
+    };
+    var onScrollP = function () { if (!pTick) pTick = requestAnimationFrame(pick); };
+    w.addEventListener('scroll', onScrollP, { passive: true }); w.addEventListener('resize', onScrollP);
+    if (!touch) prows.forEach(function (r) { r.addEventListener('focus', function () { setRow(r); }); });
+    pick();
   }
 
   /* ---------------- how we work: horizontal ---------------- */
