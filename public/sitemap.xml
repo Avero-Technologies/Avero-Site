@@ -1,36 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://averotechnologies.com/</loc></url>
   <url><loc>https://averotechnologies.com/about.html</loc></url>
   <url><loc>https://averotechnologies.com/careers.html</loc></url>
   <url><loc>https://averotechnologies.com/contact.html</loc></url>
-  <url><loc>https://averotechnologies.com/</loc></url>
   <url><loc>https://averotechnologies.com/industries/ai-companies.html</loc></url>
   <url><loc>https://averotechnologies.com/industries/ecommerce.html</loc></url>
   <url><loc>https://averotechnologies.com/industries/edtech.html</loc></url>
   <url><loc>https://averotechnologies.com/industries/enterprise-it.html</loc></url>
   <url><loc>https://averotechnologies.com/industries/fintech.html</loc></url>
   <url><loc>https://averotechnologies.com/industries/healthcare.html</loc></url>
-  <url><loc>https://averotechnologies.com/industries/</loc></url>
+  <url><loc>https://averotechnologies.com/industries/index.html</loc></url>
   <url><loc>https://averotechnologies.com/industries/logistics.html</loc></url>
   <url><loc>https://averotechnologies.com/industries/media-gaming.html</loc></url>
   <url><loc>https://averotechnologies.com/industries/saas.html</loc></url>
-  <url><loc>https://averotechnologies.com/insights/aws-iam-privilege-escalation-paths.html</loc></url>
-  <url><loc>https://averotechnologies.com/insights/building-a-devsecops-pipeline-that-developers-dont-hate.html</loc></url>
-  <url><loc>https://averotechnologies.com/insights/cloud-cost-optimization-without-breaking-reliability.html</loc></url>
-  <url><loc>https://averotechnologies.com/insights/disaster-recovery-rto-rpo-tested.html</loc></url>
-  <url><loc>https://averotechnologies.com/insights/incident-response-runbooks-that-work.html</loc></url>
-  <url><loc>https://averotechnologies.com/insights/</loc></url>
-  <url><loc>https://averotechnologies.com/insights/iso-27001-2022-for-cloud-native-companies.html</loc></url>
-  <url><loc>https://averotechnologies.com/insights/kubernetes-autoscaling-hpa-keda-karpenter.html</loc></url>
-  <url><loc>https://averotechnologies.com/insights/kubernetes-rbac-least-privilege.html</loc></url>
-  <url><loc>https://averotechnologies.com/insights/load-testing-before-launch-with-k6.html</loc></url>
-  <url><loc>https://averotechnologies.com/insights/observability-that-catches-incidents-early.html</loc></url>
-  <url><loc>https://averotechnologies.com/insights/pci-dss-4-for-engineering-teams.html</loc></url>
-  <url><loc>https://averotechnologies.com/insights/secrets-management-beyond-env-files.html</loc></url>
-  <url><loc>https://averotechnologies.com/insights/slos-and-error-budgets-in-practice.html</loc></url>
-  <url><loc>https://averotechnologies.com/insights/soc-2-readiness-for-engineering-teams.html</loc></url>
-  <url><loc>https://averotechnologies.com/insights/software-supply-chain-security-slsa-sbom.html</loc></url>
-  <url><loc>https://averotechnologies.com/insights/terraform-at-scale-module-and-state-strategy.html</loc></url>
+  <url><loc>https://averotechnologies.com/insights/aws-iam-privilege-escalation-paths.html</loc><lastmod>2026-08-25</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/building-a-devsecops-pipeline-that-developers-dont-hate.html</loc><lastmod>2026-08-04</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/cloud-cost-optimization-without-breaking-reliability.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/cloudtrail-guardduty-detection-engineering.html</loc><lastmod>2026-10-02</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/container-image-hardening-distroless.html</loc><lastmod>2026-10-20</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/disaster-recovery-rto-rpo-tested.html</loc><lastmod>2026-09-02</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/gitops-argocd-production-patterns.html</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/hipaa-security-rule-technical-safeguards-on-aws.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/incident-response-runbooks-that-work.html</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/index.html</loc></url>
+  <url><loc>https://averotechnologies.com/insights/iso-27001-2022-for-cloud-native-companies.html</loc><lastmod>2026-09-30</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/kubernetes-autoscaling-hpa-keda-karpenter.html</loc><lastmod>2026-06-10</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/kubernetes-network-policies-default-deny.html</loc><lastmod>2026-11-05</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/kubernetes-rbac-least-privilege.html</loc><lastmod>2026-06-09</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/llm-application-security-prompt-injection.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/load-testing-before-launch-with-k6.html</loc><lastmod>2026-07-08</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/nist-csf-2-govern-function-for-startups.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/observability-that-catches-incidents-early.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/pci-dss-4-for-engineering-teams.html</loc><lastmod>2026-10-28</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/policy-as-code-with-opa-kyverno.html</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/postgres-high-availability-and-connection-pooling.html</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/secrets-management-beyond-env-files.html</loc><lastmod>2026-07-07</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/slos-and-error-budgets-in-practice.html</loc><lastmod>2026-08-05</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/soc-2-readiness-for-engineering-teams.html</loc><lastmod>2026-09-15</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/software-supply-chain-security-slsa-sbom.html</loc><lastmod>2026-10-13</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/terraform-at-scale-module-and-state-strategy.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://averotechnologies.com/insights/zero-trust-access-for-internal-tools.html</loc><lastmod>2026-10-08</lastmod></url>
   <url><loc>https://averotechnologies.com/privacy.html</loc></url>
   <url><loc>https://averotechnologies.com/security.html</loc></url>
   <url><loc>https://averotechnologies.com/services/ai-ml-infrastructure.html</loc></url>
@@ -50,7 +60,7 @@
   <url><loc>https://averotechnologies.com/services/hipaa-security-readiness.html</loc></url>
   <url><loc>https://averotechnologies.com/services/iam-least-privilege-review.html</loc></url>
   <url><loc>https://averotechnologies.com/services/incident-response-readiness.html</loc></url>
-  <url><loc>https://averotechnologies.com/services/</loc></url>
+  <url><loc>https://averotechnologies.com/services/index.html</loc></url>
   <url><loc>https://averotechnologies.com/services/infrastructure-as-code.html</loc></url>
   <url><loc>https://averotechnologies.com/services/internal-audit-continuous-compliance.html</loc></url>
   <url><loc>https://averotechnologies.com/services/iso-27001-readiness.html</loc></url>
@@ -76,7 +86,7 @@
   <url><loc>https://averotechnologies.com/solutions/fractional-security-platform-lead.html</loc></url>
   <url><loc>https://averotechnologies.com/solutions/hipaa-ready-cloud.html</loc></url>
   <url><loc>https://averotechnologies.com/solutions/incident-ready-in-30-days.html</loc></url>
-  <url><loc>https://averotechnologies.com/solutions/</loc></url>
+  <url><loc>https://averotechnologies.com/solutions/index.html</loc></url>
   <url><loc>https://averotechnologies.com/solutions/iso-27001-certification-readiness.html</loc></url>
   <url><loc>https://averotechnologies.com/solutions/kubernetes-production-readiness.html</loc></url>
   <url><loc>https://averotechnologies.com/solutions/pci-dss-scope-reduction.html</loc></url>

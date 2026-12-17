@@ -72,6 +72,8 @@ const nextConfig: NextConfig = {
       fallback: [
         { source: "/:section(services|solutions|industries|insights)/:slug", destination: "/:section/:slug.html" },
         { source: "/:page(about|contact|careers|security|privacy)", destination: "/:page.html" },
+        // Anything else that matched no file or route: the site's own 404 page, with a 404 status.
+        { source: "/:path*", destination: "/not-found-page" },
       ],
     };
   },
