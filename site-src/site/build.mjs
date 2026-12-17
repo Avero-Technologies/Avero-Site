@@ -290,16 +290,19 @@ const emit = (p, html) => out.push([p, html]);
     <canvas class="hero__fallback" aria-hidden="true"></canvas>
     <svg class="hero__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4.5 27.5 16 4.5l11.5 23" stroke="currentColor" stroke-width=".14"/><path d="M10.4 21.2 16 16.6l5.6 4.6" stroke="#FF5A1F" stroke-width=".14"/></svg>
     <div class="hero__label mono" aria-hidden="true"></div>
+    <div class="hero__fade" aria-hidden="true"></div>
   </div>
   <div class="wrap hero__copy">
-    <p class="mono eyebrow"><span class="dotsig"></span>${esc(company.heroEyebrow)}</p>
     <div class="hero__states">
-      <h1 class="display hero__h">${lines(heroLines)}</h1>
-      <p class="hero__alt" data-s="1" aria-hidden="true">${lines(['Every system has', 'a perimeter.', 'We make it <em>hold.</em>'])}<small>${esc(pill[0] ? pill[0].body : '')}</small></p>
-      <p class="hero__alt" data-s="2" aria-hidden="true">${lines(['Secure. Comply.', 'Scale. <em>Operate.</em>'])}<small>${esc(firstSentence(company.missionStatement))}</small></p>
+      <div class="hero__s hero__s0" data-s="0">
+        <p class="mono eyebrow"><span class="dotsig"></span>${esc(company.heroEyebrow)}</p>
+        <h1 class="display hero__h">${lines(heroLines)}</h1>
+        <p class="hero__sub">${esc(company.heroSub)}</p>
+        <div class="hero__ctas"><a class="btn" href="contact.html">Start a conversation ${ARROW}</a><a class="link" href="services/index.html">See what we do ${ARROW}</a></div>
+      </div>
+      <div class="hero__s hero__alt" data-s="1" aria-hidden="true"><p class="hero__alt-h">${lines(['Every system has', 'a perimeter.', 'We make it <em>hold.</em>'])}</p><p class="hero__alt-sub">${esc(pill[0] ? pill[0].body : '')}</p></div>
+      <div class="hero__s hero__alt" data-s="2" aria-hidden="true"><p class="hero__alt-h">${lines(['Secure. Comply.', 'Scale. <em>Operate.</em>'])}</p><p class="hero__alt-sub">${esc(firstSentence(company.missionStatement))}</p></div>
     </div>
-    <p class="hero__sub">${esc(company.heroSub)}</p>
-    <div class="hero__ctas"><a class="btn" href="contact.html">Start a conversation ${ARROW}</a><a class="link" href="services/index.html">See what we do ${ARROW}</a></div>
   </div>
   <div class="hero__ticker"><div class="wrap mono"><span>Islamabad 33.68&deg;N 73.04&deg;E</span><span class="sep"></span><span>Local time <span class="live tnum" data-clock>--:--</span> PKT</span><span class="sep"></span><span>Serving clients worldwide</span><span class="hero__steps" aria-hidden="true"><span>01 Perimeter</span><span>02 Defense</span><span>03 Standard</span></span></div></div>
 </section>
@@ -314,7 +317,7 @@ const emit = (p, html) => out.push([p, html]);
 </div></section>
 
 <section class="facts dark grain" id="facts">${cols()}<div class="wrap">
-  <div class="facts__head"><p class="mono eyebrow" style="margin:0"><b>02</b> / The practice, in numbers</p><p class="mono muted" style="margin:0">Avero at a glance</p></div>
+  <div class="facts__head"><p class="mono eyebrow" style="margin:0"><b>02</b> / Avero, in numbers</p><p class="mono muted" style="margin:0">Avero at a glance</p></div>
   <div class="facts__row">${facts.map((f, i) => `<div class="fact" style="transition-delay:${i * 80}ms"><div class="fact__v" data-count="${esc(f.value)}">${esc(f.value)}</div><p class="fact__l">${esc(f.label)}</p></div>`).join('')}</div>
 </div></section>
 
@@ -338,8 +341,8 @@ const emit = (p, html) => out.push([p, html]);
 </div></section>
 
 <section class="how light" id="how"><div class="how__pin"><div class="how__bar"><i></i></div>
+  <div class="wrap how__head"><div><p class="mono eyebrow"><b>04</b> / How we work</p><h2 class="h2">Five steps. <em>Every</em> engagement.</h2></div><p>Scope is agreed in writing, findings come with fixes, and everything we build is handed over.</p></div>
   <div class="how__track">
-    <div class="how__panel how__panel--intro"><p class="mono eyebrow"><b>04</b> / How we work</p><h2 class="h2">Five steps. <em>Every</em> engagement.</h2><p style="margin-top:28px;color:#3c3b38;max-width:36ch">Scope is agreed in writing, findings come with fixes, and everything we build is handed over.</p></div>
     ${arr(company.process).map((p) => `<div class="how__panel"><div class="how__num">${esc(p.step)}</div><div><h3 class="h3">${esc(p.title)}</h3><p>${esc(p.body)}</p><ul class="mono">${arr(p.outputs).map((o) => `<li>${esc(o)}</li>`).join('')}</ul></div></div>`).join('')}
   </div></div>
 </section>
@@ -375,13 +378,11 @@ const emit = (p, html) => out.push([p, html]);
 </div></section>
 
 <section class="sec dark glob" id="global">
-  <div class="glob__map"><canvas data-dotmap data-regions='${JSON.stringify(regs)}' aria-label="Dot map of the world with Islamabad highlighted and arcs to North America, Europe, the Middle East and Asia" role="img"></canvas></div>
-  <div class="wrap glob__inner">
-    <div><p class="mono eyebrow"><b>08</b> / Global presence</p><h2 class="h2 glob__title" data-split>${hl(company.globalPresence.title, 2)}</h2></div>
+  <div class="wrap glob__inner g12">
+    <div class="glob__l"><p class="mono eyebrow"><b>08</b> / Global presence</p><h2 class="h2 glob__title" data-split>${hl(company.globalPresence.title, 2)}</h2><p class="glob__body">${esc(company.globalPresence.body)}</p></div>
     <div class="glob__card" data-reveal>
       <p class="mono muted" style="margin:0">Islamabad, Pakistan &middot; PKT</p>
       <div class="glob__clock" data-clock="sec">--:--:--</div>
-      <p>${esc(company.globalPresence.body)}</p>
       <ul class="zones" data-zones>
         ${[['North America', 'America/New_York'], ['Europe', 'Europe/London'], ['Middle East', 'Asia/Dubai'], ['Asia', 'Asia/Singapore']].map(([n, z]) => `<li data-tz="${z}"><span>${n}</span><span class="bar"></span><span class="t mono">--:--</span></li>`).join('')}
       </ul>
@@ -389,6 +390,7 @@ const emit = (p, html) => out.push([p, html]);
       <p class="mono muted" style="margin:12px 0 0;font-size:10.5px">Bars show a 24 hour day in Islamabad time</p>
     </div>
   </div>
+  <div class="glob__map"><canvas data-dotmap data-regions='${JSON.stringify(regs)}' aria-label="Dot map of the world with Islamabad highlighted and arcs to North America, Europe, the Middle East and Asia" role="img"></canvas></div>
 </section>
 
 <section class="sec light" id="careers"><div class="wrap g12">

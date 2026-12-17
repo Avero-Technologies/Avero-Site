@@ -20,9 +20,9 @@
 
   /* ---------------- smooth scroll ---------------- */
   var lenis = null;
-  if (hasGsap && w.Lenis && !reduced && !touch && !SHOT) {
+  if (hasGsap && w.Lenis && !reduced && !touch && !SHOT && d.body.classList.contains('home')) {
     try {
-      lenis = new w.Lenis({ lerp: 0.1, smoothWheel: true });
+      lenis = new w.Lenis({ lerp: 0.12, smoothWheel: true });
       lenis.on('scroll', ST.update);
       G.ticker.add(function (t) { lenis.raf(t * 1000); });
       G.ticker.lagSmoothing(0);
@@ -46,7 +46,7 @@
 
   // mega menus
   var megaBtns = $$('[data-mega]');
-  var openMega = null, closeT = 0;
+  var openMega = null, closeT = 0, hoverAt = 0;
   function setMega(id) {
     megaBtns.forEach(function (b) { b.setAttribute('aria-expanded', String(b.getAttribute('data-mega') === id)); });
     $$('.mega').forEach(function (m) { m.classList.toggle('is-open', m.id === id); });
@@ -55,9 +55,16 @@
   }
   megaBtns.forEach(function (b) {
     var id = b.getAttribute('data-mega');
-    b.addEventListener('click', function () { setMega(openMega === id ? null : id); });
+    b.addEventListener('click', function (e) {
+      e.stopPropagation(); clearTimeout(closeT);
+      // a click right after hover-open keeps it open; otherwise click toggles
+      if (openMega === id && Date.now() - hoverAt > 450) setMega(null); else setMega(id);
+    });
+    b.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setMega(id); var f = d.querySelector('#' + id + ' a'); if (f) f.focus(); }
+    });
     if (!touch) {
-      b.addEventListener('mouseenter', function () { clearTimeout(closeT); setMega(id); });
+      b.addEventListener('mouseenter', function () { clearTimeout(closeT); if (openMega !== id) hoverAt = Date.now(); setMega(id); });
       b.addEventListener('mouseleave', function () { closeT = setTimeout(function () { setMega(null); }, 220); });
     }
   });
@@ -65,7 +72,13 @@
     m.addEventListener('mouseenter', function () { clearTimeout(closeT); });
     m.addEventListener('mouseleave', function () { closeT = setTimeout(function () { setMega(null); }, 220); });
   });
-  d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMega(null); toggleMenu(false); } });
+  d.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (openMega) { var btn = d.querySelector('[data-mega="' + openMega + '"]'); setMega(null); if (btn) btn.focus(); }
+      if (menuOpen) toggleMenu(false);
+    }
+  });
+  $$('.mega').forEach(function (m) { m.addEventListener('focusout', function (e) { if (!m.contains(e.relatedTarget) && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('[data-mega]'))) setMega(null); }); });
   d.addEventListener('click', function (e) { if (openMega && !e.target.closest('.nav')) setMega(null); });
 
   // mobile menu
@@ -100,12 +113,12 @@
   else {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); if (en.target.hasAttribute('data-count')) count(en.target); $$('[data-count]', en.target).forEach(count); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
+    }, { rootMargin: '0px 0px 12% 0px', threshold: 0 });
     revealEls.forEach(function (el) { io.observe(el); });
   }
   function count(el) {
     if (el.__c) return; el.__c = 1;
-    var target = parseFloat(el.getAttribute('data-count')); if (isNaN(target) || reduced) return;
+    var target = parseFloat(el.getAttribute('data-count')); if (isNaN(target) || reduced || target >= 1900 || el.hasAttribute('data-static')) return;
     var t0 = performance.now(), dur = 1200;
     (function step(now) {
       var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(2, -10 * k);
@@ -113,6 +126,9 @@
       if (k < 1) requestAnimationFrame(step);
     })(t0);
   }
+
+  w.addEventListener('load', function () { setTimeout(function () { revealEls.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < w.innerHeight * 1.1 && r.bottom > 0) el.classList.add('is-in'); }); }, 200); });
+  w.addEventListener('scroll', function () { if (w.__rvT) return; w.__rvT = setTimeout(function () { w.__rvT = 0; revealEls.forEach(function (el) { if (el.classList.contains('is-in')) return; var r = el.getBoundingClientRect(); if (r.top < w.innerHeight && r.bottom > 0) { el.classList.add('is-in'); $$('[data-count]', el).forEach(count); } }); }, 120); }, { passive: true });
 
   /* ---------------- split headlines ---------------- */
   var splits = $$('[data-split]');
@@ -124,7 +140,7 @@
             type: 'lines', mask: 'lines', linesClass: 'split-line', autoSplit: true,
             onSplit: function (self) {
               el.classList.add('is-split');
-              return G.from(self.lines, { yPercent: 108, skewY: 4, duration: 0.9, stagger: 0.06, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+              return G.from(self.lines, { yPercent: 110, duration: 0.6, stagger: 0.05, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 96%', once: true } });
             }
           });
         } catch (e) { el.classList.add('is-split'); log('split ' + e.message); }
@@ -182,7 +198,7 @@
     var heroIn = function () { hero.classList.add('is-in'); };
     if (SHOT) heroIn(); else if (d.fonts && d.fonts.ready) { d.fonts.ready.then(function () { setTimeout(heroIn, 120); }); setTimeout(heroIn, 1600); } else heroIn();
     if (hasGsap && desktop() && !reduced) {
-      G.to(HS, { p: 1, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '+=250%', pin: true, scrub: 0.8, anticipatePin: 1, onUpdate: function (self) { setState(self.progress); } } });
+      G.to(HS, { p: 1, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '+=200%', pin: true, scrub: 0.6, anticipatePin: 1, onUpdate: function (self) { setState(self.progress); } } });
     }
   }
 
@@ -220,8 +236,8 @@
       strata.classList.toggle('is-dawn', p >= 0.93);
     };
     var spq = parseFloat(q.get('p'));
-    if (hasGsap && desktop() && !reduced) {
-      ST.create({ trigger: $('.strata__pin', strata), start: 'top top', end: '+=300%', pin: true, scrub: true, onUpdate: function (self) { sp(self.progress); } });
+    if (hasGsap && desktop() && !reduced && w.innerHeight >= 600) {
+      ST.create({ trigger: $('.strata__pin', strata), start: 'top top', end: '+=240%', pin: true, scrub: true, onUpdate: function (self) { sp(self.progress); } });
       sp(0);
     } else { layout(exploded * 0.8, 1); setActive(0); }
   }
@@ -248,8 +264,8 @@
   var how = $('.how');
   if (how && hasGsap && desktop() && !reduced) {
     var track = $('.how__track', how), barI = $('.how__bar i', how);
-    var dist = function () { return Math.max(0, track.scrollWidth - w.innerWidth); };
-    G.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: $('.how__pin', how), start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 0.6, invalidateOnRefresh: true, onUpdate: function (self) { if (barI) barI.style.transform = 'scaleX(' + self.progress + ')'; } } });
+    var dist = function () { return Math.max(0, track.scrollWidth - w.innerWidth + 64); };
+    G.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: $('.how__pin', how), start: 'top top', end: function () { return '+=' + Math.round(dist() * 0.9); }, pin: true, scrub: 0.4, invalidateOnRefresh: true, onUpdate: function (self) { if (barI) barI.style.transform = 'scaleX(' + self.progress + ')'; } } });
   }
 
   /* ---------------- timeline draw ---------------- */
@@ -270,15 +286,15 @@
       var r = mapC.getBoundingClientRect(); MW = r.width; MH = r.height; dpr = Math.min(w.devicePixelRatio || 1, 2);
       mapC.width = Math.round(MW * dpr); mapC.height = Math.round(MH * dpr);
       var small = MW < 700;
-      var lonMin = -168, lonMax = 190, latC = small ? 22 : 14;
-      var x0 = small ? 0 : MW * 0.3;
-      var sc = (MW - x0) / (lonMax - lonMin);
+      var lonMin = -170, lonMax = 190, latC = 11;
+      var sc = Math.min(MW / (lonMax - lonMin), MH / 140);
+      var x0 = (MW - (lonMax - lonMin) * sc) / 2;
       proj = function (lat, lon) { if (lon < lonMin) lon += 360; return [x0 + (lon - lonMin) * sc, MH / 2 - (lat - latC) * sc]; };
       var step = small ? 5 : 7.5; dots = [];
       for (var y = step / 2, row = 0; y < MH; y += step * 0.866, row++) {
         for (var x = (row % 2 ? step / 2 : 0); x < MW; x += step) {
           var lon = (x - x0) / sc + lonMin, lat = latC - (y - MH / 2) / sc;
-          if (lat > 80 || lat < -58 || lon < lonMin) continue;
+          if (lat > 80 || lat < -58 || lon < lonMin || lon > lonMax) continue;
           var L = lon > 180 ? lon - 360 : lon;
           if (w.AveroLand.isLand(lat, L)) {
             var p = proj(ISB[0], ISB[1]);
