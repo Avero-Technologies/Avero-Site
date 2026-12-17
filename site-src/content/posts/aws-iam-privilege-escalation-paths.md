@@ -3,7 +3,7 @@ title: "AWS IAM Privilege Escalation Paths: How to Find and Close Them"
 slug: "aws-iam-privilege-escalation-paths"
 date: "2026-08-25"
 category: "Cloud Security"
-author: "Abdul Rehman"
+author: "Avero Engineering"
 excerpt: "An identity without AdministratorAccess can still become an administrator. A field guide to the most common IAM escalation paths, how to detect them in CloudTrail, and the guardrails that close them."
 tags: ["AWS", "IAM", "Privilege Escalation", "CloudTrail", "Detection Engineering"]
 readingTime: "6 min read"

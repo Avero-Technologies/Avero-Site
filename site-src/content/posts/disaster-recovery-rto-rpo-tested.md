@@ -3,7 +3,7 @@ title: "Disaster Recovery You Have Actually Tested: RTO, RPO and Choosing a Stra
 slug: "disaster-recovery-rto-rpo-tested"
 date: "2026-09-02"
 category: "Architecture"
-author: "Abdul Rehman"
+author: "Avero Engineering"
 excerpt: "A backup you have never restored is a hope, not a plan. How to set RTO and RPO per system, choose between backup and restore, pilot light, warm standby and active-active, and prove it all with regular restore tests."
 tags: ["Disaster Recovery", "Business Continuity", "Backups", "AWS", "Resilience"]
 readingTime: "7 min read"

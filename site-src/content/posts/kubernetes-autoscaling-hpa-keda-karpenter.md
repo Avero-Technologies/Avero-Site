@@ -3,7 +3,7 @@ title: "HPA, KEDA or Karpenter? Choosing the Right Kubernetes Autoscaler (and Av
 slug: "kubernetes-autoscaling-hpa-keda-karpenter"
 date: "2026-06-10"
 category: "Kubernetes"
-author: "Abdul Rehman"
+author: "Avero Engineering"
 excerpt: "Pod autoscaling and node autoscaling solve different problems, and most autoscaling incidents come from mixing them up. A practical guide to HPA, KEDA, Cluster Autoscaler and Karpenter, with the configs and failure modes that matter."
 tags: ["Kubernetes", "Autoscaling", "KEDA", "Karpenter", "Capacity Planning"]
 readingTime: "7 min read"

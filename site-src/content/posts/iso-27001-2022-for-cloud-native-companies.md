@@ -3,7 +3,7 @@ title: "ISO/IEC 27001:2022 for Cloud-Native Companies: What Engineers Actually O
 slug: "iso-27001-2022-for-cloud-native-companies"
 date: "2026-09-30"
 category: "Compliance"
-author: "Abdul Rehman"
+author: "Avero Engineering"
 excerpt: "ISO/IEC 27001:2022 is a management system standard, not a technical checklist, but much of the evidence lives in your cloud accounts and pipelines. How the standard is structured, how the 93 Annex A controls map to a cloud-native stack, and what engineering teams need to own."
 tags: ["ISO 27001", "ISMS", "Compliance", "Cloud Security", "Audit Readiness"]
 readingTime: "7 min read"

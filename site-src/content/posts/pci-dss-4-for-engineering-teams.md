@@ -3,7 +3,7 @@ title: "PCI DSS v4.0.1 for Engineering Teams: Shrink the Scope First, Then Secur
 slug: "pci-dss-4-for-engineering-teams"
 date: "2026-10-28"
 category: "Compliance"
-author: "Abdul Rehman"
+author: "Avero Engineering"
 excerpt: "The most effective PCI DSS work an engineering team can do is reduce how much of the platform touches cardholder data. A practical look at scoping, segmentation and the v4.x changes that affect engineers most."
 tags: ["PCI DSS", "Compliance", "Network Segmentation", "Payments", "Cloud Security"]
 readingTime: "7 min read"

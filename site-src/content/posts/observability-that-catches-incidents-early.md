@@ -3,7 +3,7 @@ title: "Observability That Catches Incidents Early: Signals, OpenTelemetry and A
 slug: "observability-that-catches-incidents-early"
 date: "2026-12-09"
 category: "DevOps"
-author: "Abdul Rehman"
+author: "Avero Engineering"
 excerpt: "More dashboards do not mean earlier detection. How to instrument services with OpenTelemetry, alert on symptoms users feel, and build a small set of dashboards that take an on-call engineer from page to cause in minutes."
 tags: ["Observability", "OpenTelemetry", "Prometheus", "Alerting", "On-call"]
 readingTime: "6 min read"

@@ -678,7 +678,7 @@ for (const p of posts) {
 <section class="blk dark raised">${cols()}<div class="wrap">
   <p class="mono eyebrow">03 / Who does the work</p>
   <div class="founder" style="margin-top:40px">
-    <div class="founder__card" data-reveal><div class="art">${art('founder-' + slugify(f.name || 'founder'), { w: 800, h: 1000, cols: 60, levels: 26, intensity: 1.3 })}</div><div class="ini">${esc(initials(f.name))}</div><p class="mono muted" style="margin:0">Founder</p></div>
+    <div class="founder__card" data-reveal><div class="art">${art('founder-' + slugify(f.name || 'founder'), { w: 800, h: 1000, cols: 60, levels: 26, intensity: 1.3 })}</div><div class="ini">${esc(initials(f.name))}</div><p class="mono muted" style="margin:0">Team</p></div>
     <div class="founder__txt"><h2 class="h2" data-split>${esc(f.name)}</h2><p class="mono accent" style="margin:20px 0 32px">${esc(f.title)}</p><p data-reveal>${esc(f.bio)}</p>
       <p class="mono muted" style="margin-top:40px">Based in Islamabad, Pakistan &middot; <span class="tnum" data-clock>--:--</span> PKT</p></div>
   </div>
