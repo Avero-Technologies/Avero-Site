@@ -696,9 +696,32 @@
     if (r.bottom > w.innerHeight - 24 || r.top < 80) { if (lenis) lenis.scrollTo(el, { offset: -Math.max(100, (w.innerHeight - r.height) / 2) }); else el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); }
   };
   var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
+  // one message per minute (the server enforces it too); remembered across reloads
+  var COOL_KEY = 'avero-enquiry-until';
+  var coolUntil = function () { try { return +localStorage.getItem(COOL_KEY) || 0; } catch (e) { return 0; } };
+  var setCool = function (sec) { try { localStorage.setItem(COOL_KEY, String(Date.now() + sec * 1000)); } catch (e) {} };
+  var coolForms = [];
+  var coolTick = function () {
+    var left = Math.ceil((coolUntil() - Date.now()) / 1000);
+    coolForms.forEach(function (f) {
+      var b = f.__btn, note = f.__cool; if (!b) return;
+      if (left > 0) {
+        b.disabled = true; b.setAttribute('aria-disabled', 'true'); b.classList.add('is-cooling');
+        b.textContent = 'Wait 0:' + String(Math.min(59, left)).padStart(2, '0');
+        if (note) { note.hidden = false; note.textContent = 'Message sent. You can send another in ' + left + ' second' + (left === 1 ? '' : 's') + '.'; }
+      } else if (b.classList.contains('is-cooling')) {
+        b.disabled = false; b.removeAttribute('aria-disabled'); b.classList.remove('is-cooling'); b.innerHTML = f.__label;
+        if (note) { note.hidden = true; note.textContent = ''; }
+      }
+    });
+    if (left > 0) setTimeout(coolTick, 1000 - (Date.now() % 1000) + 5);
+  };
   $$('form[data-form]').forEach(function (f) {
     var msg = f.parentNode.querySelector('.formfail');
     f.setAttribute('novalidate', '');
+    f.__btn = $('button[type="submit"]', f) || $('button', f); f.__label = f.__btn ? f.__btn.innerHTML : '';
+    if (f.__btn) { var cn = d.createElement('p'); cn.className = 'cool-note mono'; cn.setAttribute('role', 'status'); cn.setAttribute('aria-live', 'polite'); cn.hidden = true; f.__btn.insertAdjacentElement('afterend', cn); f.__cool = cn; }
+    coolForms.push(f);
     // once a field is flagged, clear the message as soon as its value becomes valid
     f.addEventListener('input', function (e) {
       var el = e.target, box = el.closest && el.closest('.f.bad'); if (!box) return;
@@ -722,6 +745,7 @@
         if (m) { if (!bad) el.focus(); bad++; }
       });
       if (bad || f.__busy) return;
+      if (coolUntil() > Date.now()) { coolTick(); return; }
       var ok = f.parentNode.querySelector('.formok');
       if (msg) msg.classList.remove('on');
       var okm = f.parentNode.querySelector('.formok'); if (okm) okm.classList.remove('on');
@@ -750,8 +774,10 @@
           if (j && j.ok) {
             f.reset(); $$('[aria-invalid]', f).forEach(function (x) { x.removeAttribute('aria-invalid'); });
             if (ok) { ok.classList.add('on'); reveal(ok); }
+            setCool(60); coolTick();
             return;
           }
+          if (j && j.cooldown) { setCool(+j.cooldown || 60); coolTick(); return; }
           var fe = (j && j.fieldErrors) || {}, shown = 0;
           Object.keys(fe).forEach(function (k) {
             var el = $('[name="' + k + '"]', f), box = el && el.closest('.f'), err = box && $('.err', box);
@@ -764,6 +790,8 @@
         .catch(function () { busy(false); fallback('We could not reach our server.'); });
     });
   });
+
+  if (coolUntil() > Date.now()) coolTick();
 
   /* ---------------- refresh + shot mode ---------------- */
   if (hasGsap) { w.addEventListener('load', function () { ST.refresh(); }); if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { ST.refresh(); }); }

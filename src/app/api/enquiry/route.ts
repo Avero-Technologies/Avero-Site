@@ -2,14 +2,18 @@ import { NextResponse } from "next/server";
 import { getEmailProvider } from "@/lib/contact/email";
 import { enquirySchema, enquiryText } from "@/lib/contact/enquiry";
 import { clientIp, rateLimit } from "@/lib/contact/rate-limit";
-import { contactAcknowledgementEmail } from "@/lib/contact/templates";
+import { enquiryAcknowledgementEmail } from "@/lib/contact/enquiry-email";
 import { siteConfig } from "@/lib/site";
 import { fieldErrorsFromZod } from "@/lib/validation/messages";
 
 export const runtime = "nodejs";
 
+/** Minimum gap between two accepted messages from the same visitor (IP or email address). */
+const COOLDOWN_MS = 60_000;
+
 export async function POST(request: Request) {
-  const limit = rateLimit(`contact:${clientIp(request.headers)}`);
+  const ip = clientIp(request.headers);
+  const limit = rateLimit(`contact:${ip}`);
   if (!limit.ok) {
     return NextResponse.json(
       { ok: false, error: "Too many requests. Please wait a moment and try again." },
@@ -46,6 +50,17 @@ export async function POST(request: Request) {
   // Honeypot filled: pretend success so bots learn nothing.
   if (data.website) return NextResponse.json({ ok: true });
 
+  // One message per minute per visitor, keyed by both IP and email so changing one does not bypass it.
+  const byIp = rateLimit(`enquiry-gap:ip:${ip}`, 1, COOLDOWN_MS);
+  const byEmail = rateLimit(`enquiry-gap:email:${data.email.toLowerCase()}`, 1, COOLDOWN_MS);
+  if (!byIp.ok || !byEmail.ok) {
+    const wait = Math.max(byIp.retryAfterSec ?? 0, byEmail.retryAfterSec ?? 0, 1);
+    return NextResponse.json(
+      { ok: false, cooldown: wait, error: `Please wait ${wait} seconds before sending another message.` },
+      { status: 429, headers: { "Retry-After": String(wait) } },
+    );
+  }
+
   const to = process.env.CONTACT_TO_EMAIL;
   const from = process.env.CONTACT_FROM_EMAIL ?? siteConfig.noreplyEmail;
   if (!to) {
@@ -78,10 +93,7 @@ export async function POST(request: Request) {
 
   // Acknowledgement is best effort and never fails the submission.
   try {
-    const ack = contactAcknowledgementEmail({
-      name: data.name,
-      problem: data.message || data.need || "",
-    });
+    const ack = enquiryAcknowledgementEmail(data);
     await provider.send({
       to: data.email,
       from,

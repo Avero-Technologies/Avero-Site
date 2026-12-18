@@ -256,10 +256,10 @@
               chk.innerHTML = '<circle cx="20" cy="20" r="17" pathLength="1"/><path d="M12.5 20.5l5 5 10-11" pathLength="1"/>';
               ok.insertBefore(chk, ok.firstChild);
             }
-            ok.classList.remove('mm-ok-play');
+            if (ok.classList.contains('mm-ok-play')) ok.classList.remove('mm-ok-play');
             requestAnimationFrame(function () { requestAnimationFrame(function () { ok.classList.add('mm-ok-play'); }); });
           }
-          if (!on) ok.classList.remove('mm-ok-play');
+          if (!on && ok.classList.contains('mm-ok-play')) ok.classList.remove('mm-ok-play');
           wasOn = on;
         }).observe(ok, { attributes: true, attributeFilter: ['class'] });
       }
